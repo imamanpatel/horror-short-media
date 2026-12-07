@@ -1,11 +1,36 @@
 {
-  "channel_name": "TBD",
+  "channel_name": "Andhera Files",
   "buffer_org_id": "6b16c0d489210b1717909464",
-  "excluded_buffer_channels": ["candleandcosmos", "Debug Daisy", "debugdaisy"],
+  "excluded_buffer_channels": [
+    "candleandcosmos",
+    "Debug Daisy",
+    "debugdaisy"
+  ],
   "github_media_repo": "imamanpatel/horror-short-media",
   "figma_file_key": "miWmz3HIJCbMmOLgeOqkj1",
-  "post_times_ist": {"hi": "19:30", "en": "21:30"},
+  "post_times_ist": {
+    "hi": "19:30",
+    "en": "21:30"
+  },
   "current_series": "bhangarh",
   "next_part": 1,
-  "log": []
+  "log": [
+    {
+      "date": "2026-12-08",
+      "series": "bhangarh",
+      "part": 1,
+      "scheduled": [
+        "hi: Instagram Reel + YouTube Short, 19:30 IST (Metricool, by hand)"
+      ],
+      "pending": [
+        "en 21:30 IST"
+      ]
+    }
+  ],
+  "publisher": "metricool",
+  "metricool_plan": "free",
+  "accounts": {
+    "youtube": "@andherafiles_tv (anujmishratest@gmail.com)",
+    "instagram": "@andherafilestv"
+  }
 }
