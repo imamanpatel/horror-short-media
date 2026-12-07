@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Render one horror Short (1080x1920 MP4) from a series episodes.json.
+
+usage: python3 render.py <series_dir> <part> <hi|en> <out.mp4>
+
+Needs: ffmpeg (with libass), kokoro-onnx, soundfile, numpy, Pillow
+Model files: models/kokoro-v1.0.onnx, models/voices-v1.0.bin (next to this script)
+"""
+import json, os, re, subprocess, sys, tempfile, shutil
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H, FPS = 1080, 1920, 30
+SR = 24000
+VOICE = {"hi": ("hm_omega", 0.97, "hi"), "en": ("am_onyx", 0.95, "en-us")}
+GAP = 0.35  # silence after each scene (s)
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr[-3000:])
+        raise SystemExit("command failed: " + " ".join(cmd[:6]))
+
+
+def tts(texts, lang, work):
+    from kokoro_onnx import Kokoro
+    k = Kokoro(os.path.join(HERE, "models/kokoro-v1.0.onnx"),
+               os.path.join(HERE, "models/voices-v1.0.bin"))
+    voice, speed, code = VOICE[lang]
+    durs, chunks = [], []
+    for t in texts:
+        clean = t.replace("…", ", ").replace("—", ", ")
+        s, sr = k.create(clean, voice=voice, speed=speed, lang=code)
+        s = np.concatenate([s, np.zeros(int(GAP * sr), dtype=s.dtype)])
+        chunks.append(s)
+        durs.append(len(s) / sr)
+    lead = np.zeros(int(0.25 * SR), dtype=chunks[0].dtype)
+    audio = np.concatenate([lead] + chunks + [np.zeros(int(1.2 * SR), dtype=chunks[0].dtype)])
+    raw = os.path.join(work, "voice_raw.wav")
+    sf.write(raw, audio, SR)
+    return raw, durs, 0.25, len(audio) / SR
+
+
+def ass_time(t):
+    h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def chunk_words(text, n):
+    words = [w for w in re.split(r"\s+", text.strip()) if w]
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= n or re.search(r"[।.?!,…]$", w):
+            out.append(" ".join(cur)); cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+
+def build_ass(scenes, lang, durs, lead, total, header, cta, path):
+    font = "Hind" if lang == "hi" else "Anton"
+    size = 108 if lang == "hi" else 110
+    lines = [
+        "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        f"Style: Cap,{font},{size},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1",
+        f"Style: Hot,{font},{size},&H0000D7FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1",
+        f"Style: Head,{font},52,&H00E6E6E6,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,4,0,8,40,40,110,1",
+        f"Style: Cta,{font},84,&H00FFFFFF,&H000000FF,&H000000B4,&H96000000,1,0,0,0,100,100,0,0,1,8,0,5,60,60,0,1",
+        "", "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+    lines.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Head,,0,0,0,,{header}")
+    t = lead
+    per = 3 if lang == "hi" else 3
+    for sc, d in zip(scenes, durs):
+        text = sc[lang]
+        speak = d - GAP
+        chunks = chunk_words(text, per)
+        weights = [max(len(c), 4) for c in chunks]
+        tot = sum(weights)
+        ct = t
+        for i, c in enumerate(chunks):
+            cd = speak * weights[i] / tot
+            style = "Hot" if (i == 0 and sc is scenes[0]) or sc.get("cliff") and i >= len(chunks) - 2 else "Cap"
+            pop = r"{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}"
+            lines.append(f"Dialogue: 1,{ass_time(ct)},{ass_time(ct + cd)},{style},,0,0,0,,{pop}{c}")
+            ct += cd
+        t += d
+    lines.append(f"Dialogue: 2,{ass_time(total - 1.6)},{ass_time(total)},Cta,,0,0,0,,{{\\fad(150,0)}}{cta}")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def scene_clip(img, dur, idx, out):
+    frames = max(int(round(dur * FPS)), 1)
+    zin = idx % 2 == 0
+    z = f"1+0.12*on/{frames}" if zin else f"1.12-0.12*on/{frames}"
+    vf = (f"scale={int(W*1.5)}:{int(H*1.5)}:force_original_aspect_ratio=increase,crop={int(W*1.5)}:{int(H*1.5)},"
+          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
+          f"fade=t=in:st=0:d=0.25")
+    run(["ffmpeg", "-y", "-loop", "1", "-i", img, "-vf", vf, "-frames:v", str(frames),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
+
+
+def main():
+    series_dir, part, lang, out = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+    data = json.load(open(os.path.join(series_dir, "episodes.json"), encoding="utf-8"))
+    ep = next(p for p in data["parts"] if p["part"] == part)
+    scenes = ep["scenes"]
+    work = tempfile.mkdtemp(prefix="hs_")
+    try:
+        raw, durs, lead, total = tts([s[lang] for s in scenes], lang, work)
+        # voice: slightly deeper + small room echo
+        voice = os.path.join(work, "voice.wav")
+        run(["ffmpeg", "-y", "-i", raw, "-af",
+             f"asetrate={SR}*0.94,aresample={SR},atempo=1/0.94,aecho=0.8:0.6:45|90:0.18|0.10,"
+             "highpass=f=70,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-15:TP=-1.5", voice])
+        # ambience: dark drone + scene-change booms
+        boom_times = [lead] + list(np.cumsum([lead] + durs)[1:-1])
+        amb = os.path.join(work, "amb.wav")
+        flt = (f"anoisesrc=c=brown:a=0.5:d={total}:r={SR},lowpass=f=160,volume=0.55[n];"
+               f"sine=f=55:d={total}:r={SR},volume=0.18,tremolo=f=0.3:d=0.6[s];"
+               f"[n][s]amix=inputs=2:normalize=0[d]")
+        booms = []
+        for i, bt in enumerate(boom_times):
+            ms = int(bt * 1000)
+            flt += (f";sine=f=42:d=1.6:r={SR},afade=t=out:st=0.05:d=1.5,volume=0.9,"
+                    f"adelay={ms}|{ms}[b{i}]")
+            booms.append(f"[b{i}]")
+        flt += f";[d]{''.join(booms)}amix=inputs={len(booms)+1}:normalize=0,atrim=0:{total},volume=0.6[a]"
+        run(["ffmpeg", "-y", "-filter_complex", flt, "-map", "[a]", "-ac", "2", amb])
+        mix = os.path.join(work, "mix.m4a")
+        run(["ffmpeg", "-y", "-i", voice, "-i", amb, "-filter_complex",
+             "[1:a]volume=0.35[bg];[0:a][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+             "-map", "[a]", "-c:a", "aac", "-b:a", "192k", mix])
+        # visuals
+        clips = []
+        for i, (sc, d) in enumerate(zip(scenes, durs)):
+            dd = d + (lead if i == 0 else 0) + (1.2 if i == len(scenes) - 1 else 0)
+            c = os.path.join(work, f"c{i}.mp4")
+            scene_clip(os.path.join(series_dir, "img", sc["img"]), dd, i, c)
+            clips.append(c)
+        lst = os.path.join(work, "list.txt")
+        open(lst, "w").write("".join(f"file '{c}'\n" for c in clips))
+        base = os.path.join(work, "base.mp4")
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+        # captions
+        title = data["series_title_" + lang]
+        header = f"{title}  •  PART {part}/{data['total_parts']}"
+        if part < data["total_parts"]:
+            cta = ("पार्ट " + str(part + 1) + " ➜ फ़ॉलो करो") if lang == "hi" else f"PART {part+1} ➜ FOLLOW"
+        else:
+            cta = "अगली कहानी ➜ फ़ॉलो करो" if lang == "hi" else "NEXT STORY ➜ FOLLOW"
+        ass = os.path.join(work, "subs.ass")
+        build_ass(scenes, lang, durs, lead, total, header, cta, ass)
+        fontsdir = os.path.join(work, "fonts"); os.makedirs(fontsdir)
+        for f in (["HindDeva-Bold.ttf", "HindLatin-Bold.ttf"] if lang == "hi" else ["Anton.ttf"]):
+            shutil.copy(os.path.join(HERE, "fonts", f), fontsdir)
+        grade = ("eq=contrast=1.12:brightness=-0.02:saturation=0.8,"
+                 "colorbalance=bs=0.08:bm=0.04:rs=-0.03,"
+                 "eq=brightness='0.025*sin(t*23)*sin(t*7)':eval=frame,"
+                 "vignette=PI/4,noise=alls=6:allf=t,"
+                 f"ass={ass}:fontsdir={fontsdir}")
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        run(["ffmpeg", "-y", "-i", base, "-i", mix, "-vf", grade, "-map", "0:v", "-map", "1:a",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "7M", "-bufsize", "14M", "-pix_fmt", "yuv420p",
+             "-r", str(FPS), "-c:a", "copy", "-shortest", "-movflags", "+faststart", out])
+        print(f"OK {out} {total:.1f}s")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

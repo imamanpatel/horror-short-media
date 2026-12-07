@@ -1,0 +1,52 @@
+# Horror Shorts playbook (source of truth for the daily run)
+
+## Format
+- True/famous horror stories told as series of 3 parts (2-4 allowed). One part per day.
+- Every part exists in two versions: Hindi (`hi`) and English (`en`). Same images, same scene order.
+- 6 scenes per part. Hindi part: 95-115 words (≈50-58 s). English part: 80-95 words (≈42-50 s).
+- Scene 1 = hook in the first 2 seconds: a shocking fact or question, never a greeting or intro.
+- Middle scenes: one clear beat each, short sentences, pauses written as "…".
+- Last scene of parts 1..n-1: cliffhanger question + "Part N+1 next, follow". Mark it `"cliff": true`.
+- Last part: resolve the legend, then give the documented history/explanation, end with a comment question
+  ("Would you go inside at night?") + follow for the next true story.
+- Hindi is written in Devanagari (the voice reads it). Write numbers and acronyms as words
+  (सन पंद्रह सौ तिहत्तर, not 1573; भारतीय पुरातत्व सर्वेक्षण, not ASI). English: numbers as words too.
+- Always separate legend from history: "कहते हैं / कहानी कहती है" vs "इतिहास कहता है"; "legend says" vs "records show".
+
+## Content rules
+- Only well-known stories with public sources. Research with web search first; put 2+ source URLs in `sources`.
+- No gore, no suicide-centred stories, no sexual content, nothing about recent tragedies with identifiable private victims.
+- No claims that real living people did crimes. No invented statistics, dates or quotes.
+- Don't mock any religion or community; tantrik/sadhu characters stay as legend characters.
+
+## Images (Figma file "Horror Shorts - Scene Art", key miWmz3HIJCbMmOLgeOqkj1)
+- generate_image with model `gemini-3.1-flash-lite-image`, width 1024, height 1820.
+- Prompt pattern: "Cinematic dark horror photo, vertical 9:16. <scene>. Cold blue tones / firelight, film grain, no text, no gore."
+- Then get_screenshot(nodeId, maxDimension 1376, enableBase64Response true): the PNG is saved in the tool-results
+  folder shown as "[Image source: ...png]". Copy that file to `series/<id>/img/<name>.png`.
+- 8-11 new images per series; reuse images across scenes/parts. Look at each image; regenerate once if it has text, gore, or a broken face.
+- No likeness of real people; historical figures are shown from behind, in silhouette or as stylised portraits.
+
+## episodes.json shape
+See `series/bhangarh/episodes.json`. Fields: series_id, series_title_hi, series_title_en, total_parts, sources,
+parts[{part, title_hi, title_en, scenes[{img, hi, en, cliff?}]}], hashtags_hi, hashtags_en.
+Titles ≤ 90 characters, end with "| <Story> Part N".
+
+## Rendering
+`python3 render.py series/<id> <part> <hi|en> renders/<id>_p<part>_<lang>.mp4` (≈2.5 min each).
+Check one frame per video with ffmpeg + Read before publishing. Hindi video must be ≤ 60 s; if longer, shorten the script.
+
+## Publishing (Buffer, org "My organization" 6b16c0d489210b1717909464)
+- Use the YouTube and Instagram channels that are NOT candleandcosmos, Debug Daisy or debugdaisy.
+- Video URL: https://raw.githubusercontent.com/imamanpatel/horror-short-media/main/renders/<file>.mp4 (check HTTP 200).
+- Hindi at 19:30 IST, English at 21:30 IST (`dueAt` with +05:30), mode customScheduled, schedulingType automatic.
+- YouTube metadata: {type: short, title, categoryId: "24", madeForKids: false, privacy: public, isAiGenerated: true}.
+- Instagram metadata: {type: reel, shouldShareToFeed: true, isAiGenerated: true}.
+- Description/caption:
+  line 1 = hook sentence; line 2 = "Part N/M of <series title>" (Hindi: "भाग N/M"); line 3 = what's next;
+  blank line; "Legend + history from public sources. Voice and visuals are AI-generated."; hashtags.
+
+## Growth notes
+- Reply-bait question at the end of every final part. Pin nothing automatically.
+- Every Sunday, read the last 7 days of post metrics in Buffer and note in state.json which stories did best;
+  move similar stories up the story bank.
