@@ -9,22 +9,21 @@
   "github_media_repo": "imamanpatel/horror-short-media",
   "figma_file_key": "miWmz3HIJCbMmOLgeOqkj1",
   "post_times_ist": {
-    "hi": "19:30",
-    "en": "21:30"
+    "hi": "02:00",
+    "en": "02:20"
   },
   "current_series": "bhangarh",
-  "next_part": 1,
+  "next_part": 2,
   "log": [
     {
       "date": "2026-12-08",
       "series": "bhangarh",
       "part": 1,
       "scheduled": [
-        "hi: Instagram Reel + YouTube Short, 19:30 IST (Metricool, by hand)"
+        "hi 02:00 IST Instagram Reel + YouTube Short",
+        "en 02:20 IST Instagram Reel + YouTube Short"
       ],
-      "pending": [
-        "en 21:30 IST"
-      ]
+      "via": "Metricool, by hand"
     }
   ],
   "publisher": "metricool",

@@ -39,7 +39,7 @@ Check one frame per video with ffmpeg + Read before publishing. Hindi video must
 ## Publishing (Buffer, org "My organization" 6b16c0d489210b1717909464)
 - Use the YouTube and Instagram channels that are NOT candleandcosmos, Debug Daisy or debugdaisy.
 - Video URL: https://raw.githubusercontent.com/imamanpatel/horror-short-media/main/renders/<file>.mp4 (check HTTP 200).
-- Hindi at 19:30 IST, English at 21:30 IST (`dueAt` with +05:30), mode customScheduled, schedulingType automatic.
+- Hindi at 02:00 IST, English at 02:20 IST (posts go live at night) (`dueAt` with +05:30), mode customScheduled, schedulingType automatic.
 - YouTube metadata: {type: short, title, categoryId: "24", madeForKids: false, privacy: public, isAiGenerated: true}.
 - Instagram metadata: {type: reel, shouldShareToFeed: true, isAiGenerated: true}.
 - Description/caption:
