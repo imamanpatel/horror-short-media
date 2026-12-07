@@ -9,8 +9,7 @@
   "github_media_repo": "imamanpatel/horror-short-media",
   "figma_file_key": "miWmz3HIJCbMmOLgeOqkj1",
   "post_times_ist": {
-    "hi": "02:00",
-    "en": "02:20"
+    "hi": "02:00"
   },
   "current_series": "bhangarh",
   "next_part": 2,
@@ -20,10 +19,10 @@
       "series": "bhangarh",
       "part": 1,
       "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short",
-        "en 02:20 IST Instagram Reel + YouTube Short"
+        "hi 02:00 IST Instagram Reel + YouTube Short"
       ],
-      "via": "Metricool, by hand"
+      "via": "Metricool, by hand",
+      "note": "English 02:20 post removed; one video a day from now on"
     }
   ],
   "publisher": "metricool",
@@ -31,5 +30,6 @@
   "accounts": {
     "youtube": "@andherafiles_tv (anujmishratest@gmail.com)",
     "instagram": "@andherafilestv"
-  }
+  },
+  "posts_per_day": "one video (Hindi) on YouTube + Instagram"
 }
