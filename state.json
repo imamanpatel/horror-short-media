@@ -12,7 +12,7 @@
     "hi": "02:00"
   },
   "current_series": "bhangarh",
-  "next_part": 2,
+  "next_part": 3,
   "log": [
     {
       "date": "2026-12-08",
@@ -22,7 +22,21 @@
         "hi 02:00 IST Instagram Reel + YouTube Short"
       ],
       "via": "Metricool, by hand",
-      "note": "English 02:20 post removed; one video a day from now on"
+      "note": "English 02:20 post removed; one video a day from now on",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/DgqVxGhBQsH/",
+        "youtube": "https://www.youtube.com/shorts/q4ljT-4DeVk"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "series": "bhangarh",
+      "part": 2,
+      "scheduled": [
+        "hi 02:00 IST Instagram Reel + YouTube Short"
+      ],
+      "via": "Metricool connector",
+      "metricool_post_id": 458814023
     }
   ],
   "publisher": "metricool",
@@ -31,5 +45,6 @@
     "youtube": "@andherafiles_tv (anujmishratest@gmail.com)",
     "instagram": "@andherafilestv"
   },
-  "posts_per_day": "one video (Hindi) on YouTube + Instagram"
+  "posts_per_day": "one video (Hindi) on YouTube + Instagram",
+  "metricool_brand_id": "8657287"
 }
