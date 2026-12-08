@@ -19,7 +19,15 @@
 - No claims that real living people did crimes. No invented statistics, dates or quotes.
 - Don't mock any religion or community; tantrik/sadhu characters stay as legend characters.
 
-## Images (Figma file "Horror Shorts - Scene Art", key miWmz3HIJCbMmOLgeOqkj1)
+## Images
+Primary (free): Cloudflare Workers AI via `python3 gen_image.py series/<id>/img/<name>.png "<scene description>"`.
+- Uses FLUX.2 klein 4B at 768x1376 (true 9:16), falls back to FLUX.1 schnell. Free plan = 10,000 neurons/day (~60 images).
+- Needs env vars CF_ACCOUNT_ID + CF_API_TOKEN and network access to api.cloudflare.com.
+- The script adds the house style (dark cinematic, film grain, no text, no gore); pass only the scene description.
+- Exit code 2 = not configured or unreachable: use the Figma fallback below for this run.
+
+Fallback: Figma file "Horror Shorts - Scene Art", key miWmz3HIJCbMmOLgeOqkj1 (Starter plan has a low MCP call limit:
+each image costs 2 calls, so generate and screenshot one at a time and stop when the limit hits).
 - generate_image with model `gemini-3.1-flash-lite-image`, width 1024, height 1820.
 - Prompt pattern: "Cinematic dark horror photo, vertical 9:16. <scene>. Cold blue tones / firelight, film grain, no text, no gore."
 - Then get_screenshot(nodeId, maxDimension 1376, enableBase64Response true): the PNG is saved in the tool-results
