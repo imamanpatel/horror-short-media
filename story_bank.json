@@ -6,27 +6,115 @@
     "Alternate Indian and international stories; Indian stories first while the channel is new."
   ],
   "queue": [
-    {"id": "bhangarh", "title": "Bhangarh Fort, Rajasthan - the tantrik's curse", "status": "done_scripted"},
-    {"id": "kuldhara", "title": "Kuldhara, Jaisalmer - the village that emptied overnight", "status": "todo"},
-    {"id": "shaniwarwada", "title": "Shaniwar Wada, Pune - 'Kaka mala vachva' on full-moon nights", "status": "todo"},
-    {"id": "dowhill", "title": "Dow Hill, Kurseong - the headless boy of the forest road", "status": "todo"},
-    {"id": "dyatlov", "title": "Dyatlov Pass, 1959 - nine hikers, tents cut from inside", "status": "todo"},
-    {"id": "brijrajbhawan", "title": "Brij Raj Bhawan, Kota - Major Burton's ghost who slaps sleeping guards", "status": "todo"},
-    {"id": "annabelle", "title": "Annabelle - the real doll behind the films (Warren case)", "status": "todo"},
-    {"id": "roopkund", "title": "Roopkund - the lake full of skeletons", "status": "todo"},
-    {"id": "barogtunnel", "title": "Tunnel No. 33, Barog - Colonel Barog's unfinished tunnel", "status": "todo"},
-    {"id": "enfield", "title": "Enfield Poltergeist, London 1977", "status": "todo"},
-    {"id": "dumas", "title": "Dumas Beach, Surat - black sand and whispers", "status": "todo"},
-    {"id": "jatinga", "title": "Jatinga, Assam - where birds fall from the sky", "status": "todo"},
-    {"id": "marycleste", "title": "Mary Celeste - the ship found sailing with no one aboard", "status": "todo"},
-    {"id": "savoy", "title": "Savoy Hotel, Mussoorie - Lady Garnet Orme's poisoning", "status": "todo"},
-    {"id": "robertdoll", "title": "Robert the Doll, Key West", "status": "todo"},
-    {"id": "lambidehar", "title": "Lambi Dehar Mines, Mussoorie", "status": "todo"},
-    {"id": "winchester", "title": "Winchester Mystery House - stairs to nowhere", "status": "todo"},
-    {"id": "agrasenbaoli", "title": "Agrasen ki Baoli, Delhi - the black water stepwell", "status": "todo"},
-    {"id": "bellwitch", "title": "The Bell Witch, Tennessee", "status": "todo"},
-    {"id": "gpblock", "title": "GP Block, Meerut - candles and four figures on the roof", "status": "todo"},
-    {"id": "dybbuk", "title": "The Dybbuk Box", "status": "todo"},
-    {"id": "malchamahal", "title": "Malcha Mahal, Delhi - the palace in the forest", "status": "todo"}
+    {
+      "id": "bhangarh",
+      "title": "Bhangarh Fort, Rajasthan - the tantrik's curse",
+      "status": "done"
+    },
+    {
+      "id": "kuldhara",
+      "title": "Kuldhara, Jaisalmer - the village that emptied overnight",
+      "status": "todo"
+    },
+    {
+      "id": "shaniwarwada",
+      "title": "Shaniwar Wada, Pune - 'Kaka mala vachva' on full-moon nights",
+      "status": "todo"
+    },
+    {
+      "id": "dowhill",
+      "title": "Dow Hill, Kurseong - the headless boy of the forest road",
+      "status": "todo"
+    },
+    {
+      "id": "dyatlov",
+      "title": "Dyatlov Pass, 1959 - nine hikers, tents cut from inside",
+      "status": "todo"
+    },
+    {
+      "id": "brijrajbhawan",
+      "title": "Brij Raj Bhawan, Kota - Major Burton's ghost who slaps sleeping guards",
+      "status": "todo"
+    },
+    {
+      "id": "annabelle",
+      "title": "Annabelle - the real doll behind the films (Warren case)",
+      "status": "todo"
+    },
+    {
+      "id": "roopkund",
+      "title": "Roopkund - the lake full of skeletons",
+      "status": "todo"
+    },
+    {
+      "id": "barogtunnel",
+      "title": "Tunnel No. 33, Barog - Colonel Barog's unfinished tunnel",
+      "status": "todo"
+    },
+    {
+      "id": "enfield",
+      "title": "Enfield Poltergeist, London 1977",
+      "status": "todo"
+    },
+    {
+      "id": "dumas",
+      "title": "Dumas Beach, Surat - black sand and whispers",
+      "status": "todo"
+    },
+    {
+      "id": "jatinga",
+      "title": "Jatinga, Assam - where birds fall from the sky",
+      "status": "todo"
+    },
+    {
+      "id": "marycleste",
+      "title": "Mary Celeste - the ship found sailing with no one aboard",
+      "status": "todo"
+    },
+    {
+      "id": "savoy",
+      "title": "Savoy Hotel, Mussoorie - Lady Garnet Orme's poisoning",
+      "status": "todo"
+    },
+    {
+      "id": "robertdoll",
+      "title": "Robert the Doll, Key West",
+      "status": "todo"
+    },
+    {
+      "id": "lambidehar",
+      "title": "Lambi Dehar Mines, Mussoorie",
+      "status": "todo"
+    },
+    {
+      "id": "winchester",
+      "title": "Winchester Mystery House - stairs to nowhere",
+      "status": "todo"
+    },
+    {
+      "id": "agrasenbaoli",
+      "title": "Agrasen ki Baoli, Delhi - the black water stepwell",
+      "status": "todo"
+    },
+    {
+      "id": "bellwitch",
+      "title": "The Bell Witch, Tennessee",
+      "status": "todo"
+    },
+    {
+      "id": "gpblock",
+      "title": "GP Block, Meerut - candles and four figures on the roof",
+      "status": "todo"
+    },
+    {
+      "id": "dybbuk",
+      "title": "The Dybbuk Box",
+      "status": "todo"
+    },
+    {
+      "id": "malchamahal",
+      "title": "Malcha Mahal, Delhi - the palace in the forest",
+      "status": "todo"
+    }
   ]
 }

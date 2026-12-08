@@ -11,8 +11,8 @@
   "post_times_ist": {
     "hi": "02:00"
   },
-  "current_series": "bhangarh",
-  "next_part": 3,
+  "current_series": "kuldhara",
+  "next_part": 1,
   "log": [
     {
       "date": "2026-12-08",
@@ -37,6 +37,20 @@
       ],
       "via": "Metricool connector",
       "metricool_post_id": 458814023
+    },
+    {
+      "date": "2026-12-10",
+      "series": "bhangarh",
+      "part": 3,
+      "scheduled": [
+        "hi 02:00 IST Instagram Reel + YouTube Short"
+      ],
+      "via": "Metricool connector (scheduled task run 2026-12-08 evening)",
+      "networks": [
+        "instagram",
+        "youtube"
+      ],
+      "metricool_post_id": 459295183
     }
   ],
   "publisher": "metricool",
