@@ -1,0 +1,129 @@
+{
+  "series_id": "kuldhara",
+  "series_title_hi": "कुलधरा का रहस्य",
+  "series_title_en": "The Kuldhara Mystery",
+  "total_parts": 3,
+  "sources": [
+    "https://en.wikipedia.org/wiki/Kuldhara",
+    "https://theculturetrip.com/asia/india/articles/the-dark-secret-behind-rajasthans-abandoned-ghost-village",
+    "https://gulfnews.com/entertainment/arts-culture/kuldhara-an-abandoned-ghost-town-in-india-1.1865751"
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "एक ही रात में पूरा गाँव ग़ायब… कुलधरा का रहस्य 😨 | कुलधरा Part 1",
+      "title_en": "A Whole Village Vanished In One Night… Kuldhara 😨 | Part 1",
+      "scenes": [
+        {
+          "img": "exodus.png",
+          "hi": "राजस्थान का एक गाँव… जहाँ कहते हैं, एक ही रात में, डेढ़ हज़ार लोग ग़ायब हो गए। और फिर कभी, कोई लौटकर नहीं आया।",
+          "en": "A village in Rajasthan… where, they say, fifteen hundred people vanished in a single night. And no one ever came back."
+        },
+        {
+          "img": "village_life.png",
+          "hi": "ये है कुलधरा… जैसलमेर से कुछ ही दूर। यहाँ पालीवाल ब्राह्मण रहते थे… अमीर, मेहनती, और रेगिस्तान में भी खेती करने वाले।",
+          "en": "This is Kuldhara… not far from Jaisalmer. The Paliwal Brahmins lived here… rich, hardworking, farming even in the desert."
+        },
+        {
+          "img": "ruins_dusk.png",
+          "hi": "इतिहास कहता है, ये गाँव तेरहवीं सदी में बसा था। आज यहाँ चार सौ से ज़्यादा घर खड़े हैं… पर एक भी छत नहीं।",
+          "en": "Records show the village was settled in the thirteenth century. Today, over four hundred houses still stand… without a single roof."
+        },
+        {
+          "img": "empty_house.png",
+          "hi": "दीवारें वैसी ही हैं, गलियाँ वैसी ही हैं, मंदिर भी है… बस इंसान नहीं हैं। लगभग दो सौ साल से, यहाँ कोई नहीं रहता।",
+          "en": "The walls are there, the lanes are there, even the temple… only the people are gone. For about two hundred years, no one has lived here."
+        },
+        {
+          "img": "gate_sunset.png",
+          "hi": "सूरज ढलते ही, यहाँ के दरवाज़े बंद कर दिए जाते हैं। रात में यहाँ रुकने की इजाज़त, किसी को नहीं है।",
+          "en": "As soon as the sun sets, the gates are shut. No one is allowed to stay here after dark."
+        },
+        {
+          "img": "shadow_window.png",
+          "hi": "आख़िर उस रात क्या हुआ था? पूरा गाँव, बिना कोई आवाज़ किए, कहाँ चला गया? पार्ट दो, कल रात दो बजे… फ़ॉलो कर लो।",
+          "en": "So what happened that night? Where did an entire village go, without a sound? Part two, tomorrow night… follow.",
+          "cliff": true
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title_hi": "एक दीवान, एक लड़की… और आधी रात का फ़ैसला 🌕 | कुलधरा Part 2",
+      "title_en": "A Cruel Minister, A Daughter… And A Midnight Decision 🌕 | Part 2",
+      "scenes": [
+        {
+          "img": "diwan.png",
+          "hi": "कहानी कहती है, जैसलमेर का एक ताक़तवर दीवान था… सालिम सिंह। लोग उसके नाम से ही काँपते थे।",
+          "en": "Legend says Jaisalmer had a powerful minister… Salim Singh. People trembled at his very name."
+        },
+        {
+          "img": "daughter.png",
+          "hi": "एक दिन उसकी नज़र, कुलधरा के मुखिया की बेटी पर पड़ी… और उसने ठान लिया, शादी करेगा तो उसी से।",
+          "en": "One day his eyes fell on the daughter of Kuldhara's chief… and he decided he would marry her."
+        },
+        {
+          "img": "diwan.png",
+          "hi": "उसने धमकी दी… बेटी नहीं दी, तो इतना कर लगेगा कि गाँव बर्बाद हो जाएगा। और फ़ैसले के लिए, बस कुछ ही दिन दिए।",
+          "en": "He threatened them… refuse, and the taxes will ruin your village. And he gave them only a few days to decide."
+        },
+        {
+          "img": "village_life.png",
+          "hi": "उस रात, आसपास के गाँवों के बड़े-बुज़ुर्ग, चुपचाप इकट्ठा हुए। कहते हैं, कुलधरा के साथ, कुल चौरासी गाँव थे।",
+          "en": "That night, the elders of the nearby villages met in secret. They say, with Kuldhara, there were eighty-four villages."
+        },
+        {
+          "img": "exodus.png",
+          "hi": "और फ़ैसला हुआ… बेटी नहीं देंगे, गाँव छोड़ देंगे। उसी रात, हज़ारों लोग, अपना सब कुछ छोड़कर, अंधेरे में निकल गए।",
+          "en": "The decision was made… we won't give our daughter, we'll leave. That same night, thousands walked into the dark, leaving everything behind."
+        },
+        {
+          "img": "ruins_dusk.png",
+          "hi": "सुबह तक, एक भी इंसान नहीं बचा। पर जाने से पहले, उन्होंने इस ज़मीन को कुछ दे दिया था… पार्ट तीन, कल रात दो बजे… फ़ॉलो कर लो।",
+          "en": "By morning, not one person was left. But before leaving, they gave this land something… Part three, tomorrow night… follow.",
+          "cliff": true
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title_hi": "कुलधरा का श्राप… और इतिहास का असली सच 💀 | कुलधरा Part 3",
+      "title_en": "The Curse Of Kuldhara… And What History Really Says 💀 | Part 3",
+      "scenes": [
+        {
+          "img": "exodus.png",
+          "hi": "कहते हैं, जाते-जाते पालीवालों ने श्राप दिया… इस गाँव में, फिर कभी कोई नहीं बस पाएगा।",
+          "en": "They say, as they left, the Paliwals laid a curse… no one would ever live in this village again."
+        },
+        {
+          "img": "village_life.png",
+          "hi": "कहानियाँ कहती हैं, जिसने भी यहाँ बसने की कोशिश की, उसके साथ अजीब घटनाएँ हुईं… और वो भी यहाँ से चला गया।",
+          "en": "Stories say whoever tried to settle here faced strange things… and they left too."
+        },
+        {
+          "img": "shadow_window.png",
+          "hi": "कुछ साल पहले, एक पैरानॉर्मल टीम ने यहाँ रात बिताई। उनका दावा था… उन्हें परछाइयाँ दिखीं, और आवाज़ें सुनाई दीं।",
+          "en": "Some years ago, a paranormal team spent a night here. They claimed they saw moving shadows… and heard voices."
+        },
+        {
+          "img": "ruins_dusk.png",
+          "hi": "पर इतिहास कहता है, अठारह सौ पंद्रह तक यहाँ के ज़्यादातर कुएँ सूख चुके थे। खेती घटी… पर कर नहीं घटे।",
+          "en": "But records show that by eighteen fifteen, most of the wells here had dried up. Harvests fell… but taxes did not."
+        },
+        {
+          "img": "empty_house.png",
+          "hi": "एक वैज्ञानिक अध्ययन ने, गिरी हुई छतों के पीछे, भूकंप की तरफ़ भी इशारा किया है। यानी शायद… लोग एक रात में नहीं, धीरे-धीरे गए।",
+          "en": "One scientific study even points to an earthquake behind the fallen roofs. So maybe… people didn't leave in one night, but slowly."
+        },
+        {
+          "img": "gate_sunset.png",
+          "hi": "तो फिर… इन खाली गलियों में, रात को कौन चलता है? आप होते, तो क्या कुलधरा में एक रात रुकते? कमेंट में बताओ… और अगली सच्ची डरावनी कहानी के लिए, फ़ॉलो करो।",
+          "en": "So then… who walks these empty lanes at night? Would you spend one night in Kuldhara? Tell me in the comments… and follow, for the next true horror story.",
+          "cliff": true
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #shorts",
+  "hashtags_en": "#horrorstory #kuldhara #hauntedindia #truehorror #ghostvillage #scarystories #rajasthan #shorts"
+}

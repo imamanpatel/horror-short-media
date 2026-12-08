@@ -60,5 +60,8 @@
     "instagram": "@andherafilestv"
   },
   "posts_per_day": "one video (Hindi) on YouTube + Instagram",
-  "metricool_brand_id": "8657287"
+  "metricool_brand_id": "8657287",
+  "notes": [
+    "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images."
+  ]
 }
