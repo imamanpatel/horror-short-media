@@ -6,7 +6,7 @@
 - 6 scenes per part. Hindi part: 95-115 words (≈50-58 s). English part: 80-95 words (≈42-50 s).
 - Scene 1 = hook in the first 2 seconds: a shocking fact or question, never a greeting or intro.
 - Middle scenes: one clear beat each, short sentences, pauses written as "…".
-- Last scene of parts 1..n-1: cliffhanger question + "Part N+1 next, follow". Mark it `"cliff": true`.
+- Last scene of parts 1..n-1: cliffhanger question + "पार्ट N+1, परसों रात दो बजे… फ़ॉलो कर लो" (two stories alternate nightly, so the next part comes two nights later). Mark it `"cliff": true`.
 - Last part: resolve the legend, then give the documented history/explanation, end with a comment question
   ("Would you go inside at night?") + follow for the next true story.
 - Hindi is written in Devanagari (the voice reads it). Write numbers and acronyms as words
@@ -58,3 +58,11 @@ Check one frame per video with ffmpeg + Read before publishing. Hindi video must
 - Reply-bait question at the end of every final part. Pin nothing automatically.
 - Every Sunday, read the last 7 days of post metrics in Buffer and note in state.json which stories did best;
   move similar stories up the story bank.
+
+## Covers
+- Every part gets a cover: add `cover_hi` (2 short lines, "\n" between; the last line shows in red) and optionally `cover_img` to the part in episodes.json.
+- `python3 cover.py series/<id> <part> hi covers/<id>_p<part>_hi.jpg`, look at it with Read, commit it.
+- Pass its raw GitHub URL as `videoThumbnailUrl` in Metricool (Instagram uses it; YouTube shows it only once the channel is verified).
+
+## Alternating stories
+- Two series run at once and alternate nightly (see state.json `rotation`). Captions say "परसों रात 2 बजे" for the next part.

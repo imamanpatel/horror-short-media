@@ -11,8 +11,6 @@
   "post_times_ist": {
     "hi": "02:00"
   },
-  "current_series": "kuldhara",
-  "next_part": 2,
   "log": [
     {
       "date": "2026-12-08",
@@ -57,7 +55,7 @@
       "metricool_post_id": 459295183
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "series": "kuldhara",
       "part": 1,
       "scheduled": [
@@ -68,8 +66,8 @@
         "instagram",
         "youtube"
       ],
-      "metricool_post_id": 460823764,
-      "note": "2026-12-10 02:00 slot already held Bhangarh Part 3, so this goes to the following night"
+      "metricool_post_id": 461604560,
+      "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image"
     }
   ],
   "publisher": "metricool",
@@ -82,5 +80,54 @@
   "metricool_brand_id": "8657287",
   "notes": [
     "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images."
-  ]
+  ],
+  "rotation": {
+    "rule": "One video a night at 02:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn).",
+    "active": [
+      {
+        "id": "dowhill",
+        "next_part": 1
+      },
+      {
+        "id": "kuldhara",
+        "next_part": 2
+      }
+    ],
+    "plan": [
+      {
+        "night": "2026-12-11",
+        "series": "dowhill",
+        "part": 1,
+        "status": "to schedule (images pending in Figma)"
+      },
+      {
+        "night": "2026-12-12",
+        "series": "kuldhara",
+        "part": 1,
+        "status": "scheduled",
+        "metricool_post_id": 461604560
+      },
+      {
+        "night": "2026-12-13",
+        "series": "dowhill",
+        "part": 2
+      },
+      {
+        "night": "2026-12-14",
+        "series": "kuldhara",
+        "part": 2
+      },
+      {
+        "night": "2026-12-15",
+        "series": "dowhill",
+        "part": 3
+      },
+      {
+        "night": "2026-12-16",
+        "series": "kuldhara",
+        "part": 3
+      }
+    ]
+  },
+  "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl"
 }
