@@ -41,11 +41,12 @@
         },
         {
           "img": "shadow_window.png",
-          "hi": "आख़िर उस रात क्या हुआ था? पूरा गाँव, बिना कोई आवाज़ किए, कहाँ चला गया? पार्ट दो, कल रात दो बजे… फ़ॉलो कर लो।",
-          "en": "So what happened that night? Where did an entire village go, without a sound? Part two, tomorrow night… follow.",
+          "hi": "आख़िर उस रात क्या हुआ था? पूरा गाँव, बिना कोई आवाज़ किए, कहाँ चला गया? पार्ट दो, परसों रात दो बजे… फ़ॉलो कर लो।",
+          "en": "So what happened that night? Where did an entire village go, without a sound? Part two, the night after tomorrow… follow.",
           "cliff": true
         }
-      ]
+      ],
+      "cover_hi": "एक ही रात में\nपूरा गाँव ग़ायब!"
     },
     {
       "part": 2,
@@ -79,11 +80,12 @@
         },
         {
           "img": "ruins_dusk.png",
-          "hi": "सुबह तक, एक भी इंसान नहीं बचा। पर जाने से पहले, उन्होंने इस ज़मीन को कुछ दे दिया था… पार्ट तीन, कल रात दो बजे… फ़ॉलो कर लो।",
-          "en": "By morning, not one person was left. But before leaving, they gave this land something… Part three, tomorrow night… follow.",
+          "hi": "सुबह तक, एक भी इंसान नहीं बचा। पर जाने से पहले, उन्होंने इस ज़मीन को कुछ दे दिया था… पार्ट तीन, परसों रात दो बजे… फ़ॉलो कर लो।",
+          "en": "By morning, not one person was left. But before leaving, they gave this land something… Part three, the night after tomorrow… follow.",
           "cliff": true
         }
-      ]
+      ],
+      "cover_hi": "आधी रात का\nफ़ैसला"
     },
     {
       "part": 3,
@@ -121,7 +123,9 @@
           "en": "So then… who walks these empty lanes at night? Would you spend one night in Kuldhara? Tell me in the comments… and follow, for the next true horror story.",
           "cliff": true
         }
-      ]
+      ],
+      "cover_hi": "कुलधरा का\nश्राप",
+      "cover_img": "ruins_dusk.png"
     }
   ],
   "hashtags_hi": "#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #shorts",

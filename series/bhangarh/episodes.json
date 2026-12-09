@@ -13,78 +13,117 @@
       "title_hi": "भारत की वो जगह जहाँ रात में जाना सरकार ने मना किया है 😨 | भानगढ़ Part 1",
       "title_en": "India's Fort The Government Bans You From At Night 😨 | Bhangarh Part 1",
       "scenes": [
-        {"img": "fort_night.png",
-         "hi": "भारत में एक ऐसी जगह है… जहाँ सूरज ढलने के बाद जाना, सरकार ने ख़ुद मना कर रखा है।",
-         "en": "There is a place in India… where the government itself has banned you from entering after sunset."},
-        {"img": "bazaar.png",
-         "hi": "राजस्थान का अलवर। अरावली की पहाड़ियों के बीच खड़ा है भानगढ़ का किला। सन पंद्रह सौ तिहत्तर में बना। कभी यहाँ हज़ारों घर थे, बाज़ार थे, मंदिर थे।",
-         "en": "Alwar, Rajasthan. Hidden in the Aravalli hills stands Bhangarh Fort, built in fifteen seventy-three. It once had thousands of homes, markets and temples."},
-        {"img": "warning_gate.png",
-         "hi": "आज… यहाँ एक भी इंसान नहीं रहता। बस टूटी दीवारें हैं… और दरवाज़े पर लगा, भारतीय पुरातत्व सर्वेक्षण का एक बोर्ड।",
-         "en": "Today… not a single person lives here. Only broken walls… and a board at the gate, put up by the Archaeological Survey of India."},
-        {"img": "warning_gate.png",
-         "hi": "बोर्ड पर लिखा है… सूर्योदय से पहले, और सूर्यास्त के बाद… किले में घुसना सख़्त मना है।",
-         "en": "It says… entering the fort before sunrise, or after sunset… is strictly prohibited."},
-        {"img": "ghost_woman.png",
-         "hi": "गाँव वाले कहते हैं, रात को अंदर से पायलों की आवाज़ आती है… किसी औरत के रोने की… और अंधेरे में कोई, एक नाम पुकारता है।",
-         "en": "Villagers say that at night you can hear anklets inside… a woman crying… and someone in the dark, calling out a name."},
-        {"img": "tantrik.png",
-         "hi": "किसका नाम? इसका जवाब छिपा है… एक राजकुमारी और एक तांत्रिक की कहानी में। पार्ट टू में बताऊँगा। फ़ॉलो कर लो… वरना ये कहानी अधूरी रह जाएगी।",
-         "en": "Whose name? The answer is hidden… in the story of a princess and a tantrik. Part two is next. Follow… or this story stays unfinished.",
-         "cliff": true}
-      ]
+        {
+          "img": "fort_night.png",
+          "hi": "भारत में एक ऐसी जगह है… जहाँ सूरज ढलने के बाद जाना, सरकार ने ख़ुद मना कर रखा है।",
+          "en": "There is a place in India… where the government itself has banned you from entering after sunset."
+        },
+        {
+          "img": "bazaar.png",
+          "hi": "राजस्थान का अलवर। अरावली की पहाड़ियों के बीच खड़ा है भानगढ़ का किला। सन पंद्रह सौ तिहत्तर में बना। कभी यहाँ हज़ारों घर थे, बाज़ार थे, मंदिर थे।",
+          "en": "Alwar, Rajasthan. Hidden in the Aravalli hills stands Bhangarh Fort, built in fifteen seventy-three. It once had thousands of homes, markets and temples."
+        },
+        {
+          "img": "warning_gate.png",
+          "hi": "आज… यहाँ एक भी इंसान नहीं रहता। बस टूटी दीवारें हैं… और दरवाज़े पर लगा, भारतीय पुरातत्व सर्वेक्षण का एक बोर्ड।",
+          "en": "Today… not a single person lives here. Only broken walls… and a board at the gate, put up by the Archaeological Survey of India."
+        },
+        {
+          "img": "warning_gate.png",
+          "hi": "बोर्ड पर लिखा है… सूर्योदय से पहले, और सूर्यास्त के बाद… किले में घुसना सख़्त मना है।",
+          "en": "It says… entering the fort before sunrise, or after sunset… is strictly prohibited."
+        },
+        {
+          "img": "ghost_woman.png",
+          "hi": "गाँव वाले कहते हैं, रात को अंदर से पायलों की आवाज़ आती है… किसी औरत के रोने की… और अंधेरे में कोई, एक नाम पुकारता है।",
+          "en": "Villagers say that at night you can hear anklets inside… a woman crying… and someone in the dark, calling out a name."
+        },
+        {
+          "img": "tantrik.png",
+          "hi": "किसका नाम? इसका जवाब छिपा है… एक राजकुमारी और एक तांत्रिक की कहानी में। पार्ट टू में बताऊँगा। फ़ॉलो कर लो… वरना ये कहानी अधूरी रह जाएगी।",
+          "en": "Whose name? The answer is hidden… in the story of a princess and a tantrik. Part two is next. Follow… or this story stays unfinished.",
+          "cliff": true
+        }
+      ],
+      "cover_hi": "रात में यहाँ\nजाना मना है!"
     },
     {
       "part": 2,
       "title_hi": "राजकुमारी रत्नावती और तांत्रिक का काला जादू 🩸 | भानगढ़ Part 2",
       "title_en": "The Princess, The Tantrik & The Cursed Oil 🩸 | Bhangarh Part 2",
       "scenes": [
-        {"img": "princess.png",
-         "hi": "भानगढ़ की राजकुमारी, रत्नावती। कहते हैं, उसकी ख़ूबसूरती की चर्चा पूरे राजस्थान में थी।",
-         "en": "Princess Ratnavati of Bhangarh. They say her beauty was talked about across all of Rajasthan."},
-        {"img": "tantrik.png",
-         "hi": "उसी नगर में रहता था एक तांत्रिक, सिंघिया। काले जादू का माहिर। वो राजकुमारी को चाहने लगा… पर जानता था, ये रिश्ता कभी नहीं हो सकता।",
-         "en": "In the same town lived a tantrik named Singhia, a master of black magic. He fell for the princess… but he knew she could never be his."},
-        {"img": "market.png",
-         "hi": "एक दिन बाज़ार में, उसने राजकुमारी की दासी को देखा। वो राजकुमारी के लिए, ख़ुशबूदार तेल ख़रीद रही थी।",
-         "en": "One day in the market, he saw the princess's maid. She was buying scented oil, for the princess."},
-        {"img": "oil_bottle.png",
-         "hi": "सिंघिया ने चुपके से उस तेल पर मंत्र फूँक दिया। जो भी उसे लगाता… वो सीधा तांत्रिक के पास खिंचा चला आता।",
-         "en": "Singhia secretly cast a spell on that oil. Whoever wore it… would be pulled straight to him."},
-        {"img": "princess.png",
-         "hi": "लेकिन जैसे ही रत्नावती ने शीशी हाथ में ली… उसे समझ आ गया, कि इसमें कुछ गड़बड़ है।",
-         "en": "But the moment Ratnavati held the bottle… she knew something was wrong."},
-        {"img": "oil_bottle.png",
-         "hi": "उसने वो शीशी ज़मीन पर फेंक दी… और फिर जो हुआ, उसने पूरे भानगढ़ की किस्मत बदल दी। पार्ट थ्री अगले वीडियो में। फ़ॉलो कर लो।",
-         "en": "She threw the bottle to the ground… and what happened next sealed the fate of all of Bhangarh. Part three is next. Follow so you don't miss it.",
-         "cliff": true}
-      ]
+        {
+          "img": "princess.png",
+          "hi": "भानगढ़ की राजकुमारी, रत्नावती। कहते हैं, उसकी ख़ूबसूरती की चर्चा पूरे राजस्थान में थी।",
+          "en": "Princess Ratnavati of Bhangarh. They say her beauty was talked about across all of Rajasthan."
+        },
+        {
+          "img": "tantrik.png",
+          "hi": "उसी नगर में रहता था एक तांत्रिक, सिंघिया। काले जादू का माहिर। वो राजकुमारी को चाहने लगा… पर जानता था, ये रिश्ता कभी नहीं हो सकता।",
+          "en": "In the same town lived a tantrik named Singhia, a master of black magic. He fell for the princess… but he knew she could never be his."
+        },
+        {
+          "img": "market.png",
+          "hi": "एक दिन बाज़ार में, उसने राजकुमारी की दासी को देखा। वो राजकुमारी के लिए, ख़ुशबूदार तेल ख़रीद रही थी।",
+          "en": "One day in the market, he saw the princess's maid. She was buying scented oil, for the princess."
+        },
+        {
+          "img": "oil_bottle.png",
+          "hi": "सिंघिया ने चुपके से उस तेल पर मंत्र फूँक दिया। जो भी उसे लगाता… वो सीधा तांत्रिक के पास खिंचा चला आता।",
+          "en": "Singhia secretly cast a spell on that oil. Whoever wore it… would be pulled straight to him."
+        },
+        {
+          "img": "princess.png",
+          "hi": "लेकिन जैसे ही रत्नावती ने शीशी हाथ में ली… उसे समझ आ गया, कि इसमें कुछ गड़बड़ है।",
+          "en": "But the moment Ratnavati held the bottle… she knew something was wrong."
+        },
+        {
+          "img": "oil_bottle.png",
+          "hi": "उसने वो शीशी ज़मीन पर फेंक दी… और फिर जो हुआ, उसने पूरे भानगढ़ की किस्मत बदल दी। पार्ट थ्री अगले वीडियो में। फ़ॉलो कर लो।",
+          "en": "She threw the bottle to the ground… and what happened next sealed the fate of all of Bhangarh. Part three is next. Follow so you don't miss it.",
+          "cliff": true
+        }
+      ],
+      "cover_hi": "तांत्रिक का\nकाला जादू"
     },
     {
       "part": 3,
       "title_hi": "मरते तांत्रिक का श्राप… और भानगढ़ का सच 💀 | भानगढ़ Part 3",
       "title_en": "The Dying Tantrik's Curse… And The Truth About Bhangarh 💀 | Part 3",
       "scenes": [
-        {"img": "boulder.png",
-         "hi": "जैसे ही तेल ज़मीन पर गिरा, वो एक भारी चट्टान बन गया… और लुढ़कता हुआ, सीधा सिंघिया पर जा गिरा।",
-         "en": "The moment the oil hit the ground, it became a massive boulder… and it rolled, straight onto Singhia."},
-        {"img": "tantrik.png",
-         "hi": "मरते-मरते तांत्रिक ने श्राप दिया… भानगढ़ बर्बाद हो जाएगा। और यहाँ की आत्माएँ, कभी मुक्त नहीं होंगी।",
-         "en": "With his last breath, the tantrik cursed them… Bhangarh will be destroyed. And the souls here, will never be free."},
-        {"img": "war.png",
-         "hi": "कहानी कहती है, कुछ ही समय बाद युद्ध हुआ… और राजकुमारी समेत, पूरा नगर ख़त्म हो गया।",
-         "en": "The legend says a war came soon after… and the whole town, the princess too, was wiped out."},
-        {"img": "chhatri.png",
-         "hi": "एक और कहानी है… साधु बालू नाथ की। उनकी एक शर्त टूटी, और उनके श्राप से किला उजड़ गया। पहाड़ी पर एक पुरानी छतरी, आज भी किले को देखती है।",
-         "en": "There's another version… the sage Balu Nath. One promise to him was broken, and his curse emptied the fort. An old chhatri on the hill still watches over it."},
-        {"img": "eyes.png",
-         "hi": "इतिहास कहता है, सत्रह सौ तिरासी के अकाल के बाद, लोग भानगढ़ छोड़ गए। और रात में, इन खंडहरों में जंगली जानवर घूमते हैं।",
-         "en": "History says people left Bhangarh after the famine of seventeen eighty-three. And at night, wild animals roam these ruins."},
-        {"img": "fort_night.png",
-         "hi": "तो फिर… रात को वो पायलें किसकी बजती हैं? आप होते, तो क्या रात में अंदर जाते? कमेंट में बताओ… और अगली सच्ची डरावनी कहानी के लिए, फ़ॉलो करो।",
-         "en": "So then… whose anklets ring here at night? Would you go inside after dark? Tell me in the comments… and follow, for the next true horror story.",
-         "cliff": true}
-      ]
+        {
+          "img": "boulder.png",
+          "hi": "जैसे ही तेल ज़मीन पर गिरा, वो एक भारी चट्टान बन गया… और लुढ़कता हुआ, सीधा सिंघिया पर जा गिरा।",
+          "en": "The moment the oil hit the ground, it became a massive boulder… and it rolled, straight onto Singhia."
+        },
+        {
+          "img": "tantrik.png",
+          "hi": "मरते-मरते तांत्रिक ने श्राप दिया… भानगढ़ बर्बाद हो जाएगा। और यहाँ की आत्माएँ, कभी मुक्त नहीं होंगी।",
+          "en": "With his last breath, the tantrik cursed them… Bhangarh will be destroyed. And the souls here, will never be free."
+        },
+        {
+          "img": "war.png",
+          "hi": "कहानी कहती है, कुछ ही समय बाद युद्ध हुआ… और राजकुमारी समेत, पूरा नगर ख़त्म हो गया।",
+          "en": "The legend says a war came soon after… and the whole town, the princess too, was wiped out."
+        },
+        {
+          "img": "chhatri.png",
+          "hi": "एक और कहानी है… साधु बालू नाथ की। उनकी एक शर्त टूटी, और उनके श्राप से किला उजड़ गया। पहाड़ी पर एक पुरानी छतरी, आज भी किले को देखती है।",
+          "en": "There's another version… the sage Balu Nath. One promise to him was broken, and his curse emptied the fort. An old chhatri on the hill still watches over it."
+        },
+        {
+          "img": "eyes.png",
+          "hi": "इतिहास कहता है, सत्रह सौ तिरासी के अकाल के बाद, लोग भानगढ़ छोड़ गए। और रात में, इन खंडहरों में जंगली जानवर घूमते हैं।",
+          "en": "History says people left Bhangarh after the famine of seventeen eighty-three. And at night, wild animals roam these ruins."
+        },
+        {
+          "img": "fort_night.png",
+          "hi": "तो फिर… रात को वो पायलें किसकी बजती हैं? आप होते, तो क्या रात में अंदर जाते? कमेंट में बताओ… और अगली सच्ची डरावनी कहानी के लिए, फ़ॉलो करो।",
+          "en": "So then… whose anklets ring here at night? Would you go inside after dark? Tell me in the comments… and follow, for the next true horror story.",
+          "cliff": true
+        }
+      ],
+      "cover_hi": "भानगढ़ का\nअसली सच"
     }
   ],
   "hashtags_hi": "#horrorstory #bhangarh #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #rajasthan #shorts",
