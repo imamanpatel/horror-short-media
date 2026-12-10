@@ -25,27 +25,39 @@
       "title_hi": "भारत की 'डेथ रोड', जहाँ दिखता है बिना सिर वाला लड़का 😨 | डाउ हिल Part 1",
       "title_en": "India's 'Death Road' Where A Headless Boy Walks 😨 | Dow Hill Part 1",
       "cover_hi": "बिना सिर वाला\nलड़का!",
-      "cover_img": "headless_boy.png",
+      "cover_img": "road_headless.png",
       "scenes": [
-        {"img": "death_road.png",
-         "hi": "पश्चिम बंगाल की पहाड़ियों में एक सड़क है… जिसे वहाँ के लोग, डेथ रोड कहते हैं।",
-         "en": "In the hills of West Bengal there is a road… that the locals call the Death Road."},
-        {"img": "kurseong_hills.png",
-         "hi": "दार्जिलिंग से क़रीब तीस किलोमीटर दूर है कर्सियांग। और उसके ऊपर, घने चीड़ के जंगलों से घिरी पहाड़ी, डाउ हिल।",
-         "en": "About thirty kilometres from Darjeeling lies Kurseong. And above it, wrapped in dense pine forest, is Dow Hill."},
-        {"img": "death_road.png",
-         "hi": "डाउ हिल रोड से फ़ॉरेस्ट ऑफ़िस तक जाता एक छोटा सा रास्ता… दोनों तरफ़ सिर्फ़ जंगल, और एक भी घर नहीं।",
-         "en": "A short stretch from Dow Hill Road to the Forest Office… nothing on either side but forest, and not a single house."},
-        {"img": "woodcutter.png",
-         "hi": "यहाँ लकड़ी काटने वाले कहते हैं, धुंध में अक्सर एक लड़का दिखता है… स्कूल की यूनिफ़ॉर्म में, बिल्कुल अकेला।",
-         "en": "Woodcutters here say a boy often appears in the mist… in a school uniform, completely alone."},
-        {"img": "boy_mist.png",
-         "hi": "वो कुछ दूर साथ-साथ चलता है… और फिर पेड़ों के पीछे ग़ायब हो जाता है। लेकिन जिसने भी उसे ग़ौर से देखा… उसकी चीख़ निकल गई।",
-         "en": "He walks alongside for a while… then vanishes behind the trees. But everyone who looked at him closely… screamed."},
-        {"img": "headless_boy.png",
-         "hi": "क्योंकि उस लड़के का… सिर ही नहीं था। वो कौन है? और जो उसे एक बार देख ले, उसके साथ क्या होता है? पार्ट दो, परसों रात दो बजे… फ़ॉलो कर लो।",
-         "en": "Because the boy… had no head. Who is he? And what happens to those who see him once? Part two, the night after tomorrow… follow.",
-         "cliff": true}
+        {
+          "img": "death_road.png",
+          "hi": "पश्चिम बंगाल की पहाड़ियों में एक सड़क है… जिसे वहाँ के लोग, डेथ रोड कहते हैं।",
+          "en": "In the hills of West Bengal there is a road… that the locals call the Death Road."
+        },
+        {
+          "img": "pine_forest.png",
+          "hi": "दार्जिलिंग से क़रीब तीस किलोमीटर दूर है कर्सियांग। और उसके ऊपर, घने चीड़ के जंगलों से घिरी पहाड़ी, डाउ हिल।",
+          "en": "About thirty kilometres from Darjeeling lies Kurseong. And above it, wrapped in dense pine forest, is Dow Hill."
+        },
+        {
+          "img": "death_road.png",
+          "hi": "डाउ हिल रोड से फ़ॉरेस्ट ऑफ़िस तक जाता एक छोटा सा रास्ता… दोनों तरफ़ सिर्फ़ जंगल, और एक भी घर नहीं।",
+          "en": "A short stretch from Dow Hill Road to the Forest Office… nothing on either side but forest, and not a single house."
+        },
+        {
+          "img": "road_boy.png",
+          "hi": "यहाँ लकड़ी काटने वाले कहते हैं, धुंध में अक्सर एक लड़का दिखता है… स्कूल की यूनिफ़ॉर्म में, बिल्कुल अकेला।",
+          "en": "Woodcutters here say a boy often appears in the mist… in a school uniform, completely alone."
+        },
+        {
+          "img": "road_boy_close.png",
+          "hi": "वो कुछ दूर साथ-साथ चलता है… और फिर पेड़ों के पीछे ग़ायब हो जाता है। लेकिन जिसने भी उसे ग़ौर से देखा… उसकी चीख़ निकल गई।",
+          "en": "He walks alongside for a while… then vanishes behind the trees. But everyone who looked at him closely… screamed."
+        },
+        {
+          "img": "road_headless.png",
+          "hi": "क्योंकि उस लड़के का… सिर ही नहीं था। वो कौन है? और जो उसे एक बार देख ले, उसके साथ क्या होता है? पार्ट दो, परसों रात दो बजे… फ़ॉलो कर लो।",
+          "en": "Because the boy… had no head. Who is he? And what happens to those who see him once? Part two, the night after tomorrow… follow.",
+          "cliff": true
+        }
       ]
     },
     {
@@ -55,25 +67,37 @@
       "cover_hi": "एक बार देखा…\nतो फिर दिखेगा!",
       "cover_img": "corridor.png",
       "scenes": [
-        {"img": "headless_boy.png",
-         "hi": "कहते हैं, डाउ हिल के बिना सिर वाले लड़के को जिसने एक बार देख लिया… वो उसे दोबारा ज़रूर देखता है।",
-         "en": "They say whoever sees the headless boy of Dow Hill once… is bound to see him again."},
-        {"img": "boy_mist.png",
-         "hi": "पहले वो सपनों में आता है… और फिर, जागते हुए भी, पीछे-पीछे चलने लगता है।",
-         "en": "First he comes in your dreams… and then, even when you are awake, he starts following you."},
-        {"img": "school_exterior.png",
-         "hi": "इसी जंगल के पास है एक बहुत पुराना स्कूल। सन अठारह सौ उनासी में, अंग्रेज़ों ने यहाँ डाउ हिल स्कूल खोला था।",
-         "en": "Close to this forest stands a very old school. In eighteen seventy-nine, the British opened Dow Hill School here."},
-        {"img": "school_exterior.png",
-         "hi": "आज वो विक्टोरिया बॉयज़ स्कूल कहलाता है। और हर साल, दिसंबर से मार्च तक, सर्दियों की छुट्टियों में वो ख़ाली रहता है।",
-         "en": "Today it is called Victoria Boys' School. And every year, from December to March, it stands empty for the winter holidays."},
-        {"img": "corridor.png",
-         "hi": "लोग कहते हैं, तब भी ख़ाली गलियारों में क़दमों की आवाज़ आती है… लड़कों की फुसफुसाहट… और एक खिड़की पर कोई खड़ा दिखता है।",
-         "en": "People say that even then, footsteps echo in the empty corridors… boys whispering… and someone standing at a window."},
-        {"img": "red_eyes.png",
-         "hi": "और जंगल में… अंधेरे से घूरती दो लाल आँखें। ये सब सच है, या सिर्फ़ कहानी? पार्ट तीन, परसों रात दो बजे… फ़ॉलो कर लो।",
-         "en": "And in the forest… two red eyes staring out of the dark. Is any of it real, or just a story? Part three, the night after tomorrow… follow.",
-         "cliff": true}
+        {
+          "img": "headless_boy.png",
+          "hi": "कहते हैं, डाउ हिल के बिना सिर वाले लड़के को जिसने एक बार देख लिया… वो उसे दोबारा ज़रूर देखता है।",
+          "en": "They say whoever sees the headless boy of Dow Hill once… is bound to see him again."
+        },
+        {
+          "img": "boy_mist.png",
+          "hi": "पहले वो सपनों में आता है… और फिर, जागते हुए भी, पीछे-पीछे चलने लगता है।",
+          "en": "First he comes in your dreams… and then, even when you are awake, he starts following you."
+        },
+        {
+          "img": "school_exterior.png",
+          "hi": "इसी जंगल के पास है एक बहुत पुराना स्कूल। सन अठारह सौ उनासी में, अंग्रेज़ों ने यहाँ डाउ हिल स्कूल खोला था।",
+          "en": "Close to this forest stands a very old school. In eighteen seventy-nine, the British opened Dow Hill School here."
+        },
+        {
+          "img": "school_exterior.png",
+          "hi": "आज वो विक्टोरिया बॉयज़ स्कूल कहलाता है। और हर साल, दिसंबर से मार्च तक, सर्दियों की छुट्टियों में वो ख़ाली रहता है।",
+          "en": "Today it is called Victoria Boys' School. And every year, from December to March, it stands empty for the winter holidays."
+        },
+        {
+          "img": "corridor.png",
+          "hi": "लोग कहते हैं, तब भी ख़ाली गलियारों में क़दमों की आवाज़ आती है… लड़कों की फुसफुसाहट… और एक खिड़की पर कोई खड़ा दिखता है।",
+          "en": "People say that even then, footsteps echo in the empty corridors… boys whispering… and someone standing at a window."
+        },
+        {
+          "img": "red_eyes.png",
+          "hi": "और जंगल में… अंधेरे से घूरती दो लाल आँखें। ये सब सच है, या सिर्फ़ कहानी? पार्ट तीन, परसों रात दो बजे… फ़ॉलो कर लो।",
+          "en": "And in the forest… two red eyes staring out of the dark. Is any of it real, or just a story? Part three, the night after tomorrow… follow.",
+          "cliff": true
+        }
       ]
     },
     {
@@ -83,28 +107,41 @@
       "cover_hi": "धुंध में\nधूसर औरत",
       "cover_img": "grey_lady.png",
       "scenes": [
-        {"img": "grey_lady.png",
-         "hi": "डाउ हिल के जंगल में सिर्फ़ वो लड़का नहीं है। कहते हैं, यहाँ धूसर कपड़ों में एक औरत भी भटकती है।",
-         "en": "The boy is not the only one in the Dow Hill forest. They say a woman in grey wanders here too."},
-        {"img": "death_road.png",
-         "hi": "कुछ लोग कहते हैं, वो पीछे-पीछे दौड़ती है… पर मुड़कर देखो, तो बस धुंध।",
-         "en": "Some say she runs after people… but turn around, and there is only mist."},
-        {"img": "red_eyes.png",
-         "hi": "कई स्थानीय लोग मानते हैं कि उस जंगल में कुछ है, जो हर आने-जाने वाले को देखता रहता है।",
-         "en": "Many locals believe something in that forest watches everyone who passes through."},
-        {"img": "school_exterior.png",
-         "hi": "लेकिन वहाँ के स्कूलों के पुराने कर्मचारी कहते हैं, ये सारी भूतिया कहानियाँ बिल्कुल बेबुनियाद हैं।",
-         "en": "But long-time staff at the schools there say these ghost stories are completely baseless."},
-        {"img": "kurseong_hills.png",
-         "hi": "सच ये है कि साल के ज़्यादातर महीने, डाउ हिल बच्चों की हँसी से भरा रहता है। शायद ये कहानियाँ, धुंध, सन्नाटे और घने जंगल से पैदा हुईं।",
-         "en": "In truth, for most of the year Dow Hill is full of schoolchildren's laughter. Perhaps these stories were born of mist, silence and deep forest."},
-        {"img": "headless_boy.png",
-         "hi": "तो फिर… डेथ रोड की धुंध में, वो बिना सिर वाला लड़का कौन है? आप होते, तो क्या रात में उस सड़क से गुज़रते? कमेंट में बताओ… और अगली सच्ची डरावनी कहानी के लिए, फ़ॉलो करो।",
-         "en": "So then… who is the headless boy in the mist of the Death Road? Would you walk that road at night? Tell me in the comments… and follow, for the next true horror story.",
-         "cliff": true}
+        {
+          "img": "grey_lady.png",
+          "hi": "डाउ हिल के जंगल में सिर्फ़ वो लड़का नहीं है। कहते हैं, यहाँ धूसर कपड़ों में एक औरत भी भटकती है।",
+          "en": "The boy is not the only one in the Dow Hill forest. They say a woman in grey wanders here too."
+        },
+        {
+          "img": "death_road.png",
+          "hi": "कुछ लोग कहते हैं, वो पीछे-पीछे दौड़ती है… पर मुड़कर देखो, तो बस धुंध।",
+          "en": "Some say she runs after people… but turn around, and there is only mist."
+        },
+        {
+          "img": "red_eyes.png",
+          "hi": "कई स्थानीय लोग मानते हैं कि उस जंगल में कुछ है, जो हर आने-जाने वाले को देखता रहता है।",
+          "en": "Many locals believe something in that forest watches everyone who passes through."
+        },
+        {
+          "img": "school_exterior.png",
+          "hi": "लेकिन वहाँ के स्कूलों के पुराने कर्मचारी कहते हैं, ये सारी भूतिया कहानियाँ बिल्कुल बेबुनियाद हैं।",
+          "en": "But long-time staff at the schools there say these ghost stories are completely baseless."
+        },
+        {
+          "img": "kurseong_hills.png",
+          "hi": "सच ये है कि साल के ज़्यादातर महीने, डाउ हिल बच्चों की हँसी से भरा रहता है। शायद ये कहानियाँ, धुंध, सन्नाटे और घने जंगल से पैदा हुईं।",
+          "en": "In truth, for most of the year Dow Hill is full of schoolchildren's laughter. Perhaps these stories were born of mist, silence and deep forest."
+        },
+        {
+          "img": "headless_boy.png",
+          "hi": "तो फिर… डेथ रोड की धुंध में, वो बिना सिर वाला लड़का कौन है? आप होते, तो क्या रात में उस सड़क से गुज़रते? कमेंट में बताओ… और अगली सच्ची डरावनी कहानी के लिए, फ़ॉलो करो।",
+          "en": "So then… who is the headless boy in the mist of the Death Road? Would you walk that road at night? Tell me in the comments… and follow, for the next true horror story.",
+          "cliff": true
+        }
       ]
     }
   ],
   "hashtags_hi": "#horrorstory #dowhill #kurseong #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #darjeeling #shorts",
-  "hashtags_en": "#horrorstory #dowhill #kurseong #hauntedindia #truehorror #hauntedplaces #scarystories #darjeeling #shorts"
+  "hashtags_en": "#horrorstory #dowhill #kurseong #hauntedindia #truehorror #hauntedplaces #scarystories #darjeeling #shorts",
+  "images_note": "Part 1 uses stand-ins built from death_road.png because Figma's MCP limit blocked downloading the generated images; Parts 2-3 still need the images in images_pending_figma."
 }
