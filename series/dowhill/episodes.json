@@ -68,12 +68,12 @@
       "cover_img": "corridor.png",
       "scenes": [
         {
-          "img": "headless_boy.png",
+          "img": "road_headless.png",
           "hi": "कहते हैं, डाउ हिल के बिना सिर वाले लड़के को जिसने एक बार देख लिया… वो उसे दोबारा ज़रूर देखता है।",
           "en": "They say whoever sees the headless boy of Dow Hill once… is bound to see him again."
         },
         {
-          "img": "boy_mist.png",
+          "img": "road_boy_close.png",
           "hi": "पहले वो सपनों में आता है… और फिर, जागते हुए भी, पीछे-पीछे चलने लगता है।",
           "en": "First he comes in your dreams… and then, even when you are awake, he starts following you."
         },
@@ -143,5 +143,5 @@
   ],
   "hashtags_hi": "#horrorstory #dowhill #kurseong #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #darjeeling #shorts",
   "hashtags_en": "#horrorstory #dowhill #kurseong #hauntedindia #truehorror #hauntedplaces #scarystories #darjeeling #shorts",
-  "images_note": "Part 1 uses stand-ins built from death_road.png because Figma's MCP limit blocked downloading the generated images; Parts 2-3 still need the images in images_pending_figma."
+  "images_note": "Part 1 uses stand-ins built from death_road.png. Part 2: school_exterior, corridor and red_eyes are drawn locally with tools/dowhill_art.py (Figma still at its MCP limit on 2026-12-10); headless_boy/boy_mist replaced by road_headless/road_boy_close. If the Figma images in images_pending_figma are fetched later, they overwrite the drawn ones for Part 3."
 }
