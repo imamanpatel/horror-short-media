@@ -55,7 +55,7 @@
       "metricool_post_id": 459295183
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-14",
       "series": "kuldhara",
       "part": 1,
       "scheduled": [
@@ -66,18 +66,38 @@
         "instagram",
         "youtube"
       ],
-      "metricool_post_id": 461604560,
-      "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image"
+      "metricool_post_id": 461912672,
+      "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image; moved again to 2026-12-14 for the Lucknow experiment"
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "series": "dowhill",
       "part": 1,
       "scheduled": [
         "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
       ],
-      "metricool_post_id": 461707752,
-      "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images"
+      "metricool_post_id": 461912680,
+      "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images; moved to 2026-12-13 for the Lucknow experiment"
+    },
+    {
+      "date": "2026-12-11",
+      "series": "lucknow",
+      "part": 1,
+      "scheduled": [
+        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+      ],
+      "metricool_post_id": 461915585,
+      "note": "Experiment: Aman's script, 99.5 s, art drawn with tools/lucknow_art.py. Compare its views/comments with the real-story episodes."
+    },
+    {
+      "date": "2026-12-12",
+      "series": "lucknow",
+      "part": 2,
+      "scheduled": [
+        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+      ],
+      "metricool_post_id": 461915608,
+      "note": "103.6 s"
     }
   ],
   "publisher": "metricool",
@@ -89,10 +109,11 @@
   "posts_per_day": "one video (Hindi) on YouTube + Instagram",
   "metricool_brand_id": "8657287",
   "notes": [
-    "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images."
+    "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images.",
+    "2026-12-10: Figma still at its MCP limit. When Figma is blocked, scenes can be drawn locally with cairo (see tools/lucknow_art.py) instead of reusing images."
   ],
   "rotation": {
-    "rule": "One video a night at 02:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn).",
+    "rule": "One video a night at 02:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn). Follow 'plan' first: nights already listed there (including one-off series like 'lucknow') are fixed; only nights not in the plan are filled by the alternation.",
     "active": [
       {
         "id": "dowhill",
@@ -106,35 +127,50 @@
     "plan": [
       {
         "night": "2026-12-11",
-        "series": "dowhill",
+        "series": "lucknow",
         "part": 1,
         "status": "scheduled",
-        "metricool_post_id": 461707752
+        "metricool_post_id": 461915585,
+        "note": "One-off experiment: Aman's own script (fiction), not in rotation"
       },
       {
         "night": "2026-12-12",
-        "series": "kuldhara",
-        "part": 1,
+        "series": "lucknow",
+        "part": 2,
         "status": "scheduled",
-        "metricool_post_id": 461604560
+        "metricool_post_id": 461915608
       },
       {
         "night": "2026-12-13",
         "series": "dowhill",
-        "part": 2
+        "part": 1,
+        "status": "scheduled",
+        "metricool_post_id": 461912680
       },
       {
         "night": "2026-12-14",
         "series": "kuldhara",
-        "part": 2
+        "part": 1,
+        "status": "scheduled",
+        "metricool_post_id": 461912672
       },
       {
         "night": "2026-12-15",
         "series": "dowhill",
-        "part": 3
+        "part": 2
       },
       {
         "night": "2026-12-16",
+        "series": "kuldhara",
+        "part": 2
+      },
+      {
+        "night": "2026-12-17",
+        "series": "dowhill",
+        "part": 3
+      },
+      {
+        "night": "2026-12-18",
         "series": "kuldhara",
         "part": 3
       }

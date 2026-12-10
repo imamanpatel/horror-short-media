@@ -66,3 +66,9 @@ Check one frame per video with ffmpeg + Read before publishing. Hindi video must
 
 ## Alternating stories
 - Two series run at once and alternate nightly (see state.json `rotation`). Captions say "परसों रात 2 बजे" for the next part.
+
+## User-supplied scripts
+When Aman gives a script, keep his wording; only convert Romanised Hindi to Devanagari so the Hindi voice reads it
+correctly. Keep it as its own series (e.g. `series/lucknow`), put its nights in `state.json` rotation.plan,
+and shift the rotation so each "परसों" promise still holds. Label the caption "Fictional story" if it isn't a real case.
+If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
