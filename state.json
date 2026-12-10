@@ -68,6 +68,16 @@
       ],
       "metricool_post_id": 461604560,
       "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image"
+    },
+    {
+      "date": "2026-12-11",
+      "series": "dowhill",
+      "part": 1,
+      "scheduled": [
+        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+      ],
+      "metricool_post_id": 461707752,
+      "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images"
     }
   ],
   "publisher": "metricool",
@@ -86,7 +96,7 @@
     "active": [
       {
         "id": "dowhill",
-        "next_part": 1
+        "next_part": 2
       },
       {
         "id": "kuldhara",
@@ -98,7 +108,8 @@
         "night": "2026-12-11",
         "series": "dowhill",
         "part": 1,
-        "status": "to schedule (images pending in Figma)"
+        "status": "scheduled",
+        "metricool_post_id": 461707752
       },
       {
         "night": "2026-12-12",
