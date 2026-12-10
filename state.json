@@ -52,7 +52,11 @@
         "instagram",
         "youtube"
       ],
-      "metricool_post_id": 459295183
+      "metricool_post_id": 459295183,
+      "published": {
+        "instagram": "https://www.instagram.com/reel/DgvcTEGJPzf/",
+        "youtube": "https://www.youtube.com/shorts/wU_NJDT-mCc"
+      }
     },
     {
       "date": "2026-12-14",
@@ -98,6 +102,21 @@
       ],
       "metricool_post_id": 461915608,
       "note": "103.6 s"
+    },
+    {
+      "date": "2026-12-15",
+      "series": "dowhill",
+      "part": 2,
+      "scheduled": [
+        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+      ],
+      "via": "Metricool connector (scheduled task run 2026-12-10 evening)",
+      "networks": [
+        "instagram",
+        "youtube"
+      ],
+      "metricool_post_id": 462398241,
+      "note": "54.4 s. Figma still at its MCP limit: school_exterior, corridor, red_eyes drawn with tools/dowhill_art.py; headless_boy/boy_mist -> road_headless/road_boy_close. December free-plan count after this: 16/20."
     }
   ],
   "publisher": "metricool",
@@ -110,14 +129,15 @@
   "metricool_brand_id": "8657287",
   "notes": [
     "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images.",
-    "2026-12-10: Figma still at its MCP limit. When Figma is blocked, scenes can be drawn locally with cairo (see tools/lucknow_art.py) instead of reusing images."
+    "2026-12-10: Figma still at its MCP limit. When Figma is blocked, scenes can be drawn locally with cairo (see tools/lucknow_art.py) instead of reusing images.",
+    "2026-12-10 evening: Free plan: December budget is 20 posts; 16 used after 2026-12-15, so 12-16 and 12-17 fill it. From 12-18 nothing fits until 1 Jan unless Aman upgrades or picks YouTube-only nights."
   ],
   "rotation": {
     "rule": "One video a night at 02:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn). Follow 'plan' first: nights already listed there (including one-off series like 'lucknow') are fixed; only nights not in the plan are filled by the alternation.",
     "active": [
       {
         "id": "dowhill",
-        "next_part": 2
+        "next_part": 3
       },
       {
         "id": "kuldhara",
@@ -157,7 +177,9 @@
       {
         "night": "2026-12-15",
         "series": "dowhill",
-        "part": 2
+        "part": 2,
+        "status": "scheduled",
+        "metricool_post_id": 462398241
       },
       {
         "night": "2026-12-16",
@@ -172,7 +194,25 @@
       {
         "night": "2026-12-18",
         "series": "kuldhara",
-        "part": 3
+        "part": 3,
+        "note": "Free plan: December budget is 20 posts; 16 used after 2026-12-15, so 12-16 and 12-17 fill it. From 12-18 nothing fits until 1 Jan unless Aman upgrades or picks YouTube-only nights."
+      },
+      {
+        "night": "2026-12-19",
+        "series": "shaniwarwada",
+        "part": 1,
+        "note": "Dow Hill ends 12-17; next todo story takes its turn"
+      },
+      {
+        "night": "2026-12-20",
+        "series": "dyatlov",
+        "part": 1,
+        "note": "Kuldhara ends 12-18; next todo story takes its turn"
+      },
+      {
+        "night": "2026-12-21",
+        "series": "shaniwarwada",
+        "part": 2
       }
     ]
   },
