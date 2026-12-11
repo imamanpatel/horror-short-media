@@ -121,6 +121,21 @@
       ],
       "metricool_post_id": 462398241,
       "note": "54.4 s. Figma still at its MCP limit: school_exterior, corridor, red_eyes drawn with tools/dowhill_art.py; headless_boy/boy_mist -> road_headless/road_boy_close. December free-plan count after this: 16/20."
+    },
+    {
+      "date": "2026-12-15",
+      "series": "kuldhara",
+      "part": 2,
+      "scheduled": [
+        "hi 22:00 IST Instagram Reel + YouTube Short, with cover"
+      ],
+      "via": "Metricool connector (scheduled task run 2026-12-11 evening)",
+      "networks": [
+        "instagram",
+        "youtube"
+      ],
+      "metricool_post_id": 463915582,
+      "note": "54.9 s, existing 8 Kuldhara images reused, existing cover. December free-plan count after this: 18/20 (12-16 Dow Hill P3 fills it)."
     }
   ],
   "publisher": "metricool",
@@ -135,7 +150,8 @@
     "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images.",
     "2026-12-10: Figma still at its MCP limit. When Figma is blocked, scenes can be drawn locally with cairo (see tools/lucknow_art.py) instead of reusing images.",
     "2026-12-10 evening: Free plan: December budget is 20 posts; 16 used after 2026-12-15, so 12-16 and 12-17 fill it. From 12-18 nothing fits until 1 Jan unless Aman upgrades or picks YouTube-only nights.",
-    "2026-12-11: Aman moved posting from 02:00 to 22:00 IST starting 11 Dec. Queued posts moved 4 h earlier (each to 22:00 the evening before); voice/caption promises changed to 'परसों रात दस/10 बजे'."
+    "2026-12-11: Aman moved posting from 02:00 to 22:00 IST starting 11 Dec. Queued posts moved 4 h earlier (each to 22:00 the evening before); voice/caption promises changed to 'परसों रात दस/10 बजे'.",
+    "2026-12-11 evening: models/ is a tracked symlink to /home/claude/hs/models; create that folder and download the Kokoro files there. After 12-16 and 12-17 the December free-plan budget (20) is full; next free night is 2027-01-01 (Shaniwar Wada P1 takes Dow Hill's turn after Dow Hill P3)."
   ],
   "rotation": {
     "rule": "One video a day at 22:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn). Follow 'plan' first: nights already listed there (including one-off series like 'lucknow') are fixed; only nights not in the plan are filled by the alternation.",
@@ -146,7 +162,7 @@
       },
       {
         "id": "kuldhara",
-        "next_part": 2
+        "next_part": 3
       }
     ],
     "plan": [
@@ -181,7 +197,9 @@
       {
         "night": "2026-12-15 22:00",
         "series": "kuldhara",
-        "part": 2
+        "part": 2,
+        "status": "scheduled",
+        "metricool_post_id": 463915582
       },
       {
         "night": "2026-12-16 22:00",
