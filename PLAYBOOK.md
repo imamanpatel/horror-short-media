@@ -6,7 +6,7 @@
 - 6 scenes per part. Hindi part: 95-115 words (≈50-58 s). English part: 80-95 words (≈42-50 s).
 - Scene 1 = hook in the first 2 seconds: a shocking fact or question, never a greeting or intro.
 - Middle scenes: one clear beat each, short sentences, pauses written as "…".
-- Last scene of parts 1..n-1: cliffhanger question + "पार्ट N+1, परसों रात दो बजे… फ़ॉलो कर लो" (two stories alternate nightly, so the next part comes two nights later). Mark it `"cliff": true`.
+- Last scene of parts 1..n-1: cliffhanger question + "पार्ट N+1, परसों रात दस बजे… फ़ॉलो कर लो" (two stories alternate daily, so the next part comes two nights later). Mark it `"cliff": true`.
 - Last part: resolve the legend, then give the documented history/explanation, end with a comment question
   ("Would you go inside at night?") + follow for the next true story.
 - Hindi is written in Devanagari (the voice reads it). Write numbers and acronyms as words
@@ -47,7 +47,7 @@ Check one frame per video with ffmpeg + Read before publishing. Hindi video must
 ## Publishing (Buffer, org "My organization" 6b16c0d489210b1717909464)
 - Use the YouTube and Instagram channels that are NOT candleandcosmos, Debug Daisy or debugdaisy.
 - Video URL: https://raw.githubusercontent.com/imamanpatel/horror-short-media/main/renders/<file>.mp4 (check HTTP 200).
-- One video a day: Hindi version at 02:00 IST on YouTube + Instagram (no English posts) (`dueAt` with +05:30), mode customScheduled, schedulingType automatic.
+- One video a day: Hindi version at 22:00 (10 PM) IST on YouTube + Instagram (no English posts) (`dueAt` with +05:30), mode customScheduled, schedulingType automatic.
 - YouTube metadata: {type: short, title, categoryId: "24", madeForKids: false, privacy: public, isAiGenerated: true}.
 - Instagram metadata: {type: reel, shouldShareToFeed: true, isAiGenerated: true}.
 - Description/caption:
@@ -65,7 +65,7 @@ Check one frame per video with ffmpeg + Read before publishing. Hindi video must
 - Pass its raw GitHub URL as `videoThumbnailUrl` in Metricool (Instagram uses it; YouTube shows it only once the channel is verified).
 
 ## Alternating stories
-- Two series run at once and alternate nightly (see state.json `rotation`). Captions say "परसों रात 2 बजे" for the next part.
+- Two series run at once and alternate nightly (see state.json `rotation`). Captions say "परसों रात 10 बजे" for the next part.
 
 ## User-supplied scripts
 When Aman gives a script, keep his wording; only convert Romanised Hindi to Devanagari so the Hindi voice reads it
