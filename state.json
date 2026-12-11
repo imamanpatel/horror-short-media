@@ -91,7 +91,11 @@
         "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
       ],
       "metricool_post_id": 461915585,
-      "note": "Experiment: Aman's script, 99.5 s, art drawn with tools/lucknow_art.py. Compare its views/comments with the real-story episodes."
+      "note": "Experiment: Aman's script, 99.5 s, art drawn with tools/lucknow_art.py. Compare its views/comments with the real-story episodes. YouTube posted but custom thumbnail failed (channel not verified).",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/DgyBH5aBJYm/",
+        "youtube": "https://www.youtube.com/shorts/NILe8sMtIpY"
+      }
     },
     {
       "date": "2026-12-12",
@@ -157,19 +161,22 @@
         "night": "2026-12-12 22:00",
         "series": "dowhill",
         "part": 1,
-        "status": "scheduled"
+        "status": "scheduled",
+        "metricool_post_id": 463328957
       },
       {
         "night": "2026-12-13 22:00",
         "series": "kuldhara",
         "part": 1,
-        "status": "scheduled"
+        "status": "scheduled",
+        "metricool_post_id": 463328984
       },
       {
         "night": "2026-12-14 22:00",
         "series": "dowhill",
         "part": 2,
-        "status": "scheduled"
+        "status": "scheduled",
+        "metricool_post_id": 463329006
       },
       {
         "night": "2026-12-15 22:00",
