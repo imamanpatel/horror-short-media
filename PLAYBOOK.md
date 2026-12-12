@@ -83,3 +83,14 @@ If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
   heartbeat under the cliffhanger) and ducks while the voice speaks.
 - Narrator voice: Hindi-native AI4Bharat Indic-TTS ("indic_male" default, or "indic_female"), set per series with episodes.json "voice" (or env HS_VOICE). Kokoro voices (hm_omega etc.) sound foreign in Hindi; do not use them. Run tools/setup.sh once per workspace (~2 min, 1.5 GB model).
 - Pauses: whole sentences are spoken in one go with short breaths between them (~0.3 s). Do not add long silences.
+
+## Aman's own voice recordings
+- Save the recording as series/<id>/voice/p<N>_aman.<ext> and add to that part in episodes.json:
+  "recording": {"file": "voice/p<N>_aman.mp3", "text_field": "hi_rec", "speech_span": [start, end],
+  "scene_breaks": [pause starts between paragraphs], "tempo": 1.06}. Put what he actually said in each scene's
+  "hi_rec" (numbers as digits are fine). render.py then uses the recording instead of TTS: removes phone rumble/noise,
+  trims the start/end, caps long pauses (0.6 s; 0.75 s between paragraphs), speeds up 6 %, and syncs captions by
+  syllable count snapped to his pauses. Without speech_span/scene_breaks it auto-detects them; check the result
+  (phone handling noise before he starts speaking can fool the detector; pitch detection with librosa.pyin helps).
+- Ask him to leave ~1 s between paragraphs. Voice ends up about 13 dB above the music; final mix ≈ -14 LUFS.
+- Caption line becomes "Narrated in our own voice. Visuals are AI-generated."

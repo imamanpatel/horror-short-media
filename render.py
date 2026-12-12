@@ -118,18 +118,33 @@ def main():
         import audio_fx
         voice_name, speed, code = VOICE[lang]
         voice_name = os.environ.get("HS_VOICE") or data.get("voice") or voice_name
-        if voice_name.startswith("indic"):
+        if ep.get("recording") and lang == "hi" and not os.environ.get("HS_NO_RECORDING"):
+            k = None
+        elif voice_name.startswith("indic"):
             k = audio_fx.IndicTTS(os.path.join(HERE, "models/indic_hi"))
         else:
             from kokoro_onnx import Kokoro
             k = Kokoro(os.path.join(HERE, "models/kokoro-v1.0.onnx"), os.path.join(HERE, "models/voices-v1.0.bin"))
         speed = float(os.environ.get("HS_SPEED") or data.get("speed") or speed)
         lead = 0.4
-        audio, durs, timings, total = audio_fx.speak(k, [s[lang] for s in scenes], voice_name, speed, code,
+        rc = ep.get("recording") if lang == "hi" and not os.environ.get("HS_NO_RECORDING") else None
+        rec = os.path.join(series_dir, rc["file"]) if rc else os.environ.get("HS_VOICE_FILE")
+        if rec:
+            rc = rc or {}
+            field = rc.get("text_field", lang)
+            audio, durs, timings, total = audio_fx.from_recording(
+                rec, [s.get(field, s[lang]) for s in scenes], lead=0.4, tempo=float(rc.get("tempo", 1.0)), work=work,
+                speech_span=rc.get("speech_span"), scene_breaks=rc.get("scene_breaks"))
+        else:
+          audio, durs, timings, total = audio_fx.speak(k, [s[lang] for s in scenes], voice_name, speed, code,
                                                      ghost_voice=data.get("ghost_voice", "indic_female" if voice_name.startswith("indic") else "hf_beta"), lead=lead)
         raw = os.path.join(work, "voice_raw.wav"); sf.write(raw, audio, SR)
         voice = os.path.join(work, "voice.wav")
-        audio_fx.polish_voice(raw, voice)
+        if rec:
+            run(["ffmpeg", "-y", "-i", raw, "-af", "acompressor=threshold=-22dB:ratio=2.5:attack=5:release=120,"
+                 "loudnorm=I=-13:TP=-1.2:LRA=6", voice])
+        else:
+            audio_fx.polish_voice(raw, voice)
         starts = list(np.cumsum([lead] + durs)[:-1])
         cliff_t = starts[-1] if (scenes[-1].get("cliff") or part < data["total_parts"]) else None
         music = os.path.join(work, "music.wav")
@@ -137,8 +152,8 @@ def main():
         mix = os.path.join(work, "mix.m4a")
         run(["ffmpeg", "-y", "-i", voice, "-i", music, "-filter_complex",
              "[0:a]aformat=channel_layouts=stereo,asplit=2[v][key];"
-             "[1:a]volume=0.5[m];[m][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md];"
-             "[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+             f"[1:a]volume={0.38 if rec else 0.5}[m];[m][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md];"
+             "[v][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9,alimiter=limit=0.95[a]",
              "-map", "[a]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", mix])
         # visuals
         clips = []

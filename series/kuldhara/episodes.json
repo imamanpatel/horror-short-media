@@ -17,36 +17,59 @@
         {
           "img": "exodus.png",
           "hi": "राजस्थान का एक गाँव… जहाँ कहते हैं, एक ही रात में, डेढ़ हज़ार लोग ग़ायब हो गए। और फिर कभी, कोई लौटकर नहीं आया।",
-          "en": "A village in Rajasthan… where, they say, fifteen hundred people vanished in a single night. And no one ever came back."
+          "en": "A village in Rajasthan… where, they say, fifteen hundred people vanished in a single night. And no one ever came back.",
+          "hi_rec": "राजस्थान का एक गाँव… जहाँ कहते हैं, एक ही रात में, 1500 लोग ग़ायब हो गए। और फिर कभी, कोई लौटकर नहीं आया।"
         },
         {
           "img": "village_life.png",
           "hi": "ये है कुलधरा… जैसलमेर से कुछ ही दूर। यहाँ पालीवाल ब्राह्मण रहते थे… अमीर, मेहनती, और रेगिस्तान में भी खेती करने वाले।",
-          "en": "This is Kuldhara… not far from Jaisalmer. The Paliwal Brahmins lived here… rich, hardworking, farming even in the desert."
+          "en": "This is Kuldhara… not far from Jaisalmer. The Paliwal Brahmins lived here… rich, hardworking, farming even in the desert.",
+          "hi_rec": "ये है कुलधरा… जैसलमेर से कुछ ही दूर। यहाँ पालीवाल ब्राह्मण रहते थे… अमीर, मेहनती, और रेगिस्तान में भी खेती करने वाले।"
         },
         {
           "img": "ruins_dusk.png",
           "hi": "इतिहास कहता है, ये गाँव तेरहवीं सदी में बसा था। आज यहाँ चार सौ से ज़्यादा घर खड़े हैं… पर एक भी छत नहीं।",
-          "en": "Records show the village was settled in the thirteenth century. Today, over four hundred houses still stand… without a single roof."
+          "en": "Records show the village was settled in the thirteenth century. Today, over four hundred houses still stand… without a single roof.",
+          "hi_rec": "इतिहास कहता है, ये गाँव 13वीं सदी में बसा था। आज यहाँ 400 से ज़्यादा घर खड़े हैं… पर एक भी छत नहीं।"
         },
         {
           "img": "empty_house.png",
           "hi": "दीवारें वैसी ही हैं, गलियाँ वैसी ही हैं, मंदिर भी है… बस इंसान नहीं हैं। लगभग दो सौ साल से, यहाँ कोई नहीं रहता।",
-          "en": "The walls are there, the lanes are there, even the temple… only the people are gone. For about two hundred years, no one has lived here."
+          "en": "The walls are there, the lanes are there, even the temple… only the people are gone. For about two hundred years, no one has lived here.",
+          "hi_rec": "दीवारें वैसी ही हैं, गलियाँ वैसी ही हैं, मंदिर भी है… बस इंसान नहीं हैं। लगभग 200 साल से, यहाँ कोई नहीं रहता।"
         },
         {
           "img": "gate_sunset.png",
           "hi": "सूरज ढलते ही, यहाँ के दरवाज़े बंद कर दिए जाते हैं। रात में यहाँ रुकने की इजाज़त, किसी को नहीं है।",
-          "en": "As soon as the sun sets, the gates are shut. No one is allowed to stay here after dark."
+          "en": "As soon as the sun sets, the gates are shut. No one is allowed to stay here after dark.",
+          "hi_rec": "सूरज ढलते ही, यहाँ के दरवाज़े बंद कर दिए जाते हैं। रात में यहाँ रुकने की इजाज़त, किसी को नहीं है।"
         },
         {
           "img": "shadow_window.png",
           "hi": "आख़िर उस रात क्या हुआ था? पूरा गाँव, बिना कोई आवाज़ किए, कहाँ चला गया? पार्ट दो, परसों रात दस बजे… फ़ॉलो कर लो।",
           "en": "So what happened that night? Where did an entire village go, without a sound? Part two, the night after tomorrow… follow.",
-          "cliff": true
+          "cliff": true,
+          "hi_rec": "आख़िर उस रात क्या हुआ था? पूरा गाँव, बिना कोई आवाज़ किए, कहाँ चला गया? पार्ट 2, परसों रात 10 बजे… फ़ॉलो कर लो।"
         }
       ],
-      "cover_hi": "एक ही रात में\nपूरा गाँव ग़ायब!"
+      "cover_hi": "एक ही रात में\nपूरा गाँव ग़ायब!",
+      "recording": {
+        "file": "voice/p1_aman.mp3",
+        "text_field": "hi_rec",
+        "speech_span": [
+          10.85,
+          87.78
+        ],
+        "scene_breaks": [
+          23.34,
+          36.08,
+          48.42,
+          62.74,
+          74.44
+        ],
+        "tempo": 1.06,
+        "note": "Aman's own voice (recorded 2026-12-12). Breaks/span measured by hand; tempo 1.06 tightens pace."
+      }
     },
     {
       "part": 2,

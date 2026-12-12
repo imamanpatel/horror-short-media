@@ -259,3 +259,182 @@ class IndicTTS:
         if len(idx):
             wav = wav[max(idx[0] - 240, 0): idx[-1] + 2400]
         return wav, SR
+
+
+# ---------------------------------------------------------------- Aman's own recording
+def _vad(x, sr=SR, frame=0.02):
+    """Speech activity from 200-4000 Hz band energy. Returns bool per frame and frame length."""
+    sos = butter(4, [200, 4000], "band", fs=sr, output="sos")
+    b = sosfilt(sos, x)
+    n = int(frame * sr)
+    e = np.array([np.sqrt(np.mean(b[i:i + n] ** 2)) + 1e-9 for i in range(0, len(b) - n, n)])
+    db = 20 * np.log10(e)
+    floor = np.percentile(db, 15)
+    act = db > floor + 9
+    # close tiny gaps (< 120 ms) and drop tiny blips (< 80 ms)
+    k = 6
+    for i in range(len(act) - k):
+        if act[i] and act[i + k] and not act[i + 1:i + k].all():
+            act[i + 1:i + k] = True
+    out = act.copy(); i = 0
+    while i < len(act):
+        if act[i]:
+            j = i
+            while j < len(act) and act[j]:
+                j += 1
+            if j - i < 4:
+                out[i:j] = False
+            i = j
+        else:
+            i += 1
+    return out, frame
+
+
+def _pauses(act, frame, min_len=0.22):
+    res, i = [], 0
+    while i < len(act):
+        if not act[i]:
+            j = i
+            while j < len(act) and not act[j]:
+                j += 1
+            if (j - i) * frame >= min_len:
+                res.append((i * frame, j * frame))
+            i = j
+        else:
+            i += 1
+    return res
+
+
+def _syllables(t):
+    n = 0
+    for i, ch in enumerate(t):
+        if "\u0915" <= ch <= "\u0939" or "\u0958" <= ch <= "\u095F":
+            nxt = t[i + 1:i + 3]
+            if not nxt.startswith("\u094d") and not (nxt[:1] == "\u093c" and nxt[1:2] == "\u094d"):
+                n += 1
+        elif "\u0905" <= ch <= "\u0914":
+            n += 1
+        elif ch.isdigit():
+            n += 1.5
+    return max(n, 1)
+
+
+def from_recording(path, scenes_text, lead=0.4, max_pause=0.6, break_pause=0.75, tempo=1.0, work="/tmp",
+                   speech_span=None, scene_breaks=None):
+    """Clean Aman's recorded voice, tighten long pauses and time captions to it.
+    speech_span=(start, end) and scene_breaks=[pause start times] (original-take seconds) override auto-detection.
+    Returns the same shape as speak(): audio, scene durations, phrase timings, total."""
+    clean = os.path.join(work, "rec_clean.wav")
+    _run(["ffmpeg", "-y", "-i", path, "-ac", "1", "-ar", str(SR), "-af",
+          "highpass=f=90,lowpass=f=9000,afftdn=nr=14:nf=-42:tn=1,"
+          "equalizer=f=200:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3,deesser=i=0.35,"
+          "acompressor=threshold=-24dB:ratio=3.5:attack=6:release=150:makeup=2,"
+          "loudnorm=I=-15:TP=-1.5:LRA=7", clean])
+    x, _ = sf.read(clean, dtype="float32")
+    act, fr = _vad(x)
+    if speech_span:
+        s0, s1 = speech_span
+    else:
+        idx = np.where(act)[0]; s0, s1 = idx[0] * fr, (idx[-1] + 1) * fr
+    P = [(a, b) for a, b in _pauses(act, fr, 0.18) if a > s0 and b < s1]
+    # phrases + syllable weights
+    phrases = []
+    for si, text in enumerate(scenes_text):
+        for ph in re.findall(r"[^,…।.?!]+[,…।.?!]*", caption_text(text)):
+            if re.search(r"\w", ph):
+                phrases.append((si, ph.strip(), _syllables(ph)))
+    sc_w = [sum(w for s, _, w in phrases if s == si) for si in range(len(scenes_text))]
+    speech_time = lambda a, b: (b - a) - sum(max(0, min(q, b) - max(p, a)) for p, q in P)
+    def at_share(a, b, share):  # time in [a,b] where `share` of the speaking time has passed
+        target, acc, t = speech_time(a, b) * share, 0.0, a
+        for p, q in [(p, q) for p, q in P if p >= a and q <= b] + [(b, b)]:
+            if acc + (p - t) >= target:
+                return t + (target - acc)
+            acc += p - t; t = q
+        return b
+    # scene breaks
+    if scene_breaks is None:
+        scene_breaks, a = [], s0
+        for si in range(len(scenes_text) - 1):
+            exp = at_share(a, s1, sc_w[si] / sum(sc_w[si:]))
+            cand = [(q - p) - 0.35 * abs((p + q) / 2 - exp) for p, q in P]
+            p, q = P[int(np.argmax(cand))]
+            scene_breaks.append(p); a = q
+    bk = []
+    for b in scene_breaks:  # snap to this detector's own pause nearest the given break
+        near = [(p, q) for p, q in P if p - 0.7 < b < q + 0.7]
+        bk.append(max(near, key=lambda r: r[1] - r[0]) if near else (b, b + 0.3))
+    # phrase boundaries inside each scene, snapped to nearby pauses
+    bounds = []
+    edges = [s0] + [q for _, q in bk]
+    ends = [p for p, _ in bk] + [s1]
+    for si in range(len(scenes_text)):
+        a, b = edges[si], ends[si]
+        ws = [w for s, _, w in phrases if s == si]
+        cum, tot = 0, sum(ws)
+        bounds.append(a)
+        for w in ws[:-1]:
+            cum += w
+            t = at_share(a, b, cum / tot)
+            prev = bounds[-1]
+            lim = min(0.9, 0.4 * (t - prev))
+            near = [(p, q) for p, q in P if a < p and q < b and abs((p + q) / 2 - t) < lim]
+            if near:
+                p, q = min(near, key=lambda r: abs((r[0] + r[1]) / 2 - t)); t = (p + q) / 2
+            bounds.append(max(t, prev + 0.45))
+    bounds.append(s1)
+    # edit: cut to speech, cap pauses, then tempo; keep a time map
+    segs, t = [], s0 - 0.1
+    cuts = []
+    for p, q in P:
+        cap = break_pause if (p, q) in bk else max_pause
+        if q - p > cap:
+            cuts.append((p + cap / 2, q - cap / 2))
+    pieces, mapping, out_t, last = [], [], 0.0, s0 - 0.1
+    for c0, c1 in cuts + [(s1 + 0.35, s1 + 0.35)]:
+        seg = x[int(last * SR):int(c0 * SR)].copy()
+        f = int(0.01 * SR)
+        if len(seg) > 2 * f:
+            seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        mapping.append((last, c0, out_t)); pieces.append(seg); out_t += len(seg) / SR; last = c1
+    y = np.concatenate(pieces)
+    def remap(tt):
+        for a, b, o in mapping:
+            if tt <= b:
+                return o + max(tt - a, 0)
+        return out_t
+    if abs(tempo - 1.0) > 0.01:
+        sf.write(os.path.join(work, "rec_t.wav"), y, SR)
+        _run(["ffmpeg", "-y", "-i", os.path.join(work, "rec_t.wav"), "-af",
+              f"rubberband=tempo={tempo}:formant=preserved", os.path.join(work, "rec_t2.wav")])
+        y, _ = sf.read(os.path.join(work, "rec_t2.wav"), dtype="float32")
+    conv = lambda tt: lead + remap(tt) / tempo
+    y = np.concatenate([np.zeros(int(lead * SR), np.float32), y, np.zeros(int(1.4 * SR), np.float32)])
+    total = len(y) / SR
+    timings = [[] for _ in scenes_text]
+    for k, (si, ph, _) in enumerate(phrases):
+        timings[si].append((ph, conv(bounds[k]), conv(bounds[k + 1]), False))
+    starts = [lead] + [timings[si][0][1] for si in range(1, len(scenes_text))]
+    durs = [e - s for s, e in zip(starts, starts[1:] + [total - 1.4])]
+    return y, durs, timings, total
+
+
+def align_to_reference(rec, ref, ref_timings, hop=0.01):
+    """Map phrase timings from a TTS reference of the same script onto Aman's recording (MFCC + DTW)."""
+    import librosa
+    def feats(y):
+        m = librosa.feature.mfcc(y=y.astype(np.float32), sr=SR, n_mfcc=20, hop_length=int(hop * SR), n_fft=1024)[1:]
+        m = (m - m.mean(1, keepdims=True)) / (m.std(1, keepdims=True) + 1e-6)
+        return m
+    A, B = feats(ref), feats(rec)
+    D, wp = librosa.sequence.dtw(X=A, Y=B, metric="cosine")
+    wp = wp[::-1]
+    ref_f, rec_f = wp[:, 0], wp[:, 1]
+    def map_t(t):
+        i = np.searchsorted(ref_f, int(t / hop))
+        i = min(i, len(rec_f) - 1)
+        return rec_f[i] * hop
+    out = []
+    for ph in ref_timings:
+        out.append([(p, map_t(a), map_t(b), g) for p, a, b, g in ph])
+    return out
