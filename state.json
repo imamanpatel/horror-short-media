@@ -247,5 +247,6 @@
       }
     ]
   },
-  "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl"
+  "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
+  "voice": "indic_male (आवाज़ A, chosen by Aman 2026-12-12); ghost lines indic_female"
 }
