@@ -201,14 +201,15 @@
         "series": "kuldhara",
         "part": 1,
         "status": "scheduled",
-        "metricool_post_id": 463328984
+        "metricool_post_id": 465439640,
+        "note": "Voice A backup is scheduled; Aman is recording his own voice for this one (swap before 22:00 if his audio arrives in chat)"
       },
       {
         "night": "2026-12-14 22:00",
         "series": "dowhill",
         "part": 2,
         "status": "scheduled",
-        "metricool_post_id": 463329006
+        "metricool_post_id": 465439664
       },
       {
         "night": "2026-12-15 22:00",
