@@ -81,4 +81,5 @@ If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
   reverse-reverb swell, and its caption shows in red. Use it for 1–2 short lines per part, not narration.
 - A generated score plays under the voice (dark pad + out-of-tune music box, low hits at scene changes, a riser and
   heartbeat under the cliffhanger) and ducks while the voice speaks.
-- Narrator voice: episodes.json "voice" (or env HS_VOICE) overrides the default in render.py.
+- Narrator voice: Hindi-native AI4Bharat Indic-TTS ("indic_male" default, or "indic_female"), set per series with episodes.json "voice" (or env HS_VOICE). Kokoro voices (hm_omega etc.) sound foreign in Hindi; do not use them. Run tools/setup.sh once per workspace (~2 min, 1.5 GB model).
+- Pauses: whole sentences are spoken in one go with short breaths between them (~0.3 s). Do not add long silences.

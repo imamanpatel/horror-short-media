@@ -13,7 +13,7 @@ import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 SR = 24000
-VOICE = {"hi": ("hm_omega", 0.92, "hi"), "en": ("am_onyx", 0.95, "en-us")}
+VOICE = {"hi": ("indic_male", 1.0, "hi"), "en": ("am_onyx", 0.95, "en-us")}
 GAP = 0.35  # silence after each scene (s)
 
 
@@ -115,15 +115,18 @@ def main():
     scenes = ep["scenes"]
     work = tempfile.mkdtemp(prefix="hs_")
     try:
-        from kokoro_onnx import Kokoro
         import audio_fx
-        k = Kokoro(os.path.join(HERE, "models/kokoro-v1.0.onnx"), os.path.join(HERE, "models/voices-v1.0.bin"))
         voice_name, speed, code = VOICE[lang]
         voice_name = os.environ.get("HS_VOICE") or data.get("voice") or voice_name
+        if voice_name.startswith("indic"):
+            k = audio_fx.IndicTTS(os.path.join(HERE, "models/indic_hi"))
+        else:
+            from kokoro_onnx import Kokoro
+            k = Kokoro(os.path.join(HERE, "models/kokoro-v1.0.onnx"), os.path.join(HERE, "models/voices-v1.0.bin"))
         speed = float(os.environ.get("HS_SPEED") or data.get("speed") or speed)
         lead = 0.4
         audio, durs, timings, total = audio_fx.speak(k, [s[lang] for s in scenes], voice_name, speed, code,
-                                                     ghost_voice=data.get("ghost_voice", "hf_beta"), lead=lead)
+                                                     ghost_voice=data.get("ghost_voice", "indic_female" if voice_name.startswith("indic") else "hf_beta"), lead=lead)
         raw = os.path.join(work, "voice_raw.wav"); sf.write(raw, audio, SR)
         voice = os.path.join(work, "voice.wav")
         audio_fx.polish_voice(raw, voice)
@@ -134,7 +137,7 @@ def main():
         mix = os.path.join(work, "mix.m4a")
         run(["ffmpeg", "-y", "-i", voice, "-i", music, "-filter_complex",
              "[0:a]aformat=channel_layouts=stereo,asplit=2[v][key];"
-             "[1:a]volume=0.30[m];[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[md];"
+             "[1:a]volume=0.5[m];[m][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md];"
              "[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
              "-map", "[a]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", mix])
         # visuals

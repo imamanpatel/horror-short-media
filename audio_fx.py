@@ -5,7 +5,7 @@ import soundfile as sf
 from scipy.signal import fftconvolve, butter, sosfilt
 
 SR = 24000
-PAUSE = {"…": 0.6, "।": 0.38, ".": 0.38, "?": 0.5, "!": 0.45}
+PAUSE = {"।": 0.28, ".": 0.28, "?": 0.34, "!": 0.32, "…": 0.28}
 
 
 def _run(cmd):
@@ -20,7 +20,7 @@ def split_phrases(text):
     out = []
     for m in re.finditer(r"\{([^}]*)\}|([^{]+)", text):
         seg, ghost = (m.group(1), True) if m.group(1) is not None else (m.group(2), False)
-        for p in re.findall(r"[^…।.?!]+[…।.?!]*", seg):
+        for p in re.findall(r"[^।.?!]+[।.?!]*", seg):
             p = p.strip()
             if not re.search(r"\w", p):
                 continue
@@ -84,9 +84,9 @@ def speak(kokoro, scenes_text, voice, speed, lang, ghost_voice="hf_beta", lead=0
         phrases = split_phrases(text)
         scene_t0, ph_t = t, []
         for pi, (p, ghost, pause) in enumerate(phrases):
-            clean = p.replace("…", ",").strip(" ,")
+            clean = p.replace("…", ",").replace("।", ".").strip(" ,")
             last_of_last = si == len(scenes_text) - 1 and pi == len(phrases) - 1
-            sp = speed * (0.9 if last_of_last else 1.0)
+            sp = speed * (0.93 if last_of_last else 1.0)
             s, _ = kokoro.create(clean, voice=ghost_voice if ghost else voice,
                                  speed=sp * (0.85 if ghost else 1.0), lang=lang)
             s = s.astype(np.float32)
@@ -221,3 +221,41 @@ def score(total, scene_starts, cliff_t, seed=0):
     out[:, 1] = pad + boxR + hits + tension
     out /= (np.max(np.abs(out)) + 1e-9)
     return out * 0.7
+
+
+# ---------------------------------------------------------------- Hindi-native voice (AI4Bharat Indic-TTS)
+class IndicTTS:
+    """FastPitch + HiFi-GAN trained on native Hindi speakers. Voices: indic_male, indic_female."""
+
+    def __init__(self, model_dir):
+        import json, warnings
+        warnings.filterwarnings("ignore")
+        cfg = os.path.join(model_dir, "fastpitch", "config.json")
+        c = json.load(open(cfg))
+        want = os.path.join(model_dir, "fastpitch", "speakers.pth")
+        if c.get("speakers_file") != want:
+            c["speakers_file"] = want
+            if "model_args" in c:
+                c["model_args"]["speakers_file"] = want
+            json.dump(c, open(cfg, "w"))
+        from TTS.utils.synthesizer import Synthesizer
+        self.s = Synthesizer(tts_checkpoint=os.path.join(model_dir, "fastpitch", "best_model.pth"), tts_config_path=cfg,
+                             vocoder_checkpoint=os.path.join(model_dir, "hifigan", "best_model.pth"),
+                             vocoder_config=os.path.join(model_dir, "hifigan", "config.json"), use_cuda=False)
+
+    def create(self, text, voice="indic_male", speed=1.0, lang="hi"):
+        from scipy.signal import resample_poly
+        spk = "female" if "female" in voice else "male"
+        text = re.sub(r"[^\u0900-\u097F\s,.!?\-:;]", " ", text).replace("।", ".")
+        wav = np.array(self.s.tts(text, speaker_name=spk), dtype=np.float32)
+        wav = resample_poly(wav, 160, 147).astype(np.float32)  # 22050 -> 24000
+        if abs(speed - 1.0) > 0.01:
+            tmp_in, tmp_out = "/tmp/_s_in.wav", "/tmp/_s_out.wav"
+            sf.write(tmp_in, wav, SR)
+            _run(["ffmpeg", "-y", "-i", tmp_in, "-af", f"rubberband=tempo={speed}:formant=preserved", tmp_out])
+            wav, _ = sf.read(tmp_out, dtype="float32")
+        # trim leading/trailing silence so our own gaps control pacing
+        idx = np.where(np.abs(wav) > 0.01)[0]
+        if len(idx):
+            wav = wav[max(idx[0] - 240, 0): idx[-1] + 2400]
+        return wav, SR
