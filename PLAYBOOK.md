@@ -72,3 +72,13 @@ When Aman gives a script, keep his wording; only convert Romanised Hindi to Deva
 correctly. Keep it as its own series (e.g. `series/lucknow`), put its nights in `state.json` rotation.plan,
 and shift the rotation so each "परसों" promise still holds. Label the caption "Fictional story" if it isn't a real case.
 If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
+
+## Voice and music (since 2026-12-12)
+- Narration is synthesised phrase by phrase (audio_fx.py) with dramatic pauses: "…" = 0.6 s, sentence end ≈ 0.4 s,
+  and the final cliffhanger line is spoken slower. Write "…" where a pause should land.
+- Wrap a ghost's or a spirit's spoken line in curly braces, e.g. `और कान में आवाज़ आई… {भैया… अलीगंज नहीं चलोगे?}`.
+  It is voiced with the ghost voice (episodes.json "ghost_voice", default hf_beta), pitched down with a whisper layer and
+  reverse-reverb swell, and its caption shows in red. Use it for 1–2 short lines per part, not narration.
+- A generated score plays under the voice (dark pad + out-of-tune music box, low hits at scene changes, a riser and
+  heartbeat under the cliffhanger) and ducks while the voice speaks.
+- Narrator voice: episodes.json "voice" (or env HS_VOICE) overrides the default in render.py.

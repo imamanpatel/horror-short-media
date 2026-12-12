@@ -13,7 +13,7 @@ import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 SR = 24000
-VOICE = {"hi": ("hm_omega", 0.97, "hi"), "en": ("am_onyx", 0.95, "en-us")}
+VOICE = {"hi": ("hm_omega", 0.92, "hi"), "en": ("am_onyx", 0.95, "en-us")}
 GAP = 0.35  # silence after each scene (s)
 
 
@@ -60,7 +60,7 @@ def chunk_words(text, n):
     return out
 
 
-def build_ass(scenes, lang, durs, lead, total, header, cta, path):
+def build_ass(scenes, lang, timings, total, header, cta, path):
     font = "Hind" if lang == "hi" else "Anton"
     size = 108 if lang == "hi" else 110
     lines = [
@@ -69,28 +69,29 @@ def build_ass(scenes, lang, durs, lead, total, header, cta, path):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Cap,{font},{size},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1",
         f"Style: Hot,{font},{size},&H0000D7FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1",
+        f"Style: Ghost,{font},{size},&H003030E0,&H000000FF,&H00000000,&H96000000,1,1,0,0,100,100,0,0,1,7,3,2,70,70,560,1",
         f"Style: Head,{font},52,&H00E6E6E6,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,4,0,8,40,40,110,1",
         f"Style: Cta,{font},84,&H00FFFFFF,&H000000FF,&H000000B4,&H96000000,1,0,0,0,100,100,0,0,1,8,0,5,60,60,0,1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     lines.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Head,,0,0,0,,{header}")
-    t = lead
-    per = 3 if lang == "hi" else 3
-    for sc, d in zip(scenes, durs):
-        text = sc[lang]
-        speak = d - GAP
-        chunks = chunk_words(text, per)
-        weights = [max(len(c), 4) for c in chunks]
-        tot = sum(weights)
-        ct = t
-        for i, c in enumerate(chunks):
-            cd = speak * weights[i] / tot
-            style = "Hot" if (i == 0 and sc is scenes[0]) or sc.get("cliff") and i >= len(chunks) - 2 else "Cap"
-            pop = r"{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}"
-            lines.append(f"Dialogue: 1,{ass_time(ct)},{ass_time(ct + cd)},{style},,0,0,0,,{pop}{c}")
-            ct += cd
-        t += d
+    per = 3
+    for si, (sc, phs) in enumerate(zip(scenes, timings)):
+        for pi, (text, t0, t1, ghost) in enumerate(phs):
+            chunks = chunk_words(text, per)
+            weights = [max(len(c), 4) for c in chunks]
+            tot = sum(weights)
+            ct = t0
+            last_phrase = pi == len(phs) - 1
+            for i, c in enumerate(chunks):
+                cd = (t1 - t0) * weights[i] / tot
+                hot = (si == 0 and pi == 0 and i == 0) or (sc.get("cliff") and last_phrase)
+                style = "Ghost" if ghost else ("Hot" if hot else "Cap")
+                pop = r"{\fscx112\fscy112\t(0,90,\fscx100\fscy100)}"
+                end = ct + cd if i < len(chunks) - 1 else max(ct + cd, min(t1 + 0.25, ct + cd + 0.4))
+                lines.append(f"Dialogue: 1,{ass_time(ct)},{ass_time(end)},{style},,0,0,0,,{pop}{c}")
+                ct += cd
     lines.append(f"Dialogue: 2,{ass_time(total - 1.6)},{ass_time(total)},Cta,,0,0,0,,{{\\fad(150,0)}}{cta}")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -114,34 +115,32 @@ def main():
     scenes = ep["scenes"]
     work = tempfile.mkdtemp(prefix="hs_")
     try:
-        raw, durs, lead, total = tts([s[lang] for s in scenes], lang, work)
-        # voice: slightly deeper + small room echo
+        from kokoro_onnx import Kokoro
+        import audio_fx
+        k = Kokoro(os.path.join(HERE, "models/kokoro-v1.0.onnx"), os.path.join(HERE, "models/voices-v1.0.bin"))
+        voice_name, speed, code = VOICE[lang]
+        voice_name = os.environ.get("HS_VOICE") or data.get("voice") or voice_name
+        speed = float(os.environ.get("HS_SPEED") or data.get("speed") or speed)
+        lead = 0.4
+        audio, durs, timings, total = audio_fx.speak(k, [s[lang] for s in scenes], voice_name, speed, code,
+                                                     ghost_voice=data.get("ghost_voice", "hf_beta"), lead=lead)
+        raw = os.path.join(work, "voice_raw.wav"); sf.write(raw, audio, SR)
         voice = os.path.join(work, "voice.wav")
-        run(["ffmpeg", "-y", "-i", raw, "-af",
-             f"asetrate={SR}*0.94,aresample={SR},atempo=1/0.94,aecho=0.8:0.6:45|90:0.18|0.10,"
-             "highpass=f=70,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-15:TP=-1.5", voice])
-        # ambience: dark drone + scene-change booms
-        boom_times = [lead] + list(np.cumsum([lead] + durs)[1:-1])
-        amb = os.path.join(work, "amb.wav")
-        flt = (f"anoisesrc=c=brown:a=0.5:d={total}:r={SR},lowpass=f=160,volume=0.55[n];"
-               f"sine=f=55:d={total}:r={SR},volume=0.18,tremolo=f=0.3:d=0.6[s];"
-               f"[n][s]amix=inputs=2:normalize=0[d]")
-        booms = []
-        for i, bt in enumerate(boom_times):
-            ms = int(bt * 1000)
-            flt += (f";sine=f=42:d=1.6:r={SR},afade=t=out:st=0.05:d=1.5,volume=0.9,"
-                    f"adelay={ms}|{ms}[b{i}]")
-            booms.append(f"[b{i}]")
-        flt += f";[d]{''.join(booms)}amix=inputs={len(booms)+1}:normalize=0,atrim=0:{total},volume=0.6[a]"
-        run(["ffmpeg", "-y", "-filter_complex", flt, "-map", "[a]", "-ac", "2", amb])
+        audio_fx.polish_voice(raw, voice)
+        starts = list(np.cumsum([lead] + durs)[:-1])
+        cliff_t = starts[-1] if (scenes[-1].get("cliff") or part < data["total_parts"]) else None
+        music = os.path.join(work, "music.wav")
+        sf.write(music, audio_fx.score(total, starts, cliff_t, seed=part), SR)
         mix = os.path.join(work, "mix.m4a")
-        run(["ffmpeg", "-y", "-i", voice, "-i", amb, "-filter_complex",
-             "[1:a]volume=0.35[bg];[0:a][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
-             "-map", "[a]", "-c:a", "aac", "-b:a", "192k", mix])
+        run(["ffmpeg", "-y", "-i", voice, "-i", music, "-filter_complex",
+             "[0:a]aformat=channel_layouts=stereo,asplit=2[v][key];"
+             "[1:a]volume=0.30[m];[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=600[md];"
+             "[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+             "-map", "[a]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", mix])
         # visuals
         clips = []
         for i, (sc, d) in enumerate(zip(scenes, durs)):
-            dd = d + (lead if i == 0 else 0) + (1.2 if i == len(scenes) - 1 else 0)
+            dd = d + (lead if i == 0 else 0) + (1.4 if i == len(scenes) - 1 else 0)
             c = os.path.join(work, f"c{i}.mp4")
             scene_clip(os.path.join(series_dir, "img", sc["img"]), dd, i, c)
             clips.append(c)
@@ -157,7 +156,7 @@ def main():
         else:
             cta = "अगली कहानी ➜ फ़ॉलो करो" if lang == "hi" else "NEXT STORY ➜ FOLLOW"
         ass = os.path.join(work, "subs.ass")
-        build_ass(scenes, lang, durs, lead, total, header, cta, ass)
+        build_ass(scenes, lang, timings, total, header, cta, ass)
         fontsdir = os.path.join(work, "fonts"); os.makedirs(fontsdir)
         for f in (["HindDeva-Bold.ttf", "HindLatin-Bold.ttf"] if lang == "hi" else ["Anton.ttf"]):
             shutil.copy(os.path.join(HERE, "fonts", f), fontsdir)
