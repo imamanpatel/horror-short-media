@@ -10,14 +10,9 @@
     "https://www.indiatvnews.com/news/india/dow-hill-of-kurseong-one-of-india-s-most-haunted-places-20062.html"
   ],
   "images_pending_figma": {
-    "kurseong_hills.png": "3:3",
     "woodcutter.png": "3:4",
     "boy_mist.png": "3:5",
-    "headless_boy.png": "3:6",
-    "school_exterior.png": "3:7",
-    "corridor.png": "3:8",
-    "red_eyes.png": "3:9",
-    "grey_lady.png": "3:10"
+    "corridor.png": "3:8"
   },
   "parts": [
     {
@@ -143,5 +138,5 @@
   ],
   "hashtags_hi": "#horrorstory #dowhill #kurseong #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #darjeeling #shorts",
   "hashtags_en": "#horrorstory #dowhill #kurseong #hauntedindia #truehorror #hauntedplaces #scarystories #darjeeling #shorts",
-  "images_note": "Part 1 uses stand-ins built from death_road.png. Part 2: school_exterior, corridor and red_eyes are drawn locally with tools/dowhill_art.py (Figma still at its MCP limit on 2026-12-10); headless_boy/boy_mist replaced by road_headless/road_boy_close. If the Figma images in images_pending_figma are fetched later, they overwrite the drawn ones for Part 3."
+  "images_note": "Part 1 uses stand-ins built from death_road.png. Part 2: school_exterior, corridor and red_eyes are drawn locally with tools/dowhill_art.py (Figma still at its MCP limit on 2026-12-10); headless_boy/boy_mist replaced by road_headless/road_boy_close. If the Figma images in images_pending_figma are fetched later, they overwrite the drawn ones for Part 3. 2026-12-12: grey_lady, kurseong_hills, headless_boy, red_eyes, school_exterior fetched from Figma (red_eyes and school_exterior replace the drawn versions for Part 3)."
 }
