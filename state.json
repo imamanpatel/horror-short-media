@@ -81,7 +81,11 @@
         "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
       ],
       "metricool_post_id": 461912680,
-      "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images; moved to 2026-12-13 for the Lucknow experiment"
+      "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images; moved to 2026-12-13 for the Lucknow experiment Actually posted 2026-12-12 22:00 as Metricool post 463328957.",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/Dg2vQDZOoHl/",
+        "youtube": "https://www.youtube.com/shorts/vStW6eY3Ok0"
+      }
     },
     {
       "date": "2026-12-11",
@@ -105,7 +109,11 @@
         "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
       ],
       "metricool_post_id": 461915608,
-      "note": "103.6 s"
+      "note": "103.6 s Actually posted 2026-12-11 22:00 as Metricool post 463324246.",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/Dg0KkKEBKpO/",
+        "youtube": "https://www.youtube.com/shorts/vAY-GH8fyCE"
+      }
     },
     {
       "date": "2026-12-15",
@@ -151,6 +159,23 @@
       ],
       "metricool_post_id": 465176063,
       "note": "55.1 s. Figma reachable again: grey_lady, kurseong_hills, headless_boy, red_eyes, school_exterior fetched (woodcutter, boy_mist, corridor still pending, not needed). Dow Hill finished. December free-plan count after this: 20/20."
+    },
+    {
+      "date": "2026-12-13",
+      "type": "weekly_review",
+      "via": "scheduled task run 2026-12-13 evening",
+      "scheduled": [],
+      "note": "Nothing scheduled: December free-plan budget 20/20 (10 nights x 2 networks, 12-08..12-16, confirmed in Metricool). Kuldhara P3 pre-rendered for 2027-01-01 (56.9 s, ghost line added for the curse, cover ready).",
+      "metrics_7d_instagram_views": {
+        "bhangarh_p1": 265,
+        "bhangarh_p2": 809,
+        "bhangarh_p3": 125,
+        "lucknow_p1": 263,
+        "lucknow_p2": 268,
+        "dowhill_p1": 146
+      },
+      "metrics_note": "YouTube per-video metrics not yet available in Metricool (null).",
+      "takeaway": "Best: Bhangarh P2 (809 IG views, 25 likes, 3 shares) - royal Rajasthan fort + princess/tantrik legend. Lucknow (fictional, Aman's script) ~265 views per part with the best avg watch time (17.3 s P1) and most comments. Dow Hill P1 with stand-in images was weakest (146). Final parts drop (Bhangarh P3 125). Moved Brij Raj Bhawan (Kota palace, Rajasthan) to the top of the todo queue."
     }
   ],
   "publisher": "metricool",
@@ -167,7 +192,8 @@
     "2026-12-10 evening: Free plan: December budget is 20 posts; 16 used after 2026-12-15, so 12-16 and 12-17 fill it. From 12-18 nothing fits until 1 Jan unless Aman upgrades or picks YouTube-only nights.",
     "2026-12-11: Aman moved posting from 02:00 to 22:00 IST starting 11 Dec. Queued posts moved 4 h earlier (each to 22:00 the evening before); voice/caption promises changed to 'परसों रात दस/10 बजे'.",
     "2026-12-11 evening: models/ is a tracked symlink to /home/claude/hs/models; create that folder and download the Kokoro files there. December free-plan count is 18/20 after 12-15 (8 published 12-08..12-11 02:00 + 5 nights at 22:00 from 12-11 to 12-15). 12-16 (Dow Hill P3) makes 20, so 12-17 (Kuldhara P3) does NOT fit, not even YouTube-only, unless Aman upgrades; next free night is 2027-01-01.",
-    "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan."
+    "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan.",
+    "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit."
   ],
   "rotation": {
     "rule": "One video a day at 22:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn). Follow 'plan' first: nights already listed there (including one-off series like 'lucknow') are fixed; only nights not in the plan are filled by the alternation.",
@@ -229,7 +255,8 @@
         "night": "2026-12-17 22:00",
         "series": "kuldhara",
         "part": 3,
-        "status": "blocked: December free-plan limit (20/20); moves to 2027-01-01 unless Aman upgrades"
+        "status": "blocked: December free-plan limit (20/20); moves to 2027-01-01 unless Aman upgrades",
+        "note": "render ready: renders/kuldhara_p3_hi.mp4 + covers/kuldhara_p3_hi.jpg"
       },
       {
         "night": "2026-12-18 22:00",
@@ -239,15 +266,23 @@
       {
         "night": "2027-01-01 22:00",
         "series": "kuldhara",
-        "part": 3
+        "part": 3,
+        "note": "render ready (kuldhara_p3_hi.mp4, 56.9 s)"
       },
       {
         "night": "2027-01-02 22:00",
         "series": "shaniwarwada",
         "part": 1
+      },
+      {
+        "night": "2027-01-03 22:00",
+        "series": "kuldhara-replacement",
+        "part": 1,
+        "note": "Kuldhara finishes 01-01; next todo story (brijrajbhawan) P1 takes its turn"
       }
     ]
   },
   "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
-  "voice": "indic_male (आवाज़ A, chosen by Aman 2026-12-12); ghost lines indic_female"
+  "voice": "indic_male (आवाज़ A, chosen by Aman 2026-12-12); ghost lines indic_female",
+  "limit_notified": "2026-12"
 }

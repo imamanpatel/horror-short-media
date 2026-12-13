@@ -117,7 +117,7 @@
       "scenes": [
         {
           "img": "exodus.png",
-          "hi": "कहते हैं, जाते-जाते पालीवालों ने श्राप दिया… इस गाँव में, फिर कभी कोई नहीं बस पाएगा।",
+          "hi": "कहते हैं, जाते-जाते पालीवालों ने श्राप दिया… {इस गाँव में… फिर कभी कोई नहीं बस पाएगा।}",
           "en": "They say, as they left, the Paliwals laid a curse… no one would ever live in this village again."
         },
         {
