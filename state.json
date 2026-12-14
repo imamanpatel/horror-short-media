@@ -176,6 +176,13 @@
       },
       "metrics_note": "YouTube per-video metrics not yet available in Metricool (null).",
       "takeaway": "Best: Bhangarh P2 (809 IG views, 25 likes, 3 shares) - royal Rajasthan fort + princess/tantrik legend. Lucknow (fictional, Aman's script) ~265 views per part with the best avg watch time (17.3 s P1) and most comments. Dow Hill P1 with stand-in images was weakest (146). Final parts drop (Bhangarh P3 125). Moved Brij Raj Bhawan (Kota palace, Rajasthan) to the top of the todo queue."
+    },
+    {
+      "date": "2026-12-14",
+      "type": "prepare_only",
+      "via": "scheduled task run 2026-12-14 evening",
+      "scheduled": [],
+      "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada standalone written + rendered (39.8 s) + cover; 6 scenes drawn with cairo, Figma boy_face (5:2) pending."
     }
   ],
   "publisher": "metricool",
@@ -194,7 +201,8 @@
     "2026-12-11 evening: models/ is a tracked symlink to /home/claude/hs/models; create that folder and download the Kokoro files there. December free-plan count is 18/20 after 12-15 (8 published 12-08..12-11 02:00 + 5 nights at 22:00 from 12-11 to 12-15). 12-16 (Dow Hill P3) makes 20, so 12-17 (Kuldhara P3) does NOT fit, not even YouTube-only, unless Aman upgrades; next free night is 2027-01-01.",
     "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan.",
     "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit.",
-    "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending."
+    "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending.",
+    "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded)."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -284,7 +292,8 @@
         "night": "2027-01-03 22:00",
         "series": "shaniwarwada",
         "part": 1,
-        "note": "Write as ONE standalone video (total_parts 1)."
+        "note": "Standalone, 39.8 s: renders/shaniwarwada_p1_hi.mp4 + covers/shaniwarwada_p1_hi.jpg. Art drawn locally (tools/shaniwarwada_art.py) because Figma hit its limit; boy_face.png (Figma node 5:2, bright torchlit face) is pending: once fetched, use it for scene 1 + cover_img, re-render and re-cover before scheduling.",
+        "status": "ready (render + cover), not scheduled"
       }
     ],
     "mode": "standalone"

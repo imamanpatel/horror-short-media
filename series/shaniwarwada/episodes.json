@@ -1,0 +1,63 @@
+{
+  "series_id": "shaniwarwada",
+  "series_title_hi": "शनिवार वाड़ा की चीख़",
+  "series_title_en": "The Scream of Shaniwar Wada",
+  "total_parts": 1,
+  "format": "standalone (hook-first, 30-40 s)",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Shaniwar_Wada",
+    "https://en.wikipedia.org/wiki/Assassination_of_Narayan_Rao",
+    "https://homegrown.co.in/homegrown-voices/homegrown-halloween-histories-the-horrifying-haunting-of-punes-shaniwar-wada"
+  ],
+  "images_pending_figma": {
+    "boy_face.png": "5:2"
+  },
+  "images_note": "2026-12-14: Figma hit its Starter limit right after generating boy_face (node 5:2: terrified young Maratha prince, torchlit, bright face). All scenes are drawn locally with tools/shaniwarwada_art.py for now. Once boy_face.png is fetched, use it for scene 1 and cover_img, then re-render + new cover.",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "हर पूर्णिमा पर शनिवार वाड़ा से आती है एक चीख़… 'काका, मला वाचवा!' 🌕 | Andhera Files",
+      "title_en": "Every Full Moon, A Scream From Shaniwar Wada… 'Uncle, Save Me!' 🌕 | Andhera Files",
+      "hook_hi": "हर पूर्णिमा पर…\nएक ही चीख़\nकाका, बचाओ!",
+      "cover_hi": "शनिवार वाड़ा\nकी चीख़",
+      "cover_img": "boy_run.png",
+      "scenes": [
+        {
+          "img": "boy_run.png",
+          "hi": "कहते हैं, हर पूर्णिमा पर शनिवार वाड़ा से एक चीख़ आती है… {f:काका… मला वाचवा!}",
+          "en": "They say every full moon, a scream comes from Shaniwar Wada… Uncle… save me!"
+        },
+        {
+          "img": "palace_moon.png",
+          "hi": "ये नारायणराव पेशवा की आवाज़ है… सिर्फ़ अठारह साल का पेशवा।",
+          "en": "This is Narayanrao Peshwa's voice… a Peshwa only eighteen years old."
+        },
+        {
+          "img": "letter.png",
+          "hi": "कहानी कहती है, चाचा रघुनाथराव ने लिखा 'धरा'… यानी पकड़ो। चाची आनंदीबाई ने एक अक्षर बदला… 'मारा'।",
+          "en": "Legend says his uncle Raghunathrao wrote 'dhara', capture him. His aunt Anandibai changed one letter… 'mara', kill him."
+        },
+        {
+          "img": "guards.png",
+          "hi": "तीस अगस्त, सत्रह सौ तिहत्तर। गारदी सिपाही महल में घुसे… वो चाचा को पुकारता रहा, पर बच न सका।",
+          "en": "Thirty August, seventeen seventy-three. Gardi soldiers entered the palace… he kept calling for his uncle, but could not escape."
+        },
+        {
+          "img": "fire.png",
+          "hi": "पचपन साल बाद, ये महल सात दिन तक जलता रहा।",
+          "en": "Fifty-five years later, this palace burned for seven days."
+        },
+        {
+          "img": "ghost_gate.png",
+          "hi": "अब बस दीवारें बची हैं… और वो पुकार। आप पूर्णिमा की रात यहाँ रुकोगे? कमेंट करो।",
+          "en": "Now only the walls remain… and that cry. Would you stay here on a full-moon night? Comment below.",
+          "cliff": true
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#shaniwarwada #pune #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #hindihorror #horrorstory #shorts",
+  "hashtags_en": "#shaniwarwada #pune #hauntedindia #truehorror #scarystories #horrorstory #shorts"
+}
