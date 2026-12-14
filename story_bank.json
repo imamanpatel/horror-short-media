@@ -1,6 +1,6 @@
 {
   "_rules": [
-    "Each series = 3 parts (2 if the story is thin, 4 max). One part per day, Hindi + English versions.",
+    "Each story = ONE standalone 30-40 s video (since 2026-12-14). Only a story that takes off gets 2-3 parts, each understandable alone.",
     "Real, well-documented legends/mysteries only. Verify facts with web search before writing; keep legend vs history clearly separated (say 'kehte hain' / 'legend says').",
     "No gore, no suicide-centred stories, no recent tragedies with identifiable private victims or their families.",
     "Alternate Indian and international stories; Indian stories first while the channel is new."
@@ -24,6 +24,11 @@
     {
       "id": "shaniwarwada",
       "title": "Shaniwar Wada, Pune - 'Kaka mala vachva' on full-moon nights",
+      "status": "in_progress"
+    },
+    {
+      "id": "annabellevsbrahm",
+      "title": "Experiment: Annabelle vs Brahmarakshas - who would win?",
       "status": "in_progress"
     },
     {

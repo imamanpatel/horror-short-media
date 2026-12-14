@@ -78,7 +78,7 @@
       "scenes": [
         {
           "img": "diwan.png",
-          "hi": "कहानी कहती है, जैसलमेर का एक ताक़तवर दीवान था… सालिम सिंह। लोग उसके नाम से ही काँपते थे।",
+          "hi": "कहते हैं, एक दीवान की ज़िद ने… चौरासी गाँव, एक रात में ख़ाली करवा दिए। उसका नाम था… सालिम सिंह।",
           "en": "Legend says Jaisalmer had a powerful minister… Salim Singh. People trembled at his very name."
         },
         {
@@ -108,7 +108,8 @@
           "cliff": true
         }
       ],
-      "cover_hi": "आधी रात का\nफ़ैसला"
+      "cover_hi": "आधी रात का\nफ़ैसला",
+      "hook_hi": "एक दीवान की ज़िद…\n84 गाँव ख़ाली"
     },
     {
       "part": 3,
@@ -148,7 +149,8 @@
         }
       ],
       "cover_hi": "कुलधरा का\nश्राप",
-      "cover_img": "ruins_dusk.png"
+      "cover_img": "ruins_dusk.png",
+      "hook_hi": "यहाँ जो भी बसा…\nवो भाग गया"
     }
   ],
   "hashtags_hi": "#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #shorts",

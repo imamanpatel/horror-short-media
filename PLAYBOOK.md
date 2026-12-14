@@ -1,17 +1,28 @@
 # Horror Shorts playbook (source of truth for the daily run)
 
-## Format
-- True/famous horror stories told as series of 3 parts (2-4 allowed). One part per day.
-- Every part exists in two versions: Hindi (`hi`) and English (`en`). Same images, same scene order.
-- 6 scenes per part. Hindi part: 95-115 words (≈50-58 s). English part: 80-95 words (≈42-50 s).
-- Scene 1 = hook in the first 2 seconds: a shocking fact or question, never a greeting or intro.
-- Middle scenes: one clear beat each, short sentences, pauses written as "…".
-- Last scene of parts 1..n-1: cliffhanger question + "पार्ट N+1, परसों रात दस बजे… फ़ॉलो कर लो" (two stories alternate daily, so the next part comes two nights later). Mark it `"cliff": true`.
-- Last part: resolve the legend, then give the documented history/explanation, end with a comment question
-  ("Would you go inside at night?") + follow for the next true story.
-- Hindi is written in Devanagari (the voice reads it). Write numbers and acronyms as words
-  (सन पंद्रह सौ तिहत्तर, not 1573; भारतीय पुरातत्व सर्वेक्षण, not ASI). English: numbers as words too.
+## Format (since 2026-12-14: standalone stories, hook-first)
+Why: in week 1, 46-64 % of Instagram viewers swiped away in the first 3 s and the average watch was 6-17 s of
+55-100 s videos. Almost every viewer is a stranger, so every video must stop the scroll and stand on its own.
+- One complete story per video (`total_parts: 1`). Only if a story takes off, continue it as a 2-3 part series,
+  and make every part understandable without the others.
+- 30-40 s: Hindi 65-85 words, 5-6 scenes. Hard limit 45 s for new videos.
+- `hook_hi` (part level): 2-3 very short lines (≤ 16 characters each, "\n" between, the last line shows in red).
+  render.py shows it big in the upper middle from the very first frame until scene 2. Example:
+  "ऐनाबेल\nvs ब्रह्मराक्षस\nकौन जीतेगा?" or "1500 लोग…\nएक रात में ग़ायब". Digits are fine on screen.
+- Scene 1 is the hook: the shocking word or claim comes in the first sentence (in the first 1.5 s), never a
+  slow set-up like "कहानी कहती है, एक दीवान था…". Narration starts at 0.1 s; there is no fade from black.
+- Scene 1 image = the strongest, brightest picture of the story: a face, eyes or a clear figure. Never open on an
+  empty dark landscape.
+- Last scene: a sharp verdict or twist, then a comment question ("आप क्या कहते हो? कमेंट करो।"). On screen the CTA
+  says "अगली कहानी ➜ फ़ॉलो करो".
+- Hindi is written in Devanagari (the voice reads it). Write numbers and acronyms as words in the narration
+  (सन पंद्रह सौ तिहत्तर, not 1573; भारतीय पुरातत्व सर्वेक्षण, not ASI).
 - Always separate legend from history: "कहते हैं / कहानी कहती है" vs "इतिहास कहता है"; "legend says" vs "records show".
+- The header shows "ANDHERA FILES • <title>", no "PART x/y".
+- Experiments are welcome (e.g. "who would win" face-offs between two famous legends, like
+  `series/annabellevsbrahm`); build them on documented legend claims and label the caption
+  "Fictional face-off based on legends."
+- Older series still running (Dow Hill, Kuldhara) keep their parts; they got hooks added on 2026-12-14.
 
 ## Content rules
 - Only well-known stories with public sources. Research with web search first; put 2+ source URLs in `sources`.
@@ -32,7 +43,9 @@ each image costs 2 calls, so generate and screenshot one at a time and stop when
 - Prompt pattern: "Cinematic dark horror photo, vertical 9:16. <scene>. Cold blue tones / firelight, film grain, no text, no gore."
 - Then get_screenshot(nodeId, maxDimension 1376, enableBase64Response true): the PNG is saved in the tool-results
   folder shown as "[Image source: ...png]". Copy that file to `series/<id>/img/<name>.png`.
-- 8-11 new images per series; reuse images across scenes/parts. Look at each image; regenerate once if it has text, gore, or a broken face.
+- Bright, high-contrast pictures with a clear subject; render.py lifts very dark images automatically, but
+  avoid near-black frames (Dow Hill P1 opened on a black road and had the worst swipe-away rate, 64 %).
+- 4-6 images per standalone story; reuse or crop (close-ups) across scenes. Look at each image; regenerate once if it has text, gore, or a broken face.
 - No likeness of real people; historical figures are shown from behind, in silhouette or as stylised portraits.
 
 ## episodes.json shape
@@ -64,8 +77,10 @@ Check one frame per video with ffmpeg + Read before publishing. Hindi video must
 - `python3 cover.py series/<id> <part> hi covers/<id>_p<part>_hi.jpg`, look at it with Read, commit it.
 - Pass its raw GitHub URL as `videoThumbnailUrl` in Metricool (Instagram uses it; YouTube shows it only once the channel is verified).
 
-## Alternating stories
-- Two series run at once and alternate nightly (see state.json `rotation`). Captions say "परसों रात 10 बजे" for the next part.
+## Nightly order
+- Until 2026-12-31 two series alternated nightly. From 2027-01-02 every night is a new standalone story (next "todo"
+  in story_bank.json, or an experiment in state.json rotation.plan). Caption: hook line, blank line, disclaimer, hashtags
+  (no "भाग N/M", no "पार्ट N+1 परसों").
 
 ## User-supplied scripts
 When Aman gives a script, keep his wording; only convert Romanised Hindi to Devanagari so the Hindi voice reads it
@@ -77,6 +92,8 @@ If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
 - Narration is synthesised phrase by phrase (audio_fx.py) with dramatic pauses: "…" = 0.6 s, sentence end ≈ 0.4 s,
   and the final cliffhanger line is spoken slower. Write "…" where a pause should land.
 - Wrap a ghost's or a spirit's spoken line in curly braces, e.g. `और कान में आवाज़ आई… {भैया… अलीगंज नहीं चलोगे?}`.
+  Character voices: `{f:…}` = female ghost voice (e.g. Annabelle), `{m:…}` = deep, pitched-down male voice
+  (e.g. Brahmarakshas). Plain `{…}` uses episodes.json "ghost_voice".
   It is voiced with the ghost voice (episodes.json "ghost_voice", default hf_beta), pitched down with a whisper layer and
   reverse-reverb swell, and its caption shows in red. Use it for 1–2 short lines per part, not narration.
 - A generated score plays under the voice (dark pad + out-of-tune music box, low hits at scene changes, a riser and

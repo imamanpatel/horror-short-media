@@ -193,10 +193,11 @@
     "2026-12-11: Aman moved posting from 02:00 to 22:00 IST starting 11 Dec. Queued posts moved 4 h earlier (each to 22:00 the evening before); voice/caption promises changed to 'परसों रात दस/10 बजे'.",
     "2026-12-11 evening: models/ is a tracked symlink to /home/claude/hs/models; create that folder and download the Kokoro files there. December free-plan count is 18/20 after 12-15 (8 published 12-08..12-11 02:00 + 5 nights at 22:00 from 12-11 to 12-15). 12-16 (Dow Hill P3) makes 20, so 12-17 (Kuldhara P3) does NOT fit, not even YouTube-only, unless Aman upgrades; next free night is 2027-01-01.",
     "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan.",
-    "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit."
+    "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit.",
+    "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending."
   ],
   "rotation": {
-    "rule": "One video a day at 22:00 IST, alternating between the two series in 'active'. The night's series is the one that did NOT post the night before. When a series finishes, replace it in 'active' with the next 'todo' story from story_bank.json (its Part 1 takes that series' turn). Follow 'plan' first: nights already listed there (including one-off series like 'lucknow') are fixed; only nights not in the plan are filled by the alternation.",
+    "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
     "active": [
       {
         "id": "shaniwarwada",
@@ -235,21 +236,24 @@
         "series": "dowhill",
         "part": 2,
         "status": "scheduled",
-        "metricool_post_id": 465439664
+        "metricool_post_id": 465439664,
+        "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
       },
       {
         "night": "2026-12-15 22:00",
         "series": "kuldhara",
         "part": 2,
         "status": "scheduled",
-        "metricool_post_id": 463915582
+        "metricool_post_id": 463915582,
+        "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
       },
       {
         "night": "2026-12-16 22:00",
         "series": "dowhill",
         "part": 3,
         "status": "scheduled",
-        "metricool_post_id": 465176063
+        "metricool_post_id": 465176063,
+        "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
       },
       {
         "night": "2026-12-17 22:00",
@@ -271,16 +275,19 @@
       },
       {
         "night": "2027-01-02 22:00",
-        "series": "shaniwarwada",
-        "part": 1
+        "series": "annabellevsbrahm",
+        "part": 1,
+        "status": "ready (render + cover), not scheduled",
+        "note": "Experiment: 'who would win' face-off, Aman's idea 2026-12-14. Skip this night if Aman posts it by hand before then (check Instagram/YouTube)."
       },
       {
         "night": "2027-01-03 22:00",
-        "series": "kuldhara-replacement",
+        "series": "shaniwarwada",
         "part": 1,
-        "note": "Kuldhara finishes 01-01; next todo story (brijrajbhawan) P1 takes its turn"
+        "note": "Write as ONE standalone video (total_parts 1)."
       }
-    ]
+    ],
+    "mode": "standalone"
   },
   "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
   "voice": "indic_male (आवाज़ A, chosen by Aman 2026-12-12); ghost lines indic_female",

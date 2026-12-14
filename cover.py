@@ -54,8 +54,7 @@ def main():
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
             "Dialogue: 1,0:00:00.00,0:00:05.00,Brand,,0,0,0,,ANDHERA FILES",
             f"Dialogue: 1,0:00:00.00,0:00:05.00,Series,,0,0,0,,{esc(series)}",
-            f"Dialogue: 1,0:00:00.00,0:00:05.00,Badge,,0,0,0,,{badge}",
-        ] + ev) + "\n"
+        ] + ([f"Dialogue: 1,0:00:00.00,0:00:05.00,Badge,,0,0,0,,{badge}"] if total > 1 else []) + ev) + "\n"
         assp = os.path.join(work, "c.ass")
         open(assp, "w", encoding="utf-8").write(ass)
         vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"

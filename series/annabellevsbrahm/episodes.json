@@ -1,0 +1,63 @@
+{
+  "series_id": "annabellevsbrahm",
+  "series_title_hi": "ऐनाबेल vs ब्रह्मराक्षस",
+  "series_title_en": "Annabelle vs Brahmarakshas",
+  "total_parts": 1,
+  "format": "standalone 'who would win' experiment (fictional face-off built on documented legend claims)",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "sources": [
+    "https://www.wikiwand.com/en/articles/Annabelle_(doll)",
+    "https://www.grunge.com/244935/the-true-story-of-the-doll-that-inspired-annabelle/",
+    "https://en.wikipedia.org/wiki/Brahmarakshasa",
+    "https://hinduismfacts.org/?p=6624"
+  ],
+  "images_pending_figma": {
+    "face_off.png": "4:5"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "ऐनाबेल vs ब्रह्मराक्षस… लड़ाई हुई तो कौन जीतेगा? 👹 | Andhera Files",
+      "title_en": "Annabelle vs Brahmarakshas… Who Would Win? 👹 | Andhera Files",
+      "hook_hi": "ऐनाबेल\nvs ब्रह्मराक्षस\nकौन जीतेगा?",
+      "cover_hi": "ऐनाबेल vs\nब्रह्मराक्षस",
+      "cover_img": "versus.png",
+      "scenes": [
+        {
+          "img": "versus.png",
+          "hi": "अमेरिका की सबसे डरावनी गुड़िया… बनाम भारत का सबसे ताक़तवर भूत। जीतेगा कौन?",
+          "en": "America's scariest doll… versus India's most powerful ghost. Who wins?"
+        },
+        {
+          "img": "doll_case.png",
+          "hi": "ऐनाबेल। वॉरेन दंपति के मुताबिक़, इसमें शैतानी ताक़त है… जिसे इंसान का शरीर चाहिए।",
+          "en": "Annabelle. According to the Warrens, a demonic force lives in it… one that wants a human body."
+        },
+        {
+          "img": "brahm_tree.png",
+          "hi": "ब्रह्मराक्षस। एक पापी विद्वान की आत्मा… जो पीपल पर उल्टा लटकती है, और जिसे हर मंत्र याद है।",
+          "en": "The Brahmarakshas. Legend says it's the spirit of a scholar who sinned with his learning… it hangs upside down in a peepal tree, and knows every mantra."
+        },
+        {
+          "img": "doll_close.png",
+          "hi": "आधी रात, पीपल के नीचे… {f:मुझे… तुम्हारा शरीर चाहिए।}",
+          "en": "Midnight, under the peepal tree… {f:I want… your body.}"
+        },
+        {
+          "img": "demon_close.png",
+          "hi": "{m:मूर्ख… मेरा शरीर है ही नहीं।} और जो मंत्र ऐनाबेल को बाँधते हैं… वो सब, इसे याद हैं।",
+          "en": "{m:Fool… I have no body at all.} And the mantras and prayers that bind Annabelle… it knows them all."
+        },
+        {
+          "img": "brahm_tree.png",
+          "hi": "लोककथाओं के हिसाब से… जीत ब्रह्मराक्षस की। आप क्या कहते हो? कमेंट करो।",
+          "en": "By the legends… the Brahmarakshas wins. What do you think? Comment below.",
+          "cliff": true
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#annabelle #brahmarakshas #whowouldwin #bhootkikahani #hindihorror #darrawanikahani #horrorstory #shorts",
+  "hashtags_en": "#annabelle #brahmarakshas #whowouldwin #horrorstory #indianfolklore #scarystories #shorts"
+}

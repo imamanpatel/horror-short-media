@@ -16,10 +16,11 @@ def _run(cmd):
 
 # ---------------------------------------------------------------- text
 def split_phrases(text):
-    """-> list of (phrase, is_ghost, pause_after). {…} marks a ghost line."""
+    """-> list of (phrase, ghost, pause_after). {…} marks a ghost line (ghost=True, episodes' ghost_voice);
+    {f:…} a female character/ghost line, {m:…} a deep male one (ghost="f" / "m")."""
     out = []
-    for m in re.finditer(r"\{([^}]*)\}|([^{]+)", text):
-        seg, ghost = (m.group(1), True) if m.group(1) is not None else (m.group(2), False)
+    for m in re.finditer(r"\{(?:([mf]):)?([^}]*)\}|([^{]+)", text):
+        seg, ghost = (m.group(2), m.group(1) or True) if m.group(3) is None else (m.group(3), False)
         for p in re.findall(r"[^।.?!]+[।.?!]*", seg):
             p = p.strip()
             if not re.search(r"\w", p):
@@ -30,7 +31,7 @@ def split_phrases(text):
 
 
 def caption_text(text):
-    return text.replace("{", "").replace("}", "")
+    return re.sub(r"\{[mf]:", "", text).replace("{", "").replace("}", "")
 
 
 # ---------------------------------------------------------------- dsp
@@ -51,11 +52,11 @@ def reverb(x, seconds=2.0, decay=0.6, wet=0.3, seed=1):
     return dry * (1 - wet) + y * wet
 
 
-def ghostify(x):
+def ghostify(x, pitch=0.88):
     """Eerie voice: lower, breathy whisper layer, reverse-swell and long tail."""
     tmp_in, tmp_out = "/tmp/_g_in.wav", "/tmp/_g_out.wav"
     sf.write(tmp_in, x, SR)
-    _run(["ffmpeg", "-y", "-i", tmp_in, "-af", "rubberband=pitch=0.88:formant=preserved,"
+    _run(["ffmpeg", "-y", "-i", tmp_in, "-af", f"rubberband=pitch={pitch}:formant=preserved,"
           "tremolo=f=6:d=0.25,highpass=f=120", tmp_out])
     low, _ = sf.read(tmp_out)
     low = low[: len(x)] if len(low) >= len(x) else np.pad(low, (0, len(x) - len(low)))
@@ -71,6 +72,9 @@ def ghostify(x):
     pre = fftconvolve(g[::-1], _ir(1.2, 0.35, 3))[: len(g) + int(0.6 * SR)][::-1]
     pre = pre[: int(0.6 * SR)] * 0.5
     tail = reverb(g, 2.5, 0.9, 0.45, seed=5)
+    tail = tail[: len(g) + int(1.0 * SR)]  # keep 1 s of echo, then fade (tight pacing since 2026-12-14)
+    f = int(0.4 * SR)
+    tail[-f:] *= np.linspace(1, 0, f)
     return np.concatenate([pre, tail])
 
 
@@ -87,16 +91,18 @@ def speak(kokoro, scenes_text, voice, speed, lang, ghost_voice="hf_beta", lead=0
             clean = p.replace("…", ",").replace("।", ".").strip(" ,")
             last_of_last = si == len(scenes_text) - 1 and pi == len(phrases) - 1
             sp = speed * (0.93 if last_of_last else 1.0)
-            s, _ = kokoro.create(clean, voice=ghost_voice if ghost else voice,
-                                 speed=sp * (0.85 if ghost else 1.0), lang=lang)
+            indic = voice.startswith("indic")
+            v = {"m": "indic_male" if indic else "hm_omega", "f": "indic_female" if indic else "hf_beta",
+                 True: ghost_voice}.get(ghost, voice)
+            s, _ = kokoro.create(clean, voice=v, speed=sp * (0.85 if ghost else 1.0), lang=lang)
             s = s.astype(np.float32)
             if ghost:
-                gap = np.zeros(int(0.35 * SR), np.float32)
+                gap = np.zeros(int(0.2 * SR), np.float32)
                 pieces.append(gap); t += len(gap) / SR
-                s = ghostify(s).astype(np.float32)
+                s = ghostify(s, pitch={"m": 0.74, "f": 0.96}.get(ghost, 0.88)).astype(np.float32)
             ph_t.append((caption_text(p), t, t + len(s) / SR, ghost))
             pieces.append(s); t += len(s) / SR
-            pz = np.zeros(int((pause + (0.25 if ghost else 0)) * SR), np.float32)
+            pz = np.zeros(int(pause * SR), np.float32)
             pieces.append(pz); t += len(pz) / SR
         tail = np.zeros(int(0.25 * SR), np.float32)
         pieces.append(tail); t += len(tail) / SR

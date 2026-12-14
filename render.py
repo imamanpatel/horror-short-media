@@ -60,7 +60,7 @@ def chunk_words(text, n):
     return out
 
 
-def build_ass(scenes, lang, timings, total, header, cta, path):
+def build_ass(scenes, lang, timings, total, header, cta, path, hook=None, hook_end=3.0):
     font = "Hind" if lang == "hi" else "Anton"
     size = 108 if lang == "hi" else 110
     lines = [
@@ -72,10 +72,19 @@ def build_ass(scenes, lang, timings, total, header, cta, path):
         f"Style: Ghost,{font},{size},&H003030E0,&H000000FF,&H00000000,&H96000000,1,1,0,0,100,100,0,0,1,7,3,2,70,70,560,1",
         f"Style: Head,{font},52,&H00E6E6E6,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,4,0,8,40,40,110,1",
         f"Style: Cta,{font},84,&H00FFFFFF,&H000000FF,&H000000B4,&H96000000,1,0,0,0,100,100,0,0,1,8,0,5,60,60,0,1",
+        f"Style: Hook,{font},{124 if lang == 'hi' else 130},&H00FFFFFF,&H000000FF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,11,5,5,50,50,0,1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     lines.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Head,,0,0,0,,{header}")
+    if hook:  # big on-screen hook from the very first frame (stops the scroll)
+        hl = [l.strip() for l in hook.split("\n") if l.strip()]
+        y = 640 - (len(hl) - 1) * 70
+        for i, l in enumerate(hl):
+            col = r"\c&H002828E6&" if i == len(hl) - 1 and len(hl) > 1 else ""
+            anim = r"{\pos(540,%d)%s\fscx135\fscy135\t(0,160,\fscx100\fscy100)\fad(0,220)}" % (y, col)
+            lines.append(f"Dialogue: 3,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,{anim}{l}")
+            y += 150
     per = 3
     for si, (sc, phs) in enumerate(zip(scenes, timings)):
         for pi, (text, t0, t1, ghost) in enumerate(phs):
@@ -97,13 +106,27 @@ def build_ass(scenes, lang, timings, total, header, cta, path):
         f.write("\n".join(lines) + "\n")
 
 
+def lift(img, out_png, target=0.30):
+    """Brighten very dark images (dark frames get scrolled past)."""
+    from PIL import Image
+    im = Image.open(img).convert("RGB")
+    a = np.asarray(im).astype(np.float32) / 255.0
+    lum = float((a @ np.array([0.299, 0.587, 0.114])).mean())
+    if lum >= target:
+        return img
+    g = min(max(np.log(target) / np.log(max(lum, 1e-3)), 0.55), 1.0)
+    Image.fromarray((np.clip(a ** g, 0, 1) * 255).astype(np.uint8)).save(out_png)
+    return out_png
+
+
 def scene_clip(img, dur, idx, out):
+    img = lift(img, out + ".png")
     frames = max(int(round(dur * FPS)), 1)
     zin = idx % 2 == 0
     z = f"1+0.12*on/{frames}" if zin else f"1.12-0.12*on/{frames}"
     vf = (f"scale={int(W*1.5)}:{int(H*1.5)}:force_original_aspect_ratio=increase,crop={int(W*1.5)}:{int(H*1.5)},"
-          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
-          f"fade=t=in:st=0:d=0.25")
+          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
+          + ("" if idx == 0 else ",fade=t=in:st=0:d=0.25"))
     run(["ffmpeg", "-y", "-loop", "1", "-i", img, "-vf", vf, "-frames:v", str(frames),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
 
@@ -126,14 +149,14 @@ def main():
             from kokoro_onnx import Kokoro
             k = Kokoro(os.path.join(HERE, "models/kokoro-v1.0.onnx"), os.path.join(HERE, "models/voices-v1.0.bin"))
         speed = float(os.environ.get("HS_SPEED") or data.get("speed") or speed)
-        lead = 0.4
+        lead = 0.1  # voice starts almost at once
         rc = ep.get("recording") if lang == "hi" and not os.environ.get("HS_NO_RECORDING") else None
         rec = os.path.join(series_dir, rc["file"]) if rc else os.environ.get("HS_VOICE_FILE")
         if rec:
             rc = rc or {}
             field = rc.get("text_field", lang)
             audio, durs, timings, total = audio_fx.from_recording(
-                rec, [s.get(field, s[lang]) for s in scenes], lead=0.4, tempo=float(rc.get("tempo", 1.0)), work=work,
+                rec, [s.get(field, s[lang]) for s in scenes], lead=lead, tempo=float(rc.get("tempo", 1.0)), work=work,
                 speech_span=rc.get("speech_span"), scene_breaks=rc.get("scene_breaks"))
         else:
           audio, durs, timings, total = audio_fx.speak(k, [s[lang] for s in scenes], voice_name, speed, code,
@@ -168,20 +191,22 @@ def main():
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
         # captions
         title = data["series_title_" + lang]
-        header = f"{title}  •  PART {part}/{data['total_parts']}"
+        header = f"ANDHERA FILES  •  {title}"  # no "PART x/y": strangers should not feel they missed the start
         if part < data["total_parts"]:
             cta = ("पार्ट " + str(part + 1) + " ➜ फ़ॉलो करो") if lang == "hi" else f"PART {part+1} ➜ FOLLOW"
         else:
             cta = "अगली कहानी ➜ फ़ॉलो करो" if lang == "hi" else "NEXT STORY ➜ FOLLOW"
         ass = os.path.join(work, "subs.ass")
-        build_ass(scenes, lang, timings, total, header, cta, ass)
+        hook = ep.get("hook_" + lang)
+        hook_end = min(3.2, starts[1] if len(starts) > 1 else 3.2)
+        build_ass(scenes, lang, timings, total, header, cta, ass, hook, hook_end)
         fontsdir = os.path.join(work, "fonts"); os.makedirs(fontsdir)
         for f in (["HindDeva-Bold.ttf", "HindLatin-Bold.ttf"] if lang == "hi" else ["Anton.ttf"]):
             shutil.copy(os.path.join(HERE, "fonts", f), fontsdir)
-        grade = ("eq=contrast=1.12:brightness=-0.02:saturation=0.8,"
+        grade = ("eq=contrast=1.10:brightness=0.0:saturation=0.95,"
                  "colorbalance=bs=0.08:bm=0.04:rs=-0.03,"
                  "eq=brightness='0.025*sin(t*23)*sin(t*7)':eval=frame,"
-                 "vignette=PI/4,noise=alls=6:allf=t,"
+                 "vignette=PI/5,noise=alls=6:allf=t,"
                  f"ass={ass}:fontsdir={fontsdir}")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         run(["ffmpeg", "-y", "-i", base, "-i", mix, "-vf", grade, "-map", "0:v", "-map", "1:a",
