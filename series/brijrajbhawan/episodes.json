@@ -1,0 +1,60 @@
+{
+  "series_id": "brijrajbhawan",
+  "series_title_hi": "बृज राज भवन का मेजर",
+  "series_title_en": "The Major of Brij Raj Bhawan",
+  "total_parts": 1,
+  "format": "standalone (hook-first, 30-40 s)",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "sources": [
+    "https://www.tribuneindia.com/2002/20020623/spectrum/main2.htm",
+    "https://www.noonans.co.uk/auctions/archive/past-catalogues/529/catalogue/358560/",
+    "https://moonmausoleum.com/the-haunting-history-of-brij-raj-bhavan-palace-heritage-hotel"
+  ],
+  "images_pending_figma": {
+    "major_ghost.png": "6:2",
+    "guard_asleep.png": "6:3",
+    "siege.png": "6:4"
+  },
+  "images_note": "2026-12-15: all three generated in Figma, but the screenshot limit was reached, so none is saved yet. Fetch in the order above (one run can do ~1-2). Then crop major_close.png (face) from major_ghost.png and slap_hand.png (raised hand + sleeping guard) from guard_asleep.png, look at them, render and make the cover.",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "ड्यूटी पर सोए, तो भूत मारेगा थप्पड़! 👋 कोटा का बृज राज भवन | Andhera Files",
+      "title_en": "Sleep On Duty And The Ghost Slaps You 👋 Brij Raj Bhawan, Kota | Andhera Files",
+      "hook_hi": "सोए तो…\nथप्पड़ पड़ेगा\nभूत का!",
+      "cover_hi": "थप्पड़ मारने\nवाला भूत",
+      "cover_img": "major_ghost.png",
+      "scenes": [
+        {
+          "img": "major_ghost.png",
+          "hi": "ये भूत, सोते हुए चौकीदार को थप्पड़ मारता है! {m:सोना मत!}",
+          "en": "This ghost slaps watchmen who fall asleep! {m:Don't sleep!}"
+        },
+        {
+          "img": "guard_asleep.png",
+          "hi": "कोटा का बृज राज भवन। कहते हैं, मेजर बर्टन यहाँ आज भी रात का पहरा देता है।",
+          "en": "This is Brij Raj Bhawan in Kota, Rajasthan. They say Major Burton still patrols it at night."
+        },
+        {
+          "img": "siege.png",
+          "hi": "इतिहास कहता है, अक्टूबर अठारह सौ सत्तावन में विद्रोही सैनिकों ने ये कोठी घेरी। मेजर और उसके दो बेटे पाँच घंटे लड़े… फिर तीनों मारे गए।",
+          "en": "Records show that in October 1857 rebel soldiers surrounded this house. The Major and his two sons held out for five hours… then all three were killed."
+        },
+        {
+          "img": "major_close.png",
+          "hi": "सालों बाद, कोटा की युवरानी ने दावा किया… उसे ख़ुद देखा है। सफ़ेद बाल, हाथ में छड़ी।",
+          "en": "Years later, the Yuvrani of Kota claimed she had seen him herself. White hair, a walking stick in his hand."
+        },
+        {
+          "img": "slap_hand.png",
+          "hi": "मौत के बाद भी… मेजर की ड्यूटी ख़त्म नहीं हुई। आप यहाँ रात को पहरा दोगे? कमेंट करो।",
+          "en": "So even after death, the Major never went off duty. Would you take the night watch here? Comment below.",
+          "cliff": true
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#kota #rajasthan #brijrajbhawan #bhootkikahani #hauntedplaces #darrawanikahani #hindihorror #horrorstory #shorts",
+  "hashtags_en": "#kota #rajasthan #hauntedhotel #hauntedindia #truehorror #scarystories #horrorstory #shorts"
+}

@@ -11,10 +11,7 @@
     "https://en.wikipedia.org/wiki/Assassination_of_Narayan_Rao",
     "https://homegrown.co.in/homegrown-voices/homegrown-halloween-histories-the-horrifying-haunting-of-punes-shaniwar-wada"
   ],
-  "images_pending_figma": {
-    "boy_face.png": "5:2"
-  },
-  "images_note": "2026-12-14: Figma hit its Starter limit right after generating boy_face (node 5:2: terrified young Maratha prince, torchlit, bright face). All scenes are drawn locally with tools/shaniwarwada_art.py for now. Once boy_face.png is fetched, use it for scene 1 and cover_img, then re-render + new cover.",
+  "images_note": "2026-12-15: boy_face.png fetched from Figma (5:2); used for scene 1 + cover, tight crop boy_close.png for scene 4 (replaces the drawn guards.png). Other scenes are cairo art (tools/shaniwarwada_art.py). boy_hook.png = boy_face shifted down 170 px so the hook text does not cover his eyes.",
   "parts": [
     {
       "part": 1,
@@ -22,10 +19,10 @@
       "title_en": "Every Full Moon, A Scream From Shaniwar Wada… 'Uncle, Save Me!' 🌕 | Andhera Files",
       "hook_hi": "हर पूर्णिमा पर…\nएक ही चीख़\nकाका, बचाओ!",
       "cover_hi": "शनिवार वाड़ा\nकी चीख़",
-      "cover_img": "boy_run.png",
+      "cover_img": "boy_face.png",
       "scenes": [
         {
-          "img": "boy_run.png",
+          "img": "boy_hook.png",
           "hi": "कहते हैं, हर पूर्णिमा पर शनिवार वाड़ा से एक चीख़ आती है… {f:काका… मला वाचवा!}",
           "en": "They say every full moon, a scream comes from Shaniwar Wada… Uncle… save me!"
         },
@@ -40,7 +37,7 @@
           "en": "Legend says his uncle Raghunathrao wrote 'dhara', capture him. His aunt Anandibai changed one letter… 'mara', kill him."
         },
         {
-          "img": "guards.png",
+          "img": "boy_close.png",
           "hi": "तीस अगस्त, सत्रह सौ तिहत्तर। गारदी सिपाही महल में घुसे… वो चाचा को पुकारता रहा, पर बच न सका।",
           "en": "Thirty August, seventeen seventy-three. Gardi soldiers entered the palace… he kept calling for his uncle, but could not escape."
         },

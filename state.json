@@ -71,7 +71,11 @@
         "youtube"
       ],
       "metricool_post_id": 461912672,
-      "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image; moved again to 2026-12-14 for the Lucknow experiment"
+      "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image; moved again to 2026-12-14 for the Lucknow experiment Actually posted 2026-12-13 22:00 as Metricool post 465456375.",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/Dg5UKFip_se/",
+        "youtube": "https://www.youtube.com/shorts/S4ma-WvmUco"
+      }
     },
     {
       "date": "2026-12-13",
@@ -128,7 +132,11 @@
         "youtube"
       ],
       "metricool_post_id": 462398241,
-      "note": "54.4 s. Figma still at its MCP limit: school_exterior, corridor, red_eyes drawn with tools/dowhill_art.py; headless_boy/boy_mist -> road_headless/road_boy_close. December free-plan count after this: 16/20."
+      "note": "54.4 s. Figma still at its MCP limit: school_exterior, corridor, red_eyes drawn with tools/dowhill_art.py; headless_boy/boy_mist -> road_headless/road_boy_close. December free-plan count after this: 16/20. Actually posted 2026-12-14 22:00 as Metricool post 467072657.",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/Dg74zYPKxyI/",
+        "youtube": "https://www.youtube.com/shorts/lrBkmNAX6xI"
+      }
     },
     {
       "date": "2026-12-15",
@@ -183,6 +191,13 @@
       "via": "scheduled task run 2026-12-14 evening",
       "scheduled": [],
       "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada standalone written + rendered (39.8 s) + cover; 6 scenes drawn with cairo, Figma boy_face (5:2) pending."
+    },
+    {
+      "date": "2026-12-15",
+      "type": "prepare_only",
+      "via": "scheduled task run 2026-12-15 evening",
+      "scheduled": [],
+      "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada re-rendered (39.8 s) + new cover with the Figma boy_face. Brij Raj Bhawan (Kota) script written, test voice render 36.6 s; its 3 Figma images are generated (6:2, 6:3, 6:4) but not downloaded."
     }
   ],
   "publisher": "metricool",
@@ -202,7 +217,8 @@
     "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan.",
     "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit.",
     "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending.",
-    "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded)."
+    "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded).",
+    "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -214,6 +230,10 @@
       {
         "id": "kuldhara",
         "next_part": 3
+      },
+      {
+        "id": "brijrajbhawan",
+        "next_part": 1
       }
     ],
     "plan": [
@@ -292,8 +312,15 @@
         "night": "2027-01-03 22:00",
         "series": "shaniwarwada",
         "part": 1,
-        "note": "Standalone, 39.8 s: renders/shaniwarwada_p1_hi.mp4 + covers/shaniwarwada_p1_hi.jpg. Art drawn locally (tools/shaniwarwada_art.py) because Figma hit its limit; boy_face.png (Figma node 5:2, bright torchlit face) is pending: once fetched, use it for scene 1 + cover_img, re-render and re-cover before scheduling.",
+        "note": "Standalone, 39.8 s: renders/shaniwarwada_p1_hi.mp4 + covers/shaniwarwada_p1_hi.jpg. Re-rendered 2026-12-15 with the Figma boy_face as hook + cover; nothing pending.",
         "status": "ready (render + cover), not scheduled"
+      },
+      {
+        "night": "2027-01-04 22:00",
+        "series": "brijrajbhawan",
+        "part": 1,
+        "status": "script ready, images pending, not rendered",
+        "note": "Standalone, ~37 s. Fetch images_pending_figma, make the two crops in images_note, then render + cover. If Figma still fails by 2027-01-02, draw the scenes locally."
       }
     ],
     "mode": "standalone"
