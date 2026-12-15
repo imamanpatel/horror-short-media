@@ -151,7 +151,11 @@
         "youtube"
       ],
       "metricool_post_id": 467072687,
-      "note": "54.9 s, existing 8 Kuldhara images reused, existing cover. December free-plan count after this: 18/20 (12-16 Dow Hill P3 fills it)."
+      "note": "54.9 s, existing 8 Kuldhara images reused, existing cover. December free-plan count after this: 18/20 (12-16 Dow Hill P3 fills it).",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/Dg-dtCLhpwc/",
+        "youtube": "https://www.youtube.com/shorts/PHf7jQmaQNc"
+      }
     },
     {
       "date": "2026-12-16",
@@ -211,7 +215,11 @@
         "youtube"
       ],
       "metricool_post_id": 469800708,
-      "note": "Extra post requested by Aman; 42.6 s. Check it actually publishes (free-plan limit)."
+      "note": "Extra post requested by Aman; 42.6 s. Check it actually publishes (free-plan limit). Published 00:00 on both (YouTube without custom cover: channel not verified).",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/Dg-rnUbgmDz/",
+        "youtube": "https://www.youtube.com/shorts/uIQQ4lktk4M"
+      }
     }
   ],
   "publisher": "metricool",
@@ -232,7 +240,8 @@
     "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit.",
     "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending.",
     "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded).",
-    "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band."
+    "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band.",
+    "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -319,7 +328,7 @@
         "night": "2026-12-16 00:00",
         "series": "annabellevsbrahm",
         "part": 1,
-        "status": "scheduled",
+        "status": "published",
         "note": "Aman moved it to midnight (12 AM, 16 Dec). Metricool accepted it despite the 20/20 December count. 2027-01-02 is free again.",
         "metricool_post_id": 469800708
       },
