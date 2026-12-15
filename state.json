@@ -200,17 +200,17 @@
       "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada re-rendered (39.8 s) + new cover with the Figma boy_face. Brij Raj Bhawan (Kota) script written, test voice render 36.6 s; its 3 Figma images are generated (6:2, 6:3, 6:4) but not downloaded."
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "series": "annabellevsbrahm",
       "part": 1,
       "scheduled": [
-        "hi 23:00 IST Instagram Reel + YouTube Short, with cover"
+        "hi 00:00 IST Instagram Reel + YouTube Short, with cover"
       ],
       "networks": [
         "instagram",
         "youtube"
       ],
-      "metricool_post_id": 469798152,
+      "metricool_post_id": 469800708,
       "note": "Extra post requested by Aman; 42.6 s. Check it actually publishes (free-plan limit)."
     }
   ],
@@ -316,12 +316,12 @@
         "note": "render ready (kuldhara_p3_hi.mp4, 56.9 s)"
       },
       {
-        "night": "2026-12-15 23:00",
+        "night": "2026-12-16 00:00",
         "series": "annabellevsbrahm",
         "part": 1,
         "status": "scheduled",
-        "note": "Aman asked to post it tonight at 23:00 (Metricool accepted it despite the 20/20 December count). 2027-01-02 is free again.",
-        "metricool_post_id": 469798152
+        "note": "Aman moved it to midnight (12 AM, 16 Dec). Metricool accepted it despite the 20/20 December count. 2027-01-02 is free again.",
+        "metricool_post_id": 469800708
       },
       {
         "night": "2027-01-03 22:00",
