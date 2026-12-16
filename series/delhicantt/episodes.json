@@ -1,0 +1,64 @@
+{
+  "series_id": "delhicantt",
+  "series_title_hi": "दिल्ली कैंट की औरत",
+  "series_title_en": "The Woman of Delhi Cantt",
+  "total_parts": 1,
+  "format": "standalone, viral legend told as true horror",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "sources": [
+    "https://moonmausoleum.com/the-ghost-of-the-lady-in-white-sari-of-delhi-cantt",
+    "https://so.city/delhi/article/legend-goes-that-a-woman-asks-for-lift-at-delhi-cantt-those-who-stop-are-never-seen-again",
+    "https://www.tripoto.com/trip/delhi-ki-10-haunted-places-jahan-aapko-akele-nhi-jana-chahiye-5f6437de9a41d"
+  ],
+  "images_pending_figma": {
+    "window_face.png": "7:2"
+  },
+  "images_note": "All 6 scenes are composites from tools/delhicantt_art.py. window_face.png (Figma 7:2: woman in white sari at a car window) is the better hook: once downloaded, use it for scene 1 and cover_img, then re-render.",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "चलती कार के साथ दौड़ती औरत… दिल्ली कैंट 💀 | Andhera Files",
+      "title_en": "She Runs Beside Your Car… Delhi Cantt 💀 | Andhera Files",
+      "hook_hi": "गाड़ी भगाओ…\nवो साथ दौड़ेगी",
+      "hook2_hi": "और लिफ़्ट दी…\nतो क्या होगा?",
+      "cover_hi": "लिफ़्ट\nमत देना",
+      "cover_img": "window_run.png",
+      "scenes": [
+        {
+          "img": "window_run.png",
+          "hi": "गाड़ी पूरी रफ़्तार में थी… और एक औरत साथ-साथ दौड़ रही थी।",
+          "en": "The car was at full speed… and a woman was running right beside it."
+        },
+        {
+          "img": "road_lift.png",
+          "hi": "दिल्ली कैंट। आधी रात के बाद, सड़क किनारे… सफ़ेद कपड़ों में एक औरत हाथ देती है।",
+          "en": "Delhi Cantt. After midnight, by the roadside… a woman in white holds out her hand."
+        },
+        {
+          "img": "lady_close.png",
+          "hi": "{f:भैया… लिफ़्ट दे दो।} जो रुक गया… वो फिर कभी नहीं मिला।",
+          "en": "{f:Brother… give me a lift.} Whoever stopped… was never found again."
+        },
+        {
+          "img": "mirror_run.png",
+          "hi": "और जो नहीं रुका… वो उसके पीछे दौड़ी। गाड़ी तेज़… तो वो और तेज़।",
+          "en": "And whoever didn't stop… she ran after them. The faster the car… the faster she ran."
+        },
+        {
+          "img": "far_ghost.png",
+          "hi": "कभी इसी सड़क पर, एक हादसे ने उसकी जान ली थी। वो आज भी… घर जाना चाहती है।",
+          "en": "Once, on this very road, an accident took her life. Even today… she just wants to go home."
+        },
+        {
+          "img": "back_seat.png",
+          "hi": "तो रात में कोई हाथ दे… रुकना मत। और पीछे की सीट… एक बार देख लेना। सच या वहम? कमेंट में बताओ।",
+          "en": "So if someone waves at night… don't stop. And your back seat… check it once. Real or imagined? Tell me in the comments.",
+          "cliff": true
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#delhicantt #hauntedplaces #delhi #bhootkikahani #darrawanikahani #horrorstory #hindihorror #bhoot #reels",
+  "hashtags_en": "#delhicantt #hauntedplaces #delhi #horrorstory #scarystories #ghoststory #reels"
+}
