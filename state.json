@@ -259,7 +259,8 @@
     "2026-12-16: Aman scrapped Shaniwar Wada and Brij Raj Bhawan; viral stories run from 18 Dec (Delhi Cantt, MG Road call centre, Sakleshpur, ...). Their files stay in the repo, unused.",
     "2026-12-16 (corrected): Metricool free plan = 20 published posts per calendar month for the WHOLE brand, and a post to 2 networks counts 2. December used exactly 20 (10 reels x Instagram+YouTube, 12-08..12-16 00:00 Annabelle). Earlier note saying 'December reopened for Instagram' was wrong. Dow Hill P3 (12-16 22:00) would be #21 and may be refused. Nothing more fits until 2027-01-01 unless Aman upgrades or posts by hand.",
     "2026-12-16 evening: Figma fetch order for the next run: delhicantt window_face 7:2 first (skip 6:2-6:4, Brij Raj Bhawan is scrapped). Fetch before generating anything. tools/delhicantt_art.py has reusable helpers (cut-out + relight of grey_lady, car window, wing mirror, rear-view mirror) for road/car stories such as Sakleshpur.",
-    "2026-12-16 evening: Aman liked the flat-drawn 'one odd house rule' style (like scarybearhorror's reels, never the same story). First one: Chauthi Chappal, tonight 22:00; everything else moved one night later."
+    "2026-12-16 evening: Aman liked the flat-drawn 'one odd house rule' style (like scarybearhorror's reels, never the same story). First one: Chauthi Chappal, tonight 22:00; everything else moved one night later.",
+    "2026-12-16 19:57: Meta Business Suite works for @andherafilestv (free, no 20/month cap) but only through Aman's Chrome, and he must pick the video file himself. Use it when the Metricool budget is full. Chauthi Chappal goes out that way tonight, so it does NOT count towards or test the Metricool cap."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -330,7 +331,8 @@
         "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/renders/chauthichappal_p1_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/covers/chauthichappal_p1_hi.jpg",
         "caption": "घर में तीन लोग… दरवाज़े पर चार जोड़ी चप्पल 🩴\nचौथी को कभी मत छूना।\n\nआज रात अपने घर की चप्पलें गिनना… कितनी निकलीं? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels",
-        "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused."
+        "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused. Scheduled in Meta Business Suite instead at 19:57; the Metricool copy (uuid 440413438665113877) is a draft and must stay off. Meta had no AI-label option: add it in the Instagram app after it posts.",
+        "via": "Meta Business Suite (Aman's Chrome), scheduled 16 Dec 22:00"
       },
       {
         "night": "2026-12-17 22:00",
