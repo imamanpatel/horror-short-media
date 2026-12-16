@@ -1,0 +1,31 @@
+{
+  "series_id": "chauthichappal",
+  "series_title_hi": "चौथी चप्पल",
+  "series_title_en": "The Fourth Pair",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel (style test 2026-12-16, inspired by the 'one odd house rule' format; story is our own)",
+  "renderer": "tools/chappal_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "चौथी चप्पल को कभी मत छूना 🩴 | Andhera Files",
+      "cover_hi": "चौथी\nचप्पल",
+      "scenes": [
+        {"id": "door1", "hi": "हमारे घर में तीन लोग रहते हैं। पर दरवाज़े पर हर रात… चार जोड़ी चप्पलें होती हैं।"},
+        {"id": "wet", "hi": "चौथी जोड़ी किसी की नहीं है। हमेशा गीली… और मिट्टी से भरी।"},
+        {"id": "maa", "hi": "माँ रोज़ रात चप्पलें गिनती थी। और कहती थी… {f:चौथी को कभी मत छूना।}"},
+        {"id": "well", "hi": "एक रात, मैंने वो चप्पल उठाई… और कुएँ में फेंक दी।"},
+        {"id": "morning", "hi": "सुबह दरवाज़े पर, तीन ही जोड़ी थीं। मैं हँसा। फिर ध्यान से देखा। माँ की… पापा की… और वो गीली वाली।"},
+        {"id": "missing", "hi": "मेरी चप्पल ग़ायब थी।"},
+        {"id": "gap", "hi": "उस रात, आँगन में कोई चल रहा था। मैंने दरवाज़े के नीचे से झाँका। उसने मेरी चप्पल पहनी थी।"},
+        {"id": "whisper", "hi": "माँ ने मेरे कान में कहा… {f:जो जिसकी चप्पल पहन ले… वो उसकी जगह ले लेता है।}"},
+        {"id": "bed", "hi": "अब घर में फिर तीन लोग सोते हैं। माँ… पापा… और वो।"},
+        {"id": "outside", "hi": "और मैं? मैं हर रात दरवाज़े पर… अपनी गीली चप्पल उतारता हूँ।"},
+        {"id": "door2", "hi": "माँ आज भी गिनती है। एक… दो… तीन… चार। और चौथी को… कभी नहीं छूती।"}
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels"
+}
