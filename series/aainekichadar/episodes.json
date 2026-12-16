@@ -1,0 +1,30 @@
+{
+  "series_id": "aainekichadar",
+  "series_title_hi": "आईने पर चादर",
+  "series_title_en": "The Covered Mirror",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel (one odd house rule)",
+  "renderer": "tools/aaina_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "रात में आईना ढककर क्यों सोते हैं? 🪞 | Andhera Files",
+      "cover_hi": "आईने पर\nचादर",
+      "scenes": [
+        {"id": "wake", "hi": "उस रात… मेरा अक्स मुझसे पहले जाग गया।"},
+        {"id": "nani", "hi": "नानी हर रात आईने पर चादर डालती थीं। पूछो, तो बस इतना कहतीं… {f:सोते वक़्त, उसे अपना चेहरा मत दिखाना।}"},
+        {"id": "floor", "hi": "उस रात मेरी नींद खुली। चादर ज़मीन पर पड़ी थी।"},
+        {"id": "mirror", "hi": "मैं आईने के सामने खड़ा हुआ। पर आईने में… मैं अब भी बिस्तर पर सो रहा था।"},
+        {"id": "wave", "hi": "मैंने हाथ हिलाया। वो नहीं हिला।"},
+        {"id": "eyes", "hi": "फिर उसने… आँखें खोल दीं।"},
+        {"id": "close", "hi": "मैंने पलक झपकाई। और वो… काँच के बिल्कुल पास खड़ा था।"},
+        {"id": "cover", "hi": "मैंने झट से चादर उठाई… और आईना ढक दिया।"},
+        {"id": "morning", "hi": "सुबह नानी की आवाज़ आई… चादर के उस पार से। {f:ये चादर… काँच के अंदर से किसने लगाई?}"},
+        {"id": "clock", "hi": "मैं पीछे मुड़ा। दीवार की घड़ी… उल्टी चल रही थी।"}
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels"
+}

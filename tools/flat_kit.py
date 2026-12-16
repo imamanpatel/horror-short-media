@@ -1,0 +1,206 @@
+"""Shared kit for flat-drawn animated reels: narration, cairo helpers, people, captions, sounds, render.
+A reel script calls setup(series_id, hold) first, defines its scene functions, then kit.run(...). See tools/aaina_anim.py."""
+import json, math, os, pickle, re, subprocess, sys
+import numpy as np, cv2, cairocffi as cairo, soundfile as sf
+from scipy.signal import butter, sosfilt
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+import audio_fx
+W, H, FPS, SR = 1080, 1920, 30, audio_fx.SR
+CARD = 3.0
+
+
+def setup(series, hold):
+    """-> (scene ids, start times, phrase cues, end of story, total)"""
+    global CACHE, DATA, SC, IDS, HOLD, START, CUE, END, TOTAL
+    CACHE = f"/tmp/flat_{series}"; os.makedirs(CACHE, exist_ok=True)
+    DATA = json.load(open(os.path.join(HERE, "series", series, "episodes.json"), encoding="utf-8"))
+    SC = DATA["parts"][0]["scenes"]; IDS = [x["id"] for x in SC]; HOLD = hold
+    START, CUE, END, TOTAL = narration()
+    return IDS, START, CUE, END, TOTAL
+
+
+def narration():
+    p = f"{CACHE}/narr.pkl"
+    key = json.dumps([SC, HOLD, "whisper2"], ensure_ascii=False)
+    if os.path.exists(p):
+        k, r = pickle.load(open(p, "rb"))
+        if k == key:
+            return r
+    def whisper(x, pitch=1.):  # Maa is alive: a close, clear whisper, not the smeared ghost voice
+        from scipy.signal import butter, sosfilt
+        env = np.convolve(np.abs(x), np.ones(360) / 360, mode="same")
+        air = sosfilt(butter(2, [1800, 7000], "band", fs=SR, output="sos"), np.random.default_rng(7).standard_normal(len(x))) * env
+        return audio_fx.reverb(x * .9 + air * .8, .9, .22, .14, seed=5)[:len(x) + int(.3 * SR)]
+    audio_fx.ghostify = whisper
+    tts = audio_fx.IndicTTS(os.path.join(HERE, "models/indic_hi"))
+    a, durs, tm, _ = audio_fx.speak(tts, [s["hi"] for s in SC], "indic_male", 1.0, "hi", ghost_voice="indic_female", lead=0.1)
+    out, cues, starts, pos, shift = [a[:int(.1 * SR)]], {}, {}, 0.1, 0.0
+    for s, d, ph in zip(SC, durs, tm):
+        starts[s["id"]] = pos + shift
+        cues[s["id"]] = [(x[0], x[1] + shift, x[2] + shift, x[3]) for x in ph]
+        out.append(a[int(pos * SR):int((pos + d) * SR)])
+        h = HOLD.get(s["id"], 0); out.append(np.zeros(int(h * SR), np.float32))
+        pos += d; shift += h
+    end = pos + shift
+    out.append(np.zeros(int((CARD + .1) * SR), np.float32))
+    sf.write(f"{CACHE}/raw.wav", np.concatenate(out), SR)
+    audio_fx.polish_voice(f"{CACHE}/raw.wav", f"{CACHE}/voice.wav")
+    r = (starts, cues, end, end + CARD)
+    pickle.dump((key, r), open(p, "wb"))
+    return r
+
+
+def q(sc, i, f=0.0):  # absolute time inside phrase i of a scene
+    _, a, b, _ = CUE[sc][i]; return a + (b - a) * f
+
+
+# ------------------------------------------------------------------ drawing helpers
+def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+def clamp(x, a=0., b=1.): return max(a, min(b, x))
+def ease(x): x = clamp(x); return x * x * (3 - 2 * x)
+def prog(t, a, d): return ease((t - a) / d)
+def pop(t, a, d=.28):
+    x = clamp((t - a) / d)
+    return 0 if x <= 0 else 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+def lerp(a, b, k): return a + (b - a) * k
+def blend(a, b, k):
+    A, B = rgb(a), rgb(b); return tuple(lerp(p, r, k) for p, r in zip(A, B))
+def src(c, col, a=1.):
+    c.set_source_rgba(*(rgb(col) if isinstance(col, str) else col), a)
+def fill(c, col, a=1., keep=False):
+    src(c, col, a); (c.fill_preserve if keep else c.fill)()
+def stroke(c, col, w, a=1.):
+    src(c, col, a); c.set_line_width(w); c.stroke()
+def grad(c, y0, y1, stops, x0=-300, x1=W + 300):
+    g = cairo.LinearGradient(0, y0, 0, y1)
+    for o, col in stops: g.add_color_stop_rgb(o, *rgb(col))
+    c.rectangle(x0, y0, x1 - x0, y1 - y0); c.set_source(g); c.fill()
+def glow(c, x, y, r, col, a=1., sx=1., sy=1.):
+    c.save(); c.translate(x, y); c.scale(sx, sy)
+    g = cairo.RadialGradient(0, 0, 0, 0, 0, r); R = rgb(col)
+    for o, k in ((0, 1), (.25, .62), (.55, .22), (1, 0)): g.add_color_stop_rgba(o, *R, a * k)
+    c.set_source(g); c.arc(0, 0, r, 0, 2 * math.pi); c.fill(); c.restore()
+def ell(c, x, y, rx, ry, rot=0.):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(max(rx, .01), max(ry, .01)); c.new_sub_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+def rr(c, x, y, w, h, r):
+    c.new_sub_path(); c.arc(x + w - r, y + r, r, -math.pi / 2, 0); c.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    c.arc(x + r, y + h - r, r, math.pi / 2, math.pi); c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi); c.close_path()
+def poly(c, pts):
+    c.move_to(*pts[0])
+    for p in pts[1:]: c.line_to(*p)
+    c.close_path()
+def cam(c, z, cx=540, cy=800, dx=0, dy=0):
+    c.translate(cx + dx, cy + dy); c.scale(z, z); c.translate(-cx, -cy)
+FONT = cairo.ToyFontFace("Hind", weight=cairo.FONT_WEIGHT_BOLD)
+def num(c, s, x, y, size, col, a=1., k=1.):
+    c.save(); c.translate(x, y); c.scale(k, k); c.select_font_face("Hind"); c.set_font_size(size)
+    e = c.text_extents(s); c.move_to(-e[2] / 2 - e[0], -e[1] / 2); c.text_path(s)
+    src(c, "#000000", a * .8); c.set_line_width(14); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve(); fill(c, col, a); c.restore()
+
+
+
+SCENES = []  # [(start, draw function)], set by the reel script
+_y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
+_r = np.sqrt(((_x - W / 2) / (W * .78)) ** 2 + ((_y - H * .48) / (H * .66)) ** 2)
+VIG = cv2.merge([(np.clip(1.06 - .62 * np.clip(_r - .28, 0, None) ** 1.4, .25, 1) * 255).astype(np.uint8)] * 3)
+_rng = np.random.default_rng(1)
+def _paper():
+    n = np.zeros((H, W), np.float32)
+    for g, a in ((12, 1.), (40, .6), (160, .5)): n += a * cv2.resize(_rng.random((g * 16 // 9, g)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+    n = (n - n.mean()) / n.std(); return cv2.merge([np.clip(235 + 11 * n, 190, 255).astype(np.uint8)] * 3)
+MASK = cv2.multiply(VIG, _paper(), scale=1 / 235)
+GRAIN = [cv2.merge([_rng.integers(0, 13, (H, W), np.uint8)] * 3) for _ in range(6)]
+surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); buf = np.ndarray((H, W, 4), np.uint8, surf.get_data())
+
+
+
+
+def frame(i):
+    t = i / FPS; k = max(j for j, (s, _) in enumerate(SCENES) if s <= t + 1e-6); s0 = SCENES[k][0]
+    c = cairo.Context(surf); c.set_source_rgb(0, 0, 0); c.paint(); c.save(); SCENES[k][1](c, t); c.restore(); surf.flush()
+    im = cv2.add(cv2.multiply(cv2.cvtColor(buf, cv2.COLOR_BGRA2BGR), MASK, scale=1 / 235), GRAIN[i % 6])
+    if k and t - s0 < .16: im = cv2.convertScaleAbs(im, alpha=.35 + .65 * (t - s0) / .16)
+    return im
+
+
+# ------------------------------------------------------------------ sounds
+def band(x, lo, hi): return sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), x)
+def T(d): return np.arange(int(d * SR)) / SR
+_R = np.random.default_rng(5)
+def noise(x): return _R.standard_normal(len(x))
+def boom(d=1.4, f=46): x = T(d); return np.sin(2 * np.pi * f * x * (1 + .25 * np.exp(-x * 9))) * np.exp(-x / (d * .28))
+def tick(f=620): x = T(.16); return (np.sin(2 * np.pi * f * x) + .5 * np.sin(2 * np.pi * f * 1.52 * x)) * np.exp(-x / .022)
+def step(): x = T(.28); return band(noise(x), 250, 2600) * np.exp(-((x - .05) / .05) ** 2) * 1.4 + np.sin(2 * np.pi * 75 * x) * np.exp(-x / .05) * .7
+def cloth(d=.7): x = T(d); return band(noise(x), 500, 5000) * np.sin(np.pi * x / d) ** 2 * (.7 + .3 * np.sin(2 * np.pi * 9 * x))
+def sting(): x = T(1.5); return audio_fx.reverb(band(noise(x), 900, 6500) * np.exp(-x / .16) * 1.1 + sum(np.sin(2 * np.pi * f * x + 4 * np.sin(2 * np.pi * 7 * x)) for f in (622, 659, 932, 987)) * np.exp(-x / .5) * .28 + 1.1 * boom(1.5, 42), 2., .7, .3)
+
+
+# ------------------------------------------------------------------ captions + mix + render
+def _at(t): return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+def ass_head():
+    L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "", "[V4+ Styles]",
+         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding"]
+    for n, sz, col, ol, al, mv in (("Cap", 114, "&H00FFFFFF", 7, 5, 0), ("Ghost", 114, "&H003A3AF0", 7, 5, 0), ("Head", 46, "&H00D8D8D8", 4, 8, 60), ("Hook", 160, "&H00FFFFFF", 12, 5, 0), ("Card", 84, "&H00FFFFFF", 7, 5, 0)):
+        L.append(f"Style: {n},Hind,{sz},{col},&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,{ol},3,{al},60,60,{mv},1")
+    return L + ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+
+
+def captions(hook, hot, card, hook_end=2.3, cap_y=1440):
+    """hook: 2 lines; hot: words shown in yellow; card: [(text, style, y, delay, ass colour or "")]"""
+    L = ass_head(); YEL, RED = r"{\c&H0030C8FF&}", r"\c&H002828E6&"
+    def ev(a, b, st, tx, lay=1): L.append(f"Dialogue: {lay},{_at(a)},{_at(b)},{st},,0,0,0,,{tx}")
+    ev(0, END, "Head", "ANDHERA FILES  •  " + DATA["series_title_hi"], 0)
+    for (tx, y), col in zip(hook, ("", RED)): ev(0, hook_end, "Hook", r"{\pos(540,%d)%s\fad(0,200)}%s" % (y, col, tx), 3)
+    for sid in IDS:
+        for tx, a, b, gh in CUE[sid]:
+            chunks, cur = [], []
+            for w in tx.split():
+                cur.append(w)
+                if len(cur) >= 3 or re.search(r"[।?!,…]$", w): chunks.append(cur); cur = []
+            if cur: chunks.append(cur)
+            wt = [max(len(" ".join(x)), 4) for x in chunks]; ct = a
+            for ci, (ch, w) in enumerate(zip(chunks, wt)):
+                d = (b - a) * w / sum(wt)
+                body = " ".join(x if gh or x not in hot else YEL + x + r"{\c&H00FFFFFF&}" for x in ch)
+                ev(ct, ct + d + (.25 if ci == len(chunks) - 1 else 0), "Ghost" if gh else "Cap", r"{\pos(540,%d)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}" % cap_y + body); ct += d
+    for tx, st, y, dl, col in card: ev(END + dl, TOTAL, st, r"{\pos(540,%d)\fad(200,0)%s}%s" % (y, col, tx))
+    open(f"{CACHE}/subs.ass", "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+
+def mix(events, cliff, hushes=(), seed=14):
+    """events: [(time, samples, gain)]; hushes: times just before which the music drops away."""
+    N = int(TOTAL * SR) + 1; fx = np.zeros(N, np.float32)
+    for t, x, g in events:
+        i = max(int(t * SR), 0); x = x[:max(N - i, 0)]; fx[i:i + len(x)] += (x * g).astype(np.float32)
+    sf.write(f"{CACHE}/fx.wav", np.clip(fx * .8, -1, 1), SR)
+    mus = audio_fx.score(TOTAL, sorted(START[i] for i in IDS[1:]), cliff, seed=seed)[:N]; tt = np.arange(len(mus)) / SR; g = np.ones(len(mus))
+    for h in hushes: g *= 1 - .85 * np.clip((tt - (h - 1.4)) / .9, 0, 1) * (tt < h + .2)
+    sf.write(f"{CACHE}/mus.wav", mus * g[:, None], SR)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{CACHE}/voice.wav", "-i", f"{CACHE}/mus.wav", "-i", f"{CACHE}/fx.wav", "-filter_complex",
+        "[0:a]aformat=channel_layouts=stereo:sample_rates=48000,apad,asplit=2[v][key];[1:a]aresample=48000,volume=0.5[m];[m][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md];"
+        "[2:a]aformat=channel_layouts=stereo:sample_rates=48000,volume=0.75[f];[md][f][v]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9,alimiter=limit=0.95[a]",
+        "-map", "[a]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.2f}", f"{CACHE}/mix.m4a"], check=True)
+
+
+def render(out):
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{CACHE}/mix.m4a",
+        "-vf", f"ass={CACHE}/subs.ass:fontsdir={HERE}/fonts", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "8M", "-bufsize", "16M",
+        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for i in range(int(TOTAL * FPS)): p.stdin.write(frame(i).tobytes())
+    p.stdin.close(); return p.wait()
+
+
+def stills(out, times):
+    ims = [cv2.resize(frame(int(float(x) * FPS)), (360, 640), interpolation=cv2.INTER_AREA) for x in times]
+    for im, x in zip(ims, times): cv2.putText(im, str(x), (6, 26), 0, .8, (0, 255, 255), 2)
+    while len(ims) % 6: ims.append(np.zeros_like(ims[0]))
+    cv2.imwrite(out, np.vstack([np.hstack(ims[r:r + 6]) for r in range(0, len(ims), 6)]))
+
+
+def cover(out, t, lines):
+    """lines: [(text, y, size, colour)]"""
+    cv2.imwrite(f"{CACHE}/cov.png", frame(int(t * FPS)))
+    L = ass_head() + [r"Dialogue: 1,0:00:00.00,0:00:05.00,Hook,,0,0,0,,{\pos(540,%d)\fs%d\c%s}%s" % (y, s, c, t_) for t_, y, s, c in lines]
+    open(f"{CACHE}/cov.ass", "w", encoding="utf-8").write("\n".join(L) + "\n")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{CACHE}/cov.png", "-vf", f"ass={CACHE}/cov.ass:fontsdir={HERE}/fonts", "-frames:v", "1", "-update", "1", "-q:v", "2", out], check=True)

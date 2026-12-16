@@ -138,3 +138,27 @@ other hook-first reels 47-65 % skip. Every reel so far held ONE still image for 
 - Limits that stay: don't add fake proof (no "100% सच, पुलिस ने पुष्टि की", no invented dates/names presented as records),
   never name or show private real people (victims, families) or accuse a real business of a crime; keep Instagram's AI label (isAiGenerated true).
 - Caption footer: just hashtags (no disclaimer line); the AI label is set on the post.
+
+
+## Two reels a day (since 2026-12-17, Aman; replaces every older rule about one reel a day / 22:00)
+- Slots: 17:30 and 20:30 IST, Instagram only. Follow state.json rotation.plan ("night" holds the exact slot).
+- First 3 days compare styles: 17:30 = real-place story (render.py), 20:30 = original drawn "house rule" story (flat_kit).
+  After 3 days compare views, 3-s skip and average watch; if the drawn ones win, use them for both slots.
+- Quality first: if a reel is not good enough, leave the slot empty and say so. Two weak reels don't beat one strong one.
+
+## Drawn "house rule" stories (original fiction, tools/flat_kit.py)
+Why: Instagram research on 2026-12-16 (top Hindi horror reels, 7M-17M views): family/home setting, one strange rule someone breaks,
+flat drawings, a new shot every 2-4 s, 49-102 s long (most around 60 s), posted 16:44-21:05 IST.
+- Write our OWN story every time. Never copy or closely remake another page's story, title, drawing or characters. Already used by others:
+  5th roti, stairs counting, 13th step, seven boxes, salt at night, dogs crying/name at night, "Papa gaadi mat rokna", foot outside the bed.
+- Shape: shock or odd fact in the first sentence -> the rule -> someone breaks it -> consequence -> twist in the last line that makes people replay.
+  95-125 Hindi words, 50-70 s. Vary the twist (don't repeat "it took my place").
+- Make it: copy tools/aaina_anim.py to tools/<id>_anim.py; kit.setup(id, holds); one s_<scene>() per scene id in episodes.json; kit.captions, kit.mix, kit.render,
+  kit.cover. Check with --stills first (nothing cut off, captions clear of faces at y=1440), then render once (~2 min).
+  The living family member's whisper uses {f:...} and stays clear (no smeared ghost voice).
+- On-screen hook for 2.3 s, end card with one easy question. Caption: 1-2 short lines that stop before the answer, one question (HAAN/NAA works well), 5-7 hashtags.
+  Don't call these stories true.
+
+## Posting through Meta Business Suite (free, no monthly cap)
+- Works only in Aman's Chrome, and he must pick the video file himself. Schedule at least 20 minutes ahead. No AI-label option there: he turns it on in the app afterwards.
+- So keep reels ready 3 days ahead and hand him a batch: files, covers, captions and slots together.

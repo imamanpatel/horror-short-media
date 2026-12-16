@@ -261,10 +261,11 @@
     "2026-12-16 evening: Figma fetch order for the next run: delhicantt window_face 7:2 first (skip 6:2-6:4, Brij Raj Bhawan is scrapped). Fetch before generating anything. tools/delhicantt_art.py has reusable helpers (cut-out + relight of grey_lady, car window, wing mirror, rear-view mirror) for road/car stories such as Sakleshpur.",
     "2026-12-16 evening: Aman liked the flat-drawn 'one odd house rule' style (like scarybearhorror's reels, never the same story). First one: Chauthi Chappal, tonight 22:00; everything else moved one night later.",
     "2026-12-16 19:57: Meta Business Suite works for @andherafilestv (free, no 20/month cap) but only through Aman's Chrome, and he must pick the video file himself. Use it when the Metricool budget is full. Chauthi Chappal goes out that way tonight, so it does NOT count towards or test the Metricool cap.",
-    "2026-12-16 20:10: Aman removed Delhi Cantonment; do not post it (files stay in the repo). He is considering two reels a day; not confirmed yet."
+    "2026-12-16 20:10: Aman removed Delhi Cantonment; do not post it (files stay in the repo). He is considering two reels a day; not confirmed yet.",
+    "2026-12-16 20:17: Aman approved two reels a day (17:30 + 20:30) from 17 Dec and the new bio. Delhi Cantonment stays removed."
   ],
   "rotation": {
-    "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
+    "rule": "Since 2026-12-17: TWO reels a day at 17:30 and 20:30 IST (PLAYBOOK 'Two reels a day'). Follow 'plan' first.",
     "active": [
       {
         "id": "kuldhara",
@@ -323,7 +324,7 @@
         "metricool_post_id": 469800708
       },
       {
-        "night": "2026-12-16 22:00",
+        "night": "2026-12-16 20:40",
         "series": "chauthichappal",
         "part": 1,
         "status": "scheduled",
@@ -332,11 +333,11 @@
         "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/renders/chauthichappal_p1_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/covers/chauthichappal_p1_hi.jpg",
         "caption": "घर में तीन लोग… दरवाज़े पर चार जोड़ी चप्पल 🩴\nचौथी को कभी मत छूना।\n\nआज रात अपने घर की चप्पलें गिनना… कितनी निकलीं? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels",
-        "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused. Scheduled in Meta Business Suite instead at 19:57; the Metricool copy (uuid 440413438665113877) is a draft and must stay off. Meta had no AI-label option: add it in the Instagram app after it posts.",
+        "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused. Scheduled in Meta Business Suite instead at 19:57; the Metricool copy (uuid 440413438665113877) is a draft and must stay off. Meta had no AI-label option: add it in the Instagram app after it posts. Moved to 20:40 in Meta at Aman's request.",
         "via": "Meta Business Suite (Aman's Chrome), scheduled 16 Dec 22:00"
       },
       {
-        "night": "2026-12-17 22:00",
+        "night": "2026-12-17 17:30",
         "series": "dowhill",
         "part": 3,
         "status": "scheduled",
@@ -344,40 +345,68 @@
         "note": "Instagram only; re-rendered 2026-12-16 with opening beats + hook2 (45.0 s). Moved from 16 to 17 Dec to make room for Chauthi Chappal (uuid -8254139199483392508; its post id changed)."
       },
       {
-        "night": "2026-12-18 22:00",
+        "night": "2026-12-17 20:30",
+        "series": "aainekichadar",
+        "part": 1,
+        "status": "ready, waiting for Meta",
+        "note": "Original drawn story, 55 s, tools/aaina_anim.py.",
+        "caption": "उस रात मेरा अक्स… मुझसे पहले जाग गया 🪞\nनानी रोज़ आईने पर चादर क्यों डालती थीं?\n\nआपके कमरे में आईना बिस्तर के सामने है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+      },
+      {
+        "night": "2026-12-18 17:30",
         "series": "kuldhara",
         "part": 3,
         "note": "render ready (renders/kuldhara_p3_hi.mp4 + cover); keeps the 'परसों' promise from Part 2. Instagram only. Re-rendered 2026-12-16 with opening beats + hook2 (53.7 s).",
-        "status": "ready, waiting for budget",
+        "status": "ready, waiting for Meta",
         "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/5fcd04a1be68db655649acaab3c706b7fb2a395d/renders/kuldhara_p3_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/5fcd04a1be68db655649acaab3c706b7fb2a395d/covers/kuldhara_p3_hi.jpg",
         "caption": "जिसने भी कुलधरा में बसने की कोशिश की… वो वहाँ टिक नहीं पाया 💀\nभाग 3/3 — कुलधरा का रहस्य\nआप यहाँ एक रात रुकते? सच या वहम? कमेंट में बताओ 👇 अगली डरावनी कहानी के लिए फ़ॉलो करो।\n\n#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #reels"
       },
       {
-        "night": "2026-12-19 22:00",
+        "night": "2026-12-18 20:30",
+        "series": "teesrighanti",
+        "part": 1,
+        "status": "to prepare",
+        "note": "Original drawn story 'तीसरी घंटी': open on the first or second bell, never on the third."
+      },
+      {
+        "night": "2026-12-19 17:30",
         "series": "mgroadcallcentre",
         "part": 1,
         "note": "Viral story. Standalone.",
         "status": "to prepare"
       },
       {
-        "night": "2026-12-20 22:00",
+        "night": "2026-12-19 20:30",
+        "series": "khaalijhoola",
+        "part": 1,
+        "status": "to prepare",
+        "note": "Original drawn story 'ख़ाली झूला': the courtyard swing moves every night at the same time; one night it stops, and that is worse."
+      },
+      {
+        "night": "2026-12-20 17:30",
         "series": "sakleshpur",
         "part": 1,
         "note": "Viral story. Standalone.",
         "status": "to prepare"
       },
       {
-        "night": "2026-12-21 22:00",
-        "series": "next viral",
+        "night": "2026-12-20 20:30",
+        "series": "next drawn",
         "status": "to prepare",
-        "note": "prefer original drawn 'one odd house rule' stories; else search what is viral"
+        "note": "decide after the 3-day style comparison"
       },
       {
-        "night": "2026-12-22 22:00",
+        "night": "2026-12-21 17:30",
         "series": "next viral",
         "status": "to prepare",
-        "note": "prefer original drawn 'one odd house rule' stories; else search what is viral"
+        "note": "decide after the 3-day style comparison"
+      },
+      {
+        "night": "2026-12-21 20:30",
+        "series": "next drawn",
+        "status": "to prepare",
+        "note": "decide after the 3-day style comparison"
       }
     ],
     "mode": "standalone",
