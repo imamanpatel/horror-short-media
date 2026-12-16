@@ -131,4 +131,10 @@ other hook-first reels 47-65 % skip. Every reel so far held ONE still image for 
 
 ## Voice and story choice (Aman, 2026-12-16)
 - Voice: always the Hindi AI voice A (indic_male; indic_female for ghost lines). Use Aman's own recording only when he sends one for that story.
-- Stories: the most talked-about / viral horror stories on the internet. Search what is viral before writing each new story; viral ones go first in story_bank.json. Say "वायरल कहानी के मुताबिक…" for unverified claims (not as the first words) and caption them "Based on a viral story shared online; unverified." Never name or show private real people.
+- Stories: the most talked-about / viral horror stories on the internet. Search what is viral before writing each new story; viral ones go first in story_bank.json.
+- Tell every story like TRUE HORROR (Aman: "let people decide"): narrate it straight and immersive, as it is told — no hedges such as
+  "वायरल कहानी के मुताबिक", "unverified" or "legend says" in the narration or caption. Make the ending let viewers decide:
+  "सच या वहम? कमेंट में बताओ 👇" / "आप मानते हो? कमेंट करो".
+- Limits that stay: don't add fake proof (no "100% सच, पुलिस ने पुष्टि की", no invented dates/names presented as records),
+  never name or show private real people (victims, families) or accuse a real business of a crime; keep Instagram's AI label (isAiGenerated true).
+- Caption footer: just hashtags (no disclaimer line); the AI label is set on the post.
