@@ -162,3 +162,12 @@ flat drawings, a new shot every 2-4 s, 49-102 s long (most around 60 s), posted 
 ## Posting through Meta Business Suite (free, no monthly cap)
 - Works only in Aman's Chrome, and he must pick the video file himself. Schedule at least 20 minutes ahead. No AI-label option there: he turns it on in the app afterwards.
 - So keep reels ready 3 days ahead and hand him a batch: files, covers, captions and slots together.
+
+
+## Both slots are drawn stories (Aman, 2026-12-16 23:13; replaces the 3-day style comparison)
+- Dow Hill and Kuldhara are over (no Part 3). 17:30 and 20:30 are both original drawn "house rule" stories.
+- Reusable people, shadows, arms, hands, rooms and wet footprints are in tools/cast.py (CAST = boy, girl, maa, papa, dadi, nana, guard, it). Start a new reel from
+  tools/teesrighanti_anim.py. `--times` prints the phrase times; a "…" does not split a phrase, so write "एक। दो। तीन।" when each word needs its own time.
+- Devanagari inside a drawing: kit.deva(...) (cairo's own text cannot shape it; the font has no "?"). {m:...} is now a deeper, clear older man (Papa, Nana, guard).
+- Twists already used: replaced by the visitor (Chauthi Chappal), trapped in the mirror (Aaine Par Chadar), two shadows behind me (Paanchvi Parchhai), the rule-giver is the ghost
+  (Teesri Ghanti), even the ghost is hiding (Khaali Jhoola), wrong floor after all (Chauthi Manzil), Dadi locked in the photo (Tedhi Tasveer).

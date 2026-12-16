@@ -1,0 +1,60 @@
+{
+  "series_id": "khaalijhoola",
+  "series_title_hi": "ख़ाली झूला",
+  "series_title_en": "The Empty Swing",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel (one odd house rule)",
+  "renderer": "tools/khaalijhoola_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "जब तक झूला चल रहा है… डरना मत 🌙 | Andhera Files",
+      "cover_hi": "ख़ाली\nझूला",
+      "scenes": [
+        {
+          "id": "hook",
+          "hi": "हमारे आँगन का झूला… हर रात अपने आप चलता है।"
+        },
+        {
+          "id": "empty",
+          "hi": "उस पर कोई नहीं बैठता। उसे कोई धक्का नहीं देता।"
+        },
+        {
+          "id": "baba",
+          "hi": "बाबा कहते थे… {m:जब तक झूला चल रहा है, डरने की कोई बात नहीं। डरना उस रात… जब वो रुक जाए।}"
+        },
+        {
+          "id": "wake",
+          "hi": "एक रात मेरी नींद खुली। बाहर… सन्नाटा था।"
+        },
+        {
+          "id": "window",
+          "hi": "मैंने खिड़की से झाँका। झूला… रुका हुआ था।"
+        },
+        {
+          "id": "cry",
+          "hi": "तभी मेरे पलंग के नीचे से… किसी के रोने की आवाज़ आई।"
+        },
+        {
+          "id": "under",
+          "hi": "मैंने झुककर देखा। सफ़ेद साड़ी। लंबे बाल। वो झूले वाली थी।"
+        },
+        {
+          "id": "afraid",
+          "hi": "पर वो मुझे डराने नहीं आई थी। वो ख़ुद… डर के मारे छुपी थी।"
+        },
+        {
+          "id": "whisper",
+          "hi": "उसने मेरा हाथ पकड़ा… और बोली… {f:चुप रहो। वो आ गया है।}"
+        },
+        {
+          "id": "end",
+          "hi": "और बाहर… झूला फिर से चलने लगा।"
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

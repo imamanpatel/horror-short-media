@@ -22,13 +22,16 @@ def setup(series, hold):
 
 def narration():
     p = f"{CACHE}/narr.pkl"
-    key = json.dumps([SC, HOLD, "whisper2"], ensure_ascii=False)
+    key = json.dumps([SC, HOLD, "whisper3"], ensure_ascii=False)
     if os.path.exists(p):
         k, r = pickle.load(open(p, "rb"))
         if k == key:
             return r
     def whisper(x, pitch=1.):  # Maa is alive: a close, clear whisper, not the smeared ghost voice
         from scipy.signal import butter, sosfilt
+        if pitch < .8:  # {m:...} = an older man (Papa, Nana): deeper than the narrator, still clear
+            n = int(len(x) / .86); x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+            return audio_fx.reverb(x, .9, .22, .12, seed=5)[:n + int(.3 * SR)]
         env = np.convolve(np.abs(x), np.ones(360) / 360, mode="same")
         air = sosfilt(butter(2, [1800, 7000], "band", fs=SR, output="sos"), np.random.default_rng(7).standard_normal(len(x))) * env
         return audio_fx.reverb(x * .9 + air * .8, .9, .22, .14, seed=5)[:len(x) + int(.3 * SR)]
@@ -93,7 +96,18 @@ def poly(c, pts):
 def cam(c, z, cx=540, cy=800, dx=0, dy=0):
     c.translate(cx + dx, cy + dy); c.scale(z, z); c.translate(-cx, -cy)
 FONT = cairo.ToyFontFace("Hind", weight=cairo.FONT_WEIGHT_BOLD)
+_TX = {}
+def deva(c, s, x, y, size, col, align="left"):
+    """Devanagari text inside a drawing (cairo's toy text cannot shape it). y = baseline."""
+    from PIL import Image, ImageDraw, ImageFont
+    key = (s, size, col)
+    if key not in _TX:
+        f = ImageFont.truetype(HERE + "/fonts/HindDeva-Bold.ttf", int(size * 2), layout_engine=ImageFont.Layout.RAQM); w = int(f.getlength(s)) + 20; h = int(size * 4)
+        im = Image.new("L", (w, h)); ImageDraw.Draw(im).text((10, h * .62), s, font=f, fill=255, anchor="ls"); m = np.asarray(im).astype(np.float32) / 255; r, g, b = rgb(col)
+        arr = np.ascontiguousarray((np.dstack([m * b, m * g, m * r, m]) * 255).astype(np.uint8)); _TX[key] = (cairo.ImageSurface.create_for_data(bytearray(arr.tobytes()), cairo.FORMAT_ARGB32, w, h, w * 4), w, h)
+    sf_, w, h = _TX[key]; c.save(); c.translate(x - (w / 4 if align == "center" else 5), y - h * .31); c.scale(.5, .5); c.set_source_surface(sf_, 0, 0); c.paint(); c.restore()
 def num(c, s, x, y, size, col, a=1., k=1.):
+    if k < .02 or not s: return
     c.save(); c.translate(x, y); c.scale(k, k); c.select_font_face("Hind"); c.set_font_size(size)
     e = c.text_extents(s); c.move_to(-e[2] / 2 - e[0], -e[1] / 2); c.text_path(s)
     src(c, "#000000", a * .8); c.set_line_width(14); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve(); fill(c, col, a); c.restore()

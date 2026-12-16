@@ -275,7 +275,7 @@ def s_card(c, t):
 kit.SCENES = [(0. if i == "wake" else START[i], globals()["s_" + i]) for i in IDS] + [(END, s_card)]
 if __name__ == "__main__":
     if sys.argv[1] == "--stills": kit.stills(sys.argv[2], sys.argv[3:]); sys.exit()
-    if sys.argv[1] == "--cover": kit.cover(sys.argv[2], NEAR + .7, [("आईने पर", 1440, 190, "&H00FFFFFF&"), ("चादर", 1640, 230, "&H002828E6&")]); sys.exit()
+    if sys.argv[1] == "--cover": kit.cover(sys.argv[2], NEAR + .7, [("आईने पर", 1400, 190, "&H00FFFFFF&"), ("चादर", 1580, 210, "&H002828E6&")]); sys.exit()
     kit.captions([("मेरा अक्स", 220), ("मुझसे पहले जागा", 385)], {"पहले", "जाग", "चादर", "सो", "नहीं", "आँखें", "पास", "ढक", "पार", "उल्टी", "गया।"},
         [("आईने पर चादर", "Hook", 330, .15, ""), ("आपके कमरे में आईना", "Card", 510, .35, ""), ("बिस्तर के सामने है?", "Card", 615, .35, ""), ("हाँ या ना? कमेंट करो", "Card", 1500, .9, r"\c&H0030C8FF&")], hook_end=2.5)
     g = CUE["morning"][1]; e = CUE["clock"][1][2]; b = CUE["clock"][1][1]

@@ -1,0 +1,60 @@
+{
+  "series_id": "chauthimanzil",
+  "series_title_hi": "चौथी मंज़िल",
+  "series_title_en": "The Fourth Floor",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel (one odd house rule)",
+  "renderer": "tools/chauthimanzil_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "इस लिफ़्ट में 4 का बटन नहीं है 🛗 | Andhera Files",
+      "cover_hi": "4 का बटन\nनहीं है",
+      "scenes": [
+        {
+          "id": "hook",
+          "hi": "हमारी लिफ़्ट में… चौथी मंज़िल का बटन ही नहीं है।"
+        },
+        {
+          "id": "guard",
+          "hi": "गार्ड कहता है… {m:लिफ़्ट तीन और पाँच के बीच रुके… तो बाहर मत निकलना।}"
+        },
+        {
+          "id": "stop",
+          "hi": "मेरा घर सातवीं पर है। उस रात लिफ़्ट… बीच में ही रुक गई।"
+        },
+        {
+          "id": "open",
+          "hi": "दरवाज़ा खुला। सामने मेरा ही घर था। माँ खाना लगा रही थीं।"
+        },
+        {
+          "id": "call",
+          "hi": "बोलीं… {f:आ गया बेटा? अंदर आ जा।}"
+        },
+        {
+          "id": "phone",
+          "hi": "मेरा एक पैर बाहर था… तभी माँ का मैसेज आया। {f:कहाँ रह गया? खाना ठंडा हो रहा है।}"
+        },
+        {
+          "id": "back",
+          "hi": "मैंने पैर वापस खींच लिया। दरवाज़ा बंद हो गया। वो… मुस्कुराती रही।"
+        },
+        {
+          "id": "seven",
+          "hi": "फिर सातवीं मंज़िल। मेरा घर। मेरी माँ। मैंने चैन की साँस ली।"
+        },
+        {
+          "id": "window",
+          "hi": "फिर मैंने खिड़की से नीचे देखा। और मंज़िलें गिनीं। एक। दो। तीन।"
+        },
+        {
+          "id": "end",
+          "hi": "बस… तीन।"
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

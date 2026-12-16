@@ -1,0 +1,56 @@
+{
+  "series_id": "paanchviparchhai",
+  "series_title_hi": "पाँचवीं परछाई",
+  "series_title_en": "The Fifth Shadow",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel (one odd house rule)",
+  "renderer": "tools/paanchviparchhai_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "4 लोग… 5 परछाइयाँ 🕯️ | Andhera Files",
+      "cover_hi": "4 लोग\n5 परछाइयाँ",
+      "scenes": [
+        {
+          "id": "hook",
+          "hi": "बिजली गई। कमरे में चार लोग थे… और दीवार पर पाँच परछाइयाँ।"
+        },
+        {
+          "id": "nana",
+          "hi": "नाना ने झट से मोमबत्ती बुझा दी। अँधेरे में उनकी आवाज़ आई… {m:कोई हिलना मत। जो परछाई हिले… वो हमारी नहीं है।}"
+        },
+        {
+          "id": "match",
+          "hi": "उन्होंने माचिस जलाई।"
+        },
+        {
+          "id": "count",
+          "hi": "एक। दो। तीन। चार। चारों परछाइयाँ बिल्कुल स्थिर थीं।"
+        },
+        {
+          "id": "fifth",
+          "hi": "पर पाँचवीं… धीरे-धीरे नाना की तरफ़ बढ़ रही थी।"
+        },
+        {
+          "id": "out",
+          "hi": "तीली बुझ गई। अँधेरे में… किसी ने लंबी साँस ली।"
+        },
+        {
+          "id": "light",
+          "hi": "तभी बिजली आ गई। दीवार पर अब चार ही परछाइयाँ थीं। माँ हँस पड़ीं।"
+        },
+        {
+          "id": "nanasmile",
+          "hi": "पर मैं नहीं हँसा। नाना मुस्कुरा रहे थे… और उनकी कोई परछाई नहीं थी।"
+        },
+        {
+          "id": "mine",
+          "hi": "फिर मैंने अपने पीछे देखा। मेरी… दो थीं।"
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

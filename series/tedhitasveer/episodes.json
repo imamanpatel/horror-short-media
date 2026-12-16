@@ -1,0 +1,64 @@
+{
+  "series_id": "tedhitasveer",
+  "series_title_hi": "टेढ़ी तस्वीर",
+  "series_title_en": "The Crooked Photo",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel (one odd house rule)",
+  "renderer": "tools/tedhitasveer_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
+    {
+      "part": 1,
+      "title_hi": "इस तस्वीर को कभी सीधा मत करना 🖼️ | Andhera Files",
+      "cover_hi": "टेढ़ी\nतस्वीर",
+      "scenes": [
+        {
+          "id": "hook",
+          "hi": "हमारे घर की एक तस्वीर… हमेशा टेढ़ी रहती है।"
+        },
+        {
+          "id": "four",
+          "hi": "उसमें चार लोग हैं। माँ, पापा, दादी और मैं। और पीछे… एक बंद दरवाज़ा।"
+        },
+        {
+          "id": "dadi",
+          "hi": "दादी कहती थीं… {f:इसे कभी सीधा मत करना।}"
+        },
+        {
+          "id": "fix",
+          "hi": "दीवाली की सफ़ाई में… मैंने उसे सीधा कर दिया।"
+        },
+        {
+          "id": "ajar",
+          "hi": "अगली सुबह, तस्वीर का दरवाज़ा… थोड़ा सा खुला था।"
+        },
+        {
+          "id": "half",
+          "hi": "दूसरे दिन… आधा।"
+        },
+        {
+          "id": "five",
+          "hi": "तीसरे दिन, दरवाज़ा पूरा खुला था। और तस्वीर में… पाँच लोग थे।"
+        },
+        {
+          "id": "tilt",
+          "hi": "मैंने डरकर उसे फिर टेढ़ा कर दिया। दरवाज़ा बंद हो गया।"
+        },
+        {
+          "id": "who",
+          "hi": "मैंने गिना। माँ। पापा। मैं। और… वो।"
+        },
+        {
+          "id": "where",
+          "hi": "दादी कहाँ थीं?"
+        },
+        {
+          "id": "knock",
+          "hi": "तभी तस्वीर के अंदर से… दस्तक हुई। {f:बेटा… सीधी कर दे।}"
+        }
+      ]
+    }
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}
