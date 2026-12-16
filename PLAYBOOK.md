@@ -111,3 +111,7 @@ If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
   (phone handling noise before he starts speaking can fool the detector; pitch detection with librosa.pyin helps).
 - Ask him to leave ~1 s between paragraphs. Voice ends up about 13 dB above the music; final mix ≈ -14 LUFS.
 - Caption line becomes "Narrated in our own voice. Visuals are AI-generated."
+
+
+## Networks (since 2026-12-16)
+Instagram only. Aman stopped YouTube because Shorts weren't reaching an audience. Do not add YouTube to any post unless he asks again.

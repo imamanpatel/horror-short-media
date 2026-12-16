@@ -225,10 +225,10 @@
   "publisher": "metricool",
   "metricool_plan": "free",
   "accounts": {
-    "youtube": "@andherafiles_tv (anujmishratest@gmail.com)",
+    "youtube": "@andherafiles_tv (anujmishratest@gmail.com) — STOPPED 2026-12-16, do not post",
     "instagram": "@andherafilestv"
   },
-  "posts_per_day": "one video (Hindi) on YouTube + Instagram",
+  "posts_per_day": "one video (Hindi) on Instagram only (YouTube stopped by Aman 2026-12-16)",
   "metricool_brand_id": "8657287",
   "notes": [
     "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images.",
@@ -241,7 +241,8 @@
     "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending.",
     "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded).",
     "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band.",
-    "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked."
+    "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked.",
+    "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network)."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -307,24 +308,6 @@
         "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
       },
       {
-        "night": "2026-12-17 22:00",
-        "series": "kuldhara",
-        "part": 3,
-        "status": "blocked: December free-plan limit (20/20); moves to 2027-01-01 unless Aman upgrades",
-        "note": "render ready: renders/kuldhara_p3_hi.mp4 + covers/kuldhara_p3_hi.jpg"
-      },
-      {
-        "night": "2026-12-18 22:00",
-        "series": "none",
-        "status": "blocked: December free-plan limit; no posts 12-17..12-31 unless Aman upgrades"
-      },
-      {
-        "night": "2027-01-01 22:00",
-        "series": "kuldhara",
-        "part": 3,
-        "note": "render ready (kuldhara_p3_hi.mp4, 56.9 s)"
-      },
-      {
         "night": "2026-12-16 00:00",
         "series": "annabellevsbrahm",
         "part": 1,
@@ -333,23 +316,37 @@
         "metricool_post_id": 469800708
       },
       {
-        "night": "2027-01-03 22:00",
-        "series": "shaniwarwada",
-        "part": 1,
-        "note": "Standalone, 39.8 s: renders/shaniwarwada_p1_hi.mp4 + covers/shaniwarwada_p1_hi.jpg. Re-rendered 2026-12-15 with the Figma boy_face as hook + cover; nothing pending.",
-        "status": "ready (render + cover), not scheduled"
+        "night": "2026-12-17 22:00",
+        "series": "kuldhara",
+        "part": 3,
+        "note": "render ready (renders/kuldhara_p3_hi.mp4 + cover); keeps the 'परसों' promise from Part 2. Instagram only."
       },
       {
-        "night": "2027-01-04 22:00",
+        "night": "2026-12-18 22:00",
+        "series": "shaniwarwada",
+        "part": 1,
+        "status": "ready (render + cover), not scheduled",
+        "note": "Standalone, 39.8 s. Instagram only."
+      },
+      {
+        "night": "2026-12-19 22:00",
         "series": "brijrajbhawan",
         "part": 1,
         "status": "script ready, images pending, not rendered",
-        "note": "Standalone, ~37 s. Fetch images_pending_figma, make the two crops in images_note, then render + cover. If Figma still fails by 2027-01-02, draw the scenes locally."
+        "note": "Fetch images_pending_figma first; if Figma fails, draw locally. Instagram only."
+      },
+      {
+        "night": "2026-12-20 22:00",
+        "series": "next todo in story_bank",
+        "note": "new standalone"
       }
     ],
     "mode": "standalone"
   },
   "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
   "voice": "indic_male (आवाज़ A, chosen by Aman 2026-12-12); ghost lines indic_female",
-  "limit_notified": "2026-12"
+  "limit_notified": "2026-12",
+  "networks": [
+    "instagram"
+  ]
 }
