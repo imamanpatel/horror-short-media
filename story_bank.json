@@ -25,7 +25,7 @@
     {
       "id": "annabellevsbrahm",
       "title": "Experiment: Annabelle vs Brahmarakshas - who would win?",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "brijrajbhawan",
@@ -36,8 +36,9 @@
     {
       "id": "delhicantt",
       "title": "Delhi Cantonment - the woman in white who asks for a lift (and runs beside your car)",
-      "status": "todo",
-      "viral": "classic viral Delhi ghost story; tops most 'haunted Delhi' lists"
+      "status": "in_progress",
+      "viral": "classic viral Delhi ghost story; tops most 'haunted Delhi' lists",
+      "note": "rendered 2026-12-16, waiting for budget"
     },
     {
       "id": "mgroadcallcentre",
