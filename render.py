@@ -60,7 +60,7 @@ def chunk_words(text, n):
     return out
 
 
-def build_ass(scenes, lang, timings, total, header, cta, path, hook=None, hook_end=3.0):
+def build_ass(scenes, lang, timings, total, header, cta, path, hook=None, hook_end=3.0, hook2=None):
     font = "Hind" if lang == "hi" else "Anton"
     size = 108 if lang == "hi" else 110
     lines = [
@@ -84,6 +84,14 @@ def build_ass(scenes, lang, timings, total, header, cta, path, hook=None, hook_e
             col = r"\c&H002828E6&" if i == len(hl) - 1 and len(hl) > 1 else ""
             anim = r"{\pos(540,%d)%s\fscx135\fscy135\t(0,160,\fscx100\fscy100)\fad(0,220)}" % (y, col)
             lines.append(f"Dialogue: 3,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,{anim}{l}")
+            y += 150
+    if hook2:  # second line takes over when the hook ends, so the screen keeps changing until ~6 s
+        hl = [l.strip() for l in hook2.split("\n") if l.strip()]
+        y = 640 - (len(hl) - 1) * 70
+        for i, l in enumerate(hl):
+            col = r"\c&H0000D7FF&" if i == len(hl) - 1 else ""
+            anim = r"{\pos(540,%d)%s\fscx135\fscy135\t(0,160,\fscx100\fscy100)\fad(0,220)}" % (y, col)
+            lines.append(f"Dialogue: 3,{ass_time(hook_end)},{ass_time(hook_end + 2.8)},Hook,,0,0,0,,{anim}{l}")
             y += 150
     per = 3
     for si, (sc, phs) in enumerate(zip(scenes, timings)):
@@ -131,6 +139,48 @@ def scene_clip(img, dur, idx, out):
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
 
 
+BEAT = 1.5          # seconds per opening beat
+BEATS_UNTIL = 5.2   # quick cuts only in the opening seconds
+# framings: (zoom start, zoom end, x centre 0..1, y centre 0..1)
+FRAMINGS = [(1.00, 1.10, 0.50, 0.50), (1.45, 1.55, 0.50, 0.40), (1.28, 1.36, 0.42, 0.48), (1.15, 1.05, 0.55, 0.45)]
+
+
+def opening_beats(dur):
+    """Cut times (relative to clip start) for the opening scene."""
+    t, cuts = BEAT, []
+    while t < min(dur - 0.8, BEATS_UNTIL):
+        cuts.append(t); t += BEAT
+    return cuts
+
+
+def beat_clip(img, dur, out, work):
+    """Scene 1 as quick punch-in cuts with a white flash at each cut, then a slow push for the rest."""
+    img = lift(img, out + ".png")
+    cuts = opening_beats(dur)
+    bounds = [0.0] + cuts + [dur]
+    parts = []
+    for k in range(len(bounds) - 1):
+        d = bounds[k + 1] - bounds[k]
+        frames = max(int(round(d * FPS)), 1)
+        z0, z1, cx, cy = FRAMINGS[k % len(FRAMINGS)] if k < len(bounds) - 2 or k == 0 else FRAMINGS[3]
+        if k == len(bounds) - 2 and k > 0:  # the long tail after the beats: gentle push
+            z0, z1, cx, cy = 1.10, 1.20, 0.50, 0.46
+        z = f"{z0}+({z1 - z0})*on/{frames}"
+        xs = f"max(0,min(iw-iw/zoom,iw*{cx}-iw/zoom/2))"
+        ys = f"max(0,min(ih-ih/zoom,ih*{cy}-ih/zoom/2))"
+        vf = (f"scale={int(W*1.5)}:{int(H*1.5)}:force_original_aspect_ratio=increase,crop={int(W*1.5)}:{int(H*1.5)},"
+              f"zoompan=z='{z}':x='{xs}':y='{ys}':d={frames}:s={W}x{H}:fps={FPS}"
+              + ("" if k == 0 else ",fade=t=in:st=0:d=0.12:color=white"))
+        c = os.path.join(work, f"b{k}.mp4")
+        run(["ffmpeg", "-y", "-loop", "1", "-i", img, "-vf", vf, "-frames:v", str(frames),
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", c])
+        parts.append(c)
+    lst = os.path.join(work, "beats.txt")
+    open(lst, "w").write("".join(f"file '{c}'\n" for c in parts))
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out])
+    return cuts
+
+
 def main():
     series_dir, part, lang, out = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
     data = json.load(open(os.path.join(series_dir, "episodes.json"), encoding="utf-8"))
@@ -171,7 +221,8 @@ def main():
         starts = list(np.cumsum([lead] + durs)[:-1])
         cliff_t = starts[-1] if (scenes[-1].get("cliff") or part < data["total_parts"]) else None
         music = os.path.join(work, "music.wav")
-        sf.write(music, audio_fx.score(total, starts, cliff_t, seed=part), SR)
+        beat_times = [] if os.environ.get("HS_NO_BEATS") else opening_beats(durs[0] + lead)
+        sf.write(music, audio_fx.score(total, sorted(starts + beat_times), cliff_t, seed=part), SR)
         mix = os.path.join(work, "mix.m4a")
         run(["ffmpeg", "-y", "-i", voice, "-i", music, "-filter_complex",
              "[0:a]aformat=channel_layouts=stereo,asplit=2[v][key];"
@@ -183,7 +234,10 @@ def main():
         for i, (sc, d) in enumerate(zip(scenes, durs)):
             dd = d + (lead if i == 0 else 0) + (1.4 if i == len(scenes) - 1 else 0)
             c = os.path.join(work, f"c{i}.mp4")
-            scene_clip(os.path.join(series_dir, "img", sc["img"]), dd, i, c)
+            if i == 0 and not os.environ.get("HS_NO_BEATS"):
+                beat_clip(os.path.join(series_dir, "img", sc["img"]), dd, c, work)
+            else:
+                scene_clip(os.path.join(series_dir, "img", sc["img"]), dd, i, c)
             clips.append(c)
         lst = os.path.join(work, "list.txt")
         open(lst, "w").write("".join(f"file '{c}'\n" for c in clips))
@@ -199,7 +253,7 @@ def main():
         ass = os.path.join(work, "subs.ass")
         hook = ep.get("hook_" + lang)
         hook_end = min(3.2, starts[1] if len(starts) > 1 else 3.2)
-        build_ass(scenes, lang, timings, total, header, cta, ass, hook, hook_end)
+        build_ass(scenes, lang, timings, total, header, cta, ass, hook, hook_end, ep.get("hook2_" + lang))
         fontsdir = os.path.join(work, "fonts"); os.makedirs(fontsdir)
         for f in (["HindDeva-Bold.ttf", "HindLatin-Bold.ttf"] if lang == "hi" else ["Anton.ttf"]):
             shutil.copy(os.path.join(HERE, "fonts", f), fontsdir)

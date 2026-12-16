@@ -118,7 +118,7 @@
       "scenes": [
         {
           "img": "exodus.png",
-          "hi": "कहते हैं, जाते-जाते पालीवालों ने श्राप दिया… {इस गाँव में… फिर कभी कोई नहीं बस पाएगा।}",
+          "hi": "जाते-जाते पालीवालों ने श्राप दिया… {इस गाँव में… फिर कभी कोई नहीं बस पाएगा।}",
           "en": "They say, as they left, the Paliwals laid a curse… no one would ever live in this village again."
         },
         {
@@ -150,7 +150,8 @@
       ],
       "cover_hi": "कुलधरा का\nश्राप",
       "cover_img": "ruins_dusk.png",
-      "hook_hi": "यहाँ जो भी बसा…\nवो भाग गया"
+      "hook_hi": "यहाँ जो भी बसा…\nवो भाग गया",
+      "hook2_hi": "200 साल बाद…\nआज भी ख़ाली"
     }
   ],
   "hashtags_hi": "#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #shorts",

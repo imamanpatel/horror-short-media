@@ -23,7 +23,7 @@
       "scenes": [
         {
           "img": "boy_hook.png",
-          "hi": "कहते हैं, हर पूर्णिमा पर शनिवार वाड़ा से एक चीख़ आती है… {f:काका… मला वाचवा!}",
+          "hi": "हर पूर्णिमा पर शनिवार वाड़ा से एक चीख़ आती है… {f:काका… मला वाचवा!}",
           "en": "They say every full moon, a scream comes from Shaniwar Wada… Uncle… save me!"
         },
         {
@@ -52,7 +52,8 @@
           "en": "Now only the walls remain… and that cry. Would you stay here on a full-moon night? Comment below.",
           "cliff": true
         }
-      ]
+      ],
+      "hook2_hi": "किसकी है\nये आवाज़?"
     }
   ],
   "hashtags_hi": "#shaniwarwada #pune #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #hindihorror #horrorstory #shorts",

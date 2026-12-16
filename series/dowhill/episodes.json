@@ -105,7 +105,7 @@
       "scenes": [
         {
           "img": "grey_lady.png",
-          "hi": "डाउ हिल के जंगल में सिर्फ़ वो लड़का नहीं है। कहते हैं, यहाँ धूसर कपड़ों में एक औरत भी भटकती है।",
+          "hi": "डाउ हिल की धुंध में, धूसर कपड़ों वाली एक औरत भटकती है।",
           "en": "The boy is not the only one in the Dow Hill forest. They say a woman in grey wanders here too."
         },
         {
@@ -135,7 +135,8 @@
           "cliff": true
         }
       ],
-      "hook_hi": "धुंध में भटकती\nएक औरत"
+      "hook_hi": "धुंध में भटकती\nएक औरत",
+      "hook2_hi": "पीछे मुड़े…\nतो क्या दिखेगा?"
     }
   ],
   "hashtags_hi": "#horrorstory #dowhill #kurseong #bhootkikahani #hauntedplaces #darrawanikahani #sachikahani #darjeeling #shorts",

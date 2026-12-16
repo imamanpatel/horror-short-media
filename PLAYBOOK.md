@@ -115,3 +115,15 @@ If Figma is blocked, draw the scenes with cairo, as in `tools/lucknow_art.py`.
 
 ## Networks (since 2026-12-16)
 Instagram only. Aman stopped YouTube because Shorts weren't reaching an audience. Do not add YouTube to any post unless he asks again.
+
+## First 6 seconds (since 2026-12-16; about half of viewers were leaving at 4-5 s)
+Data (Instagram, 16 Dec): Kuldhara P2 (royal diwan + girl, hook-first) 950+ views, 3-s skip 39.8 %, 15.2 s avg watch;
+other hook-first reels 47-65 % skip. Every reel so far held ONE still image for the first 6-7 s and lost the hook text at 3.2 s.
+- render.py now cuts scene 1 into quick beats every 1.5 s until ~5 s (full frame → punch-in on the upper middle →
+  shifted crop), with a white flash and a low hit on each cut. Keep the subject (face/figure) in the upper-middle of the image.
+- `hook2_hi` (part level, 2 short lines, last line yellow) appears when the hook ends (3.2 s) and stays ~2.8 s.
+  Make it an open question or a number that promises a payoff: "किसकी है\nये आवाज़?", "200 साल बाद…\nआज भी ख़ाली".
+- The first spoken sentence IS the shock: never start with filler like "कहते हैं," / "कहानी कहती है" / a place
+  introduction. Keep it under ~10 words so a new image arrives by ~4 s. Put "कहते हैं" later if needed.
+- Scene 2 should open a loop ("लेकिन असली डर…", "और जो मिला…") that is paid off at the end.
+- Topics: royal Rajasthan intrigue / forbidden love + curse did best twice (Bhangarh P2 810, Kuldhara P2 950). Prefer them.
