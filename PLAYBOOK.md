@@ -127,3 +127,8 @@ other hook-first reels 47-65 % skip. Every reel so far held ONE still image for 
   introduction. Keep it under ~10 words so a new image arrives by ~4 s. Put "कहते हैं" later if needed.
 - Scene 2 should open a loop ("लेकिन असली डर…", "और जो मिला…") that is paid off at the end.
 - Topics: royal Rajasthan intrigue / forbidden love + curse did best twice (Bhangarh P2 810, Kuldhara P2 950). Prefer them.
+
+
+## Voice and story choice (Aman, 2026-12-16)
+- Voice: always the Hindi AI voice A (indic_male; indic_female for ghost lines). Use Aman's own recording only when he sends one for that story.
+- Stories: the most talked-about / viral horror stories on the internet. Search what is viral before writing each new story; viral ones go first in story_bank.json. Say "वायरल कहानी के मुताबिक…" for unverified claims (not as the first words) and caption them "Based on a viral story shared online; unverified." Never name or show private real people.

@@ -1,10 +1,5 @@
 {
-  "_rules": [
-    "Each story = ONE standalone 30-40 s video (since 2026-12-14). Only a story that takes off gets 2-3 parts, each understandable alone.",
-    "Real, well-documented legends/mysteries only. Verify facts with web search before writing; keep legend vs history clearly separated (say 'kehte hain' / 'legend says').",
-    "No gore, no suicide-centred stories, no recent tragedies with identifiable private victims or their families.",
-    "Alternate Indian and international stories; Indian stories first while the channel is new."
-  ],
+  "_rules": "[\"Each story = ONE standalone 30-40 s video (since 2026-12-14). Only a story that takes off gets 2-3 parts, each understandable alone.\", \"Real, well-documented legends/mysteries only. Verify facts with web search before writing; keep legend vs history clearly separated (say 'kehte hain' / 'legend says').\", \"No gore, no suicide-centred stories, no recent tragedies with identifiable private victims or their families.\", \"Alternate Indian and international stories; Indian stories first while the channel is new.\"] | 2026-12-16 (Aman): prefer the most talked-about / viral horror stories on the internet. Before writing each new story, search what is viral or trending now (news 'viral ghost story', most-viewed Hindi horror, Reddit/YouTube) and put any fresh viral story ahead of the queue. Present unverified viral claims as claims ('वायरल कहानी के मुताबिक'). Never name or show private real people (victims, families).",
   "queue": [
     {
       "id": "bhangarh",
@@ -35,6 +30,58 @@
       "id": "brijrajbhawan",
       "title": "Brij Raj Bhawan, Kota - Major Burton's ghost who slaps sleeping guards",
       "status": "in_progress"
+    },
+    {
+      "id": "delhicantt",
+      "title": "Delhi Cantonment - the woman in white who asks for a lift (and runs beside your car)",
+      "status": "todo",
+      "viral": "classic viral Delhi ghost story; tops most 'haunted Delhi' lists"
+    },
+    {
+      "id": "mgroadcallcentre",
+      "title": "Bengaluru MG Road call centre ghost - viral online since 2003, many versions",
+      "status": "todo",
+      "viral": "Asianet 2026: 'viral for years', versions on Google, blogs, Reddit"
+    },
+    {
+      "id": "sakleshpur",
+      "title": "Sakleshpur forest road - two bikers and a headless shadow",
+      "status": "todo",
+      "viral": "Asianet 2026: viral story resurfaced; unverified - present as a viral claim"
+    },
+    {
+      "id": "agrasenbaoli",
+      "title": "Agrasen ki Baoli, Delhi - the black water stepwell",
+      "status": "todo"
+    },
+    {
+      "id": "saffronbpo",
+      "title": "Gurugram Saffron BPO - the employee who died before she joined",
+      "status": "todo",
+      "viral": "Gurugram's best-known haunted-office legend (TravelTriangle 2026)"
+    },
+    {
+      "id": "mukeshmills",
+      "title": "Mukesh Mills, Mumbai - the abandoned mill where film crews say an actress got possessed",
+      "status": "todo",
+      "viral": "widely shared Mumbai haunted-shoot story"
+    },
+    {
+      "id": "morganhouse",
+      "title": "Morgan House, Kalimpong - Lady Morgan's footsteps",
+      "status": "todo",
+      "viral": "listed among India's most haunted (Wikipedia list)"
+    },
+    {
+      "id": "ramoji",
+      "title": "Ramoji Film City - warrior spirits that scare film crews",
+      "status": "todo",
+      "viral": "housing.com 2026 'most haunted' list"
+    },
+    {
+      "id": "malchamahal",
+      "title": "Malcha Mahal, Delhi - the palace in the forest",
+      "status": "todo"
     },
     {
       "id": "dyatlov",
@@ -97,11 +144,6 @@
       "status": "todo"
     },
     {
-      "id": "agrasenbaoli",
-      "title": "Agrasen ki Baoli, Delhi - the black water stepwell",
-      "status": "todo"
-    },
-    {
       "id": "bellwitch",
       "title": "The Bell Witch, Tennessee",
       "status": "todo"
@@ -114,11 +156,6 @@
     {
       "id": "dybbuk",
       "title": "The Dybbuk Box",
-      "status": "todo"
-    },
-    {
-      "id": "malchamahal",
-      "title": "Malcha Mahal, Delhi - the palace in the forest",
       "status": "todo"
     }
   ]

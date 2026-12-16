@@ -243,7 +243,8 @@
     "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band.",
     "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked.",
     "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network).",
-    "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s)."
+    "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s).",
+    "2026-12-16: Aman: use the Hindi AI voice (A) for reels, and pick the most talked-about / viral stories from the internet. Viral queue added to story_bank.json (Delhi Cantt woman in white, Bengaluru MG Road call centre, Sakleshpur headless shadow, Agrasen ki Baoli, Saffron BPO, Mukesh Mills, Morgan House, Ramoji). Daily task now searches for what is viral before each new story."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -345,7 +346,7 @@
     "mode": "standalone"
   },
   "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
-  "voice": "indic_male (आवाज़ A, chosen by Aman 2026-12-12); ghost lines indic_female",
+  "voice": "indic_male (आवाज़ A, Hindi AI voice; chosen by Aman 2026-12-12, confirmed as the standing default 2026-12-16); ghost lines indic_female",
   "limit_notified": "2026-12",
   "networks": [
     "instagram"
