@@ -246,7 +246,8 @@
     "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s).",
     "2026-12-16: Aman: use the Hindi AI voice (A) for reels, and pick the most talked-about / viral stories from the internet. Viral queue added to story_bank.json (Delhi Cantt woman in white, Bengaluru MG Road call centre, Sakleshpur headless shadow, Agrasen ki Baoli, Saffron BPO, Mukesh Mills, Morgan House, Ramoji). Daily task now searches for what is viral before each new story.",
     "2026-12-16: Aman: tell stories like true horror and let viewers decide — no 'unverified' hedges or caption disclaimers; end with 'सच या वहम? कमेंट में बताओ'. AI label stays on posts.",
-    "2026-12-16: Aman scrapped Shaniwar Wada and Brij Raj Bhawan; viral stories run from 18 Dec (Delhi Cantt, MG Road call centre, Sakleshpur, ...). Their files stay in the repo, unused."
+    "2026-12-16: Aman scrapped Shaniwar Wada and Brij Raj Bhawan; viral stories run from 18 Dec (Delhi Cantt, MG Road call centre, Sakleshpur, ...). Their files stay in the repo, unused.",
+    "2026-12-16 (corrected): Metricool free plan = 20 published posts per calendar month for the WHOLE brand, and a post to 2 networks counts 2. December used exactly 20 (10 reels x Instagram+YouTube, 12-08..12-16 00:00 Annabelle). Earlier note saying 'December reopened for Instagram' was wrong. Dow Hill P3 (12-16 22:00) would be #21 and may be refused. Nothing more fits until 2027-01-01 unless Aman upgrades or posts by hand."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -356,5 +357,12 @@
   "limit_notified": "2026-12",
   "networks": [
     "instagram"
-  ]
+  ],
+  "metricool_budget": {
+    "rule": "20 published posts per calendar month per brand; each network counts separately",
+    "2026-12": {
+      "used": 20,
+      "note": "full after Annabelle 12-16 00:00"
+    }
+  }
 }
