@@ -260,7 +260,8 @@
     "2026-12-16 (corrected): Metricool free plan = 20 published posts per calendar month for the WHOLE brand, and a post to 2 networks counts 2. December used exactly 20 (10 reels x Instagram+YouTube, 12-08..12-16 00:00 Annabelle). Earlier note saying 'December reopened for Instagram' was wrong. Dow Hill P3 (12-16 22:00) would be #21 and may be refused. Nothing more fits until 2027-01-01 unless Aman upgrades or posts by hand.",
     "2026-12-16 evening: Figma fetch order for the next run: delhicantt window_face 7:2 first (skip 6:2-6:4, Brij Raj Bhawan is scrapped). Fetch before generating anything. tools/delhicantt_art.py has reusable helpers (cut-out + relight of grey_lady, car window, wing mirror, rear-view mirror) for road/car stories such as Sakleshpur.",
     "2026-12-16 evening: Aman liked the flat-drawn 'one odd house rule' style (like scarybearhorror's reels, never the same story). First one: Chauthi Chappal, tonight 22:00; everything else moved one night later.",
-    "2026-12-16 19:57: Meta Business Suite works for @andherafilestv (free, no 20/month cap) but only through Aman's Chrome, and he must pick the video file himself. Use it when the Metricool budget is full. Chauthi Chappal goes out that way tonight, so it does NOT count towards or test the Metricool cap."
+    "2026-12-16 19:57: Meta Business Suite works for @andherafilestv (free, no 20/month cap) but only through Aman's Chrome, and he must pick the video file himself. Use it when the Metricool budget is full. Chauthi Chappal goes out that way tonight, so it does NOT count towards or test the Metricool cap.",
+    "2026-12-16 20:10: Aman removed Delhi Cantonment; do not post it (files stay in the repo). He is considering two reels a day; not confirmed yet."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -354,33 +355,29 @@
       },
       {
         "night": "2026-12-19 22:00",
-        "series": "delhicantt",
-        "part": 1,
-        "note": "Viral story, standalone, 36.7 s. Better hook image pending in Figma (node 7:2): fetch, use for scene 1 + cover, re-render before posting if there is time.",
-        "status": "ready, waiting for budget",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/5fcd04a1be68db655649acaab3c706b7fb2a395d/renders/delhicantt_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/5fcd04a1be68db655649acaab3c706b7fb2a395d/covers/delhicantt_p1_hi.jpg",
-        "caption": "गाड़ी कितनी भी तेज़ भगा लो… दिल्ली कैंट की वो औरत साथ-साथ दौड़ती है 💀\nसच या वहम? कमेंट में बताओ 👇\n\n#delhicantt #hauntedplaces #delhi #bhootkikahani #darrawanikahani #horrorstory #hindihorror #bhoot #reels"
-      },
-      {
-        "night": "2026-12-20 22:00",
         "series": "mgroadcallcentre",
         "part": 1,
         "note": "Viral story. Standalone.",
         "status": "to prepare"
       },
       {
-        "night": "2026-12-21 22:00",
+        "night": "2026-12-20 22:00",
         "series": "sakleshpur",
         "part": 1,
         "note": "Viral story. Standalone.",
         "status": "to prepare"
       },
       {
+        "night": "2026-12-21 22:00",
+        "series": "next viral",
+        "status": "to prepare",
+        "note": "prefer original drawn 'one odd house rule' stories; else search what is viral"
+      },
+      {
         "night": "2026-12-22 22:00",
         "series": "next viral",
         "status": "to prepare",
-        "note": "search what is viral first; else next todo in story_bank"
+        "note": "prefer original drawn 'one odd house rule' stories; else search what is viral"
       }
     ],
     "mode": "standalone",
