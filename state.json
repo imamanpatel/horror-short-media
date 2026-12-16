@@ -230,6 +230,18 @@
       "scheduled": [],
       "duration_s": 36.7,
       "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Delhi Cantt written, rendered + cover. Chosen from rotation.plan (classic viral Delhi ghost story). 6 scenes composited from saved photoreal art (tools/delhicantt_art.py) because Figma get_screenshot hit its limit after 1 generate_image; node 7:2 pending. Dow Hill P3 (470552145) still PENDING for 22:00 tonight at 18:45; it would be #21, so check tomorrow whether it published."
+    },
+    {
+      "date": "2026-12-16",
+      "series": "chauthichappal",
+      "part": 1,
+      "via": "Meta Business Suite",
+      "published": {
+        "instagram": "https://www.instagram.com/reel/DhA5QW0hsnK/"
+      },
+      "time": "20:40 IST",
+      "duration_s": 66.6,
+      "note": "First drawn 'house rule' story."
     }
   ],
   "publisher": "metricool",
@@ -327,14 +339,15 @@
         "night": "2026-12-16 20:40",
         "series": "chauthichappal",
         "part": 1,
-        "status": "scheduled",
+        "status": "published",
         "metricool_post_id": 471152046,
         "metricool_uuid": "440413438665113877",
         "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/renders/chauthichappal_p1_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/covers/chauthichappal_p1_hi.jpg",
         "caption": "घर में तीन लोग… दरवाज़े पर चार जोड़ी चप्पल 🩴\nचौथी को कभी मत छूना।\n\nआज रात अपने घर की चप्पलें गिनना… कितनी निकलीं? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels",
         "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused. Scheduled in Meta Business Suite instead at 19:57; the Metricool copy (uuid 440413438665113877) is a draft and must stay off. Meta had no AI-label option: add it in the Instagram app after it posts. Moved to 20:40 in Meta at Aman's request.",
-        "via": "Meta Business Suite (Aman's Chrome), scheduled 16 Dec 22:00"
+        "via": "Meta Business Suite (Aman's Chrome), scheduled 16 Dec 22:00",
+        "instagram": "https://www.instagram.com/reel/DhA5QW0hsnK/"
       },
       {
         "night": "2026-12-17 17:30",
@@ -342,7 +355,8 @@
         "part": 3,
         "status": "scheduled",
         "metricool_post_id": 470552145,
-        "note": "Instagram only; re-rendered 2026-12-16 with opening beats + hook2 (45.0 s). Moved from 16 to 17 Dec to make room for Chauthi Chappal (uuid -8254139199483392508; its post id changed)."
+        "note": "Instagram only; re-rendered 2026-12-16 with opening beats + hook2 (45.0 s). Moved from 16 to 17 Dec to make room for Chauthi Chappal (uuid -8254139199483392508; its post id changed).",
+        "files_sent": "2026-12-16"
       },
       {
         "night": "2026-12-17 20:30",
@@ -350,7 +364,8 @@
         "part": 1,
         "status": "ready, waiting for Meta",
         "note": "Original drawn story, 55 s, tools/aaina_anim.py.",
-        "caption": "उस रात मेरा अक्स… मुझसे पहले जाग गया 🪞\nनानी रोज़ आईने पर चादर क्यों डालती थीं?\n\nआपके कमरे में आईना बिस्तर के सामने है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+        "caption": "उस रात मेरा अक्स… मुझसे पहले जाग गया 🪞\nनानी रोज़ आईने पर चादर क्यों डालती थीं?\n\nआपके कमरे में आईना बिस्तर के सामने है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+        "files_sent": "2026-12-16"
       },
       {
         "night": "2026-12-18 17:30",
@@ -360,7 +375,8 @@
         "status": "ready, waiting for Meta",
         "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/5fcd04a1be68db655649acaab3c706b7fb2a395d/renders/kuldhara_p3_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/5fcd04a1be68db655649acaab3c706b7fb2a395d/covers/kuldhara_p3_hi.jpg",
-        "caption": "जिसने भी कुलधरा में बसने की कोशिश की… वो वहाँ टिक नहीं पाया 💀\nभाग 3/3 — कुलधरा का रहस्य\nआप यहाँ एक रात रुकते? सच या वहम? कमेंट में बताओ 👇 अगली डरावनी कहानी के लिए फ़ॉलो करो।\n\n#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #reels"
+        "caption": "जिसने भी कुलधरा में बसने की कोशिश की… वो वहाँ टिक नहीं पाया 💀\nभाग 3/3 — कुलधरा का रहस्य\nआप यहाँ एक रात रुकते? सच या वहम? कमेंट में बताओ 👇 अगली डरावनी कहानी के लिए फ़ॉलो करो।\n\n#horrorstory #kuldhara #bhootkikahani #hauntedvillage #darrawanikahani #sachikahani #rajasthan #reels",
+        "files_sent": "2026-12-16"
       },
       {
         "night": "2026-12-18 20:30",
