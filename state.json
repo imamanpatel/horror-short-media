@@ -245,7 +245,8 @@
     "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network).",
     "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s).",
     "2026-12-16: Aman: use the Hindi AI voice (A) for reels, and pick the most talked-about / viral stories from the internet. Viral queue added to story_bank.json (Delhi Cantt woman in white, Bengaluru MG Road call centre, Sakleshpur headless shadow, Agrasen ki Baoli, Saffron BPO, Mukesh Mills, Morgan House, Ramoji). Daily task now searches for what is viral before each new story.",
-    "2026-12-16: Aman: tell stories like true horror and let viewers decide — no 'unverified' hedges or caption disclaimers; end with 'सच या वहम? कमेंट में बताओ'. AI label stays on posts."
+    "2026-12-16: Aman: tell stories like true horror and let viewers decide — no 'unverified' hedges or caption disclaimers; end with 'सच या वहम? कमेंट में बताओ'. AI label stays on posts.",
+    "2026-12-16: Aman scrapped Shaniwar Wada and Brij Raj Bhawan; viral stories run from 18 Dec (Delhi Cantt, MG Road call centre, Sakleshpur, ...). Their files stay in the repo, unused."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -326,22 +327,26 @@
       },
       {
         "night": "2026-12-18 22:00",
-        "series": "shaniwarwada",
+        "series": "delhicantt",
         "part": 1,
-        "status": "ready (render + cover), not scheduled",
-        "note": "Standalone, 39.8 s. Instagram only. Re-rendered 2026-12-16 with opening beats + hook2 (38.8 s)."
+        "note": "Viral story (Aman 2026-12-16: viral stories from 18 Dec). Standalone, true-horror telling."
       },
       {
         "night": "2026-12-19 22:00",
-        "series": "brijrajbhawan",
+        "series": "mgroadcallcentre",
         "part": 1,
-        "status": "script ready, images pending, not rendered",
-        "note": "Fetch images_pending_figma first; if Figma fails, draw locally. Instagram only."
+        "note": "Viral story. Standalone."
       },
       {
         "night": "2026-12-20 22:00",
-        "series": "next todo in story_bank",
-        "note": "new standalone"
+        "series": "sakleshpur",
+        "part": 1,
+        "note": "Viral story. Standalone."
+      },
+      {
+        "night": "2026-12-21 22:00",
+        "series": "next viral",
+        "note": "search what is viral first; else next todo in story_bank"
       }
     ],
     "mode": "standalone"
