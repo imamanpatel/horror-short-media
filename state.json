@@ -242,7 +242,8 @@
     "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded).",
     "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band.",
     "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked.",
-    "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network)."
+    "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network).",
+    "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s)."
   ],
   "rotation": {
     "rule": "Since 2026-12-14: one standalone story per night at 22:00 IST (PLAYBOOK 'Format'). Series already running finish their parts (Dow Hill P3 12-16, Kuldhara P3 2027-01-01). Follow 'plan' first; nights not in the plan get the next 'todo' story from story_bank.json as a single 30-40 s video (total_parts 1), or an experiment.",
@@ -304,8 +305,8 @@
         "series": "dowhill",
         "part": 3,
         "status": "scheduled",
-        "metricool_post_id": 467072716,
-        "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
+        "metricool_post_id": 470548066,
+        "note": "Instagram only; re-rendered 2026-12-16 with opening beats + hook2 (45.0 s)."
       },
       {
         "night": "2026-12-16 00:00",
@@ -319,14 +320,14 @@
         "night": "2026-12-17 22:00",
         "series": "kuldhara",
         "part": 3,
-        "note": "render ready (renders/kuldhara_p3_hi.mp4 + cover); keeps the 'परसों' promise from Part 2. Instagram only."
+        "note": "render ready (renders/kuldhara_p3_hi.mp4 + cover); keeps the 'परसों' promise from Part 2. Instagram only. Re-rendered 2026-12-16 with opening beats + hook2 (53.7 s)."
       },
       {
         "night": "2026-12-18 22:00",
         "series": "shaniwarwada",
         "part": 1,
         "status": "ready (render + cover), not scheduled",
-        "note": "Standalone, 39.8 s. Instagram only."
+        "note": "Standalone, 39.8 s. Instagram only. Re-rendered 2026-12-16 with opening beats + hook2 (38.8 s)."
       },
       {
         "night": "2026-12-19 22:00",
