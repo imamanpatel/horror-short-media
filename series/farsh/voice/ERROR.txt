@@ -1,0 +1,11 @@
+No audio was made. Sarvam could not be reached from this session (17 Dec 2026).
+
+Command: HS_VOICE=manan python3 tools/voice_only.py farsh
+Failed at: the first test call, SarvamTTS().create("नमस्ते।") -> https://api.sarvam.ai/text-to-speech
+
+Exact error:
+urllib.error.URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+[agent-proxy] api.sarvam.ai:443 - connect_rejected, HTTP 403 (this session's network settings don't allow this host)
+
+Meaning: the proxy refused the connection before it reached Sarvam, so the key and the request format are both untested.
+Fix: allow api.sarvam.ai in the network settings used by this run's environment (claude.ai > Settings > Capabilities, allowed domains), check the Sarvam network secret is on the same environment, then run the command again.
