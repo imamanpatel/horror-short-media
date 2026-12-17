@@ -171,3 +171,33 @@ flat drawings, a new shot every 2-4 s, 49-102 s long (most around 60 s), posted 
 - Devanagari inside a drawing: kit.deva(...) (cairo's own text cannot shape it; the font has no "?"). {m:...} is now a deeper, clear older man (Papa, Nana, guard).
 - Twists already used: replaced by the visitor (Chauthi Chappal), trapped in the mirror (Aaine Par Chadar), two shadows behind me (Paanchvi Parchhai), the rule-giver is the ghost
   (Teesri Ghanti), even the ghost is hiding (Khaali Jhoola), wrong floor after all (Chauthi Manzil), Dadi locked in the photo (Tedhi Tasveer).
+
+## Quality and variety gate (Aman, 2026-12-17 — applies to EVERY reel, overrides anything older)
+Aman: "Don't let quality slip and don't get repetitive." Benchmark = Chauthi Chappal (16 Dec): 2,022 views in 22 h,
+24 % 3-second skip, 29.5 s average watch, 10 shares. Every reel must be at least as tight as that one.
+
+QUALITY — check all of these before a reel is scheduled; fix it, and if it still fails, do NOT post it (an empty slot is
+better than a weak reel; tell Aman):
+1. Hook readable at 0.1 s; something moves or changes in the first 1.5 s; the first spoken line IS the hook (≤ 10 words).
+2. One clear rule or mystery, rising tension, and a twist that pays off the opening. No loose ends, no filler line —
+   cut any sentence that doesn't add tension. Ends on a chilling final line/image, then one easy comment question.
+3. Hindi pronunciation: read the script as the TTS will say it. Write numbers and English words the way they are spoken,
+   avoid words the voice mangles; re-render if anything sounds wrong.
+4. Visuals: nothing cut off, captions never cover faces, no still frame held > 4 s, characters consistent across scenes.
+5. Score the reel 1-10 on hook, tension, twist and visuals (write the scores in the log). Any score < 7 → rework.
+
+VARIETY — no repetition. Keep state.json "variety_log": for each reel {id, premise_object, rule_giver, setting,
+twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, read the last 10 entries and:
+- Title/hook patterns: at most 1 in 4 reels may use a number/ordinal gimmick (चौथी चप्पल, पाँचवीं परछाईं, तीसरी घंटी,
+  चौथी मंज़िल already used it 4 times — no new ordinal/number titles until 2027-01-01).
+- Never reuse a premise object (slippers, shadow, mirror, bell/door, swing, floor/lift, photo frame are used).
+- Rotate who gives the rule (नानी and दादी already used): try a watchman, a landlord, a little brother, a hostel senior,
+  a train TT, a doctor, the narrator's own future self, a note found in the house, a WhatsApp message…
+- Rotate settings beyond the house: hostel, train, hospital night shift, village well, school, office lift, highway dhaba,
+  wedding, cremation ground, hill station homestay. Never the same setting two reels in a row.
+- Rotate twist types: narrator was the ghost / rule-giver was the ghost / rule protects the ghost not us / time loop /
+  the viewer is pulled in ("अपनी गिनती करो") / someone we trusted lied / the danger was inside all along. No twist type
+  twice in a row, and not more than twice in any 7 reels.
+- About every 5th reel, break the format: POV ("तुम…") story, a chat-screen story, a sound-led story, or a short
+  real-place story, so the feed never looks the same.
+- Vary palettes (blue night, sodium orange, sickly green, candle red, monochrome grey) and the opening shot.
