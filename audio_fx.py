@@ -1,4 +1,5 @@
 """Voice pacing, ghost-voice effect and a generated horror score for render.py."""
+import math
 import os, re, subprocess
 import numpy as np
 import soundfile as sf
@@ -79,6 +80,9 @@ def ghostify(x, pitch=0.88):
 
 
 # ---------------------------------------------------------------- speech
+CAST_VOICES = {"indic": ("indic_male", "indic_female"), "manan": ("ratan_hi_documentary", "simran_hi_narration")}  # {m:} and {f:} lines
+
+
 def speak(kokoro, scenes_text, voice, speed, lang, ghost_voice="hf_beta", lead=0.4):
     """Synthesise every scene phrase by phrase.
     Returns audio, per-scene durations, per-scene phrase timings [(text, t0, t1)]."""
@@ -91,9 +95,8 @@ def speak(kokoro, scenes_text, voice, speed, lang, ghost_voice="hf_beta", lead=0
             clean = p.replace("…", ",").replace("।", ".").strip(" ,")
             last_of_last = si == len(scenes_text) - 1 and pi == len(phrases) - 1
             sp = speed * (0.93 if last_of_last else 1.0)
-            indic = voice.startswith("indic")
-            v = {"m": "indic_male" if indic else "hm_omega", "f": "indic_female" if indic else "hf_beta",
-                 True: ghost_voice}.get(ghost, voice)
+            m, f = CAST_VOICES.get(voice.split("_")[0], ("hm_omega", "hf_beta"))
+            v = {"m": m, "f": f, True: ghost_voice}.get(ghost, voice)
             s, _ = kokoro.create(clean, voice=v, speed=sp * (0.85 if ghost else 1.0), lang=lang)
             s = s.astype(np.float32)
             if ghost:
@@ -265,6 +268,59 @@ class IndicTTS:
         if len(idx):
             wav = wav[max(idx[0] - 240, 0): idx[-1] + 2400]
         return wav, SR
+
+
+class SarvamTTS:
+    """Sarvam Bulbul v4 Flash over its API (narrator = Manan). No key in this code or repo: Claude's network secret for
+    api.sarvam.ai adds the api-subscription-key header outside the session. Clips are cached, so a re-render costs nothing."""
+    URL = os.environ.get("SARVAM_URL", "https://api.sarvam.ai/text-to-speech")
+    NARRATOR = "manan_hi_conversational"
+
+    def __init__(self, pace=0.92, temperature=0.75, cache="/tmp/sarvam_cache"):
+        self.pace, self.temperature, self.cache = pace, temperature, cache
+        os.makedirs(cache, exist_ok=True)
+
+    def create(self, text, voice="manan", speed=1.0, lang="hi"):
+        import base64, hashlib, io, json, time, urllib.error, urllib.request
+        body = {"text": text.strip().replace(".", "।"), "language_code": "hi-IN", "model": "bulbul:v4-flash",
+                "speaker": self.NARRATOR if voice == "manan" else voice, "pace": round(self.pace * speed, 3),
+                "temperature": self.temperature, "speech_sample_rate": SR, "output_audio_codec": "wav"}
+        raw = json.dumps(body, ensure_ascii=False, sort_keys=True).encode()
+        fn = os.path.join(self.cache, hashlib.sha1(raw).hexdigest() + ".wav")
+        if not os.path.exists(fn):
+            for k in range(4):
+                try:
+                    rq = urllib.request.Request(self.URL, raw, {"Content-Type": "application/json"})
+                    data = base64.b64decode(json.load(urllib.request.urlopen(rq, timeout=60))["audios"][0])
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code not in (429, 500, 502, 503) or k == 3:
+                        raise RuntimeError(f"Sarvam HTTP {e.code}: {e.read()[:300]!r}") from e
+                    time.sleep(2 ** (k + 1))
+            sf.read(io.BytesIO(data))  # must be real audio before it is cached
+            open(fn, "wb").write(data)
+        wav, sr = sf.read(fn, dtype="float32")
+        wav = wav.mean(1) if wav.ndim > 1 else wav
+        if sr != SR:
+            from scipy.signal import resample_poly
+            g = math.gcd(sr, SR); wav = resample_poly(wav, SR // g, sr // g).astype(np.float32)
+        idx = np.where(np.abs(wav) > 0.01)[0]
+        return (wav[max(idx[0] - 240, 0): idx[-1] + 2400] if len(idx) else wav), SR
+
+
+def narrator(model_dir):
+    """-> (tts, voice, ghost voice). Manan when Sarvam answers, otherwise the old voice A with a loud warning.
+    HS_VOICE=indic_male forces the old voice; HS_VOICE=manan refuses to fall back."""
+    want = os.environ.get("HS_VOICE", "")
+    if not want.startswith("indic"):
+        try:
+            t = SarvamTTS(); t.create("नमस्ते।")
+            return t, "manan", CAST_VOICES["manan"][1]
+        except Exception as e:
+            if want == "manan":
+                raise
+            print(f"WARNING: Manan (Sarvam) is not available, using the OLD voice A: {e}", flush=True)
+    return IndicTTS(model_dir), "indic_male", "indic_female"
 
 
 # ---------------------------------------------------------------- Aman's own recording

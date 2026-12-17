@@ -208,3 +208,12 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 - kit.VOICE_FX + kit.VOICE_TAG (set before kit.setup) give a reel its own {f:}/{m:} voices: child = pitched up, well = the narrator's own voice with echo.
   Keep echo light (first repeat >= 0.35 s, gain <= 0.2), or the words become unclear.
 - Used now: sleeper under a sheet / train / time loop; echo / well / narrator's voice was the stolen one.
+
+## Narrator = Manan (Aman, 2026-12-17; replaces "always voice A")
+- Voice: Sarvam Bulbul v4 Flash, speaker manan_hi_conversational. {m:} = ratan_hi_documentary, {f:} = simran_hi_narration. Code: audio_fx.SarvamTTS,
+  chosen by audio_fx.narrator(), used by tools/flat_kit.py for every drawn reel. render.py (old real-place reels) still uses voice A.
+- The key is a network secret for api.sarvam.ai on the Claude environment. It is never in this repo, in a script, in a log or in a chat.
+- flat_kit prints "narrator: manan". If it prints the WARNING and "indic_male", Sarvam was not reachable: still make the reel with voice A,
+  but say so plainly in the message to Aman. Once Manan has worked for a reel, never re-render that reel with voice A.
+- First real Manan reel: send Aman a sample before replacing anything that is scheduled, then tune pace (0.92) and temperature (0.75).
+- Full stops and commas make the pauses; Sarvam says "…" can sound choppy (speak() already turns it into a comma).

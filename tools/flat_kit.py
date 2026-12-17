@@ -24,7 +24,8 @@ def setup(series, hold):
 
 def narration():
     p = f"{CACHE}/narr.pkl"
-    key = json.dumps([SC, HOLD, "whisper3"] + ([VOICE_TAG] if VOICE_TAG else []), ensure_ascii=False)
+    tts, voice, ghost = audio_fx.narrator(os.path.join(HERE, "models/indic_hi")); print("narrator:", voice, flush=True)
+    key = json.dumps([SC, HOLD, "whisper3", voice] + ([VOICE_TAG] if VOICE_TAG else []), ensure_ascii=False)
     if os.path.exists(p):
         k, r = pickle.load(open(p, "rb"))
         if k == key:
@@ -38,8 +39,7 @@ def narration():
         air = sosfilt(butter(2, [1800, 7000], "band", fs=SR, output="sos"), np.random.default_rng(7).standard_normal(len(x))) * env
         return audio_fx.reverb(x * .9 + air * .8, .9, .22, .14, seed=5)[:len(x) + int(.3 * SR)]
     audio_fx.ghostify = (lambda x, pitch=1.: VOICE_FX(x, pitch, whisper)) if VOICE_FX else whisper
-    tts = audio_fx.IndicTTS(os.path.join(HERE, "models/indic_hi"))
-    a, durs, tm, _ = audio_fx.speak(tts, [s["hi"] for s in SC], "indic_male", 1.0, "hi", ghost_voice="indic_female", lead=0.1)
+    a, durs, tm, _ = audio_fx.speak(tts, [s["hi"] for s in SC], voice, 1.0, "hi", ghost_voice=ghost, lead=0.1)
     out, cues, starts, pos, shift = [a[:int(.1 * SR)]], {}, {}, 0.1, 0.0
     for s, d, ph in zip(SC, durs, tm):
         starts[s["id"]] = pos + shift
