@@ -217,3 +217,17 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
   but say so plainly in the message to Aman. Once Manan has worked for a reel, never re-render that reel with voice A.
 - First real Manan reel: send Aman a sample before replacing anything that is scheduled, then tune pace (0.92) and temperature (0.75).
 - Full stops and commas make the pauses; Sarvam says "…" can sound choppy (speak() already turns it into a comma).
+
+## Voice from 18 Dec 2026 on: Manan only (Aman's decision, 2026-12-17; this replaces the VOICE paragraph of the nightly task and every older "voice A" rule)
+- New reels use Manan. Sarvam (api.sarvam.ai) is reachable ONLY in Claude's "Default" cloud environment (a session started at claude.ai/code on this repo).
+  The nightly task and Aman's chats run in another environment, where it is blocked.
+- So the nightly task works like this: write series/<id>/episodes.json (with "hold") and the tools/<id>_anim.py drawing. If series/<id>/voice/timing.json exists, render with
+  HS_SAVED=1 and schedule as usual. If it does not, test Sarvam once (HS_VOICE=manan python3 tools/voice_only.py <id>). If that is blocked, do NOT schedule the reel with the old voice:
+  mark it "needs Manan recording" and ask Aman in one line to open claude.ai/code on this repo and say "record Manan for <ids> with tools/voice_only.py".
+- The slots up to 22 Dec 20:30 and 24 Dec 17:30 are taken. The next empty ones are 23 Dec 17:30, 23 Dec 20:30 and 24 Dec 20:30.
+- Starting points: tools/lalkamra_anim.py (child, two rooms), khuligaadi_anim.py (car, road, forest), peeliparchi_anim.py (notes, screens), shaadiphoto_anim.py (chat, photos).
+- The Devanagari drawing font has no digits, "?", "!" or ",": draw those with num() or c.text_path.
+
+## 3D reels (tools/farsh3d + tools/farsh_3d.py)
+- Own C++ ray tracer, about 4 s of CPU per frame at 810x1440, so a 75 s reel needs about an hour on 2 cores. Render with --frames in blocks of 48, then assemble.
+- Inspired by github.com/petergpt/cpp-3d-styles (MIT). Compare its views, skip rate and watch time with the drawn reels before making more.

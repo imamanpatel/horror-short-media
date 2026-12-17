@@ -70,7 +70,7 @@ def s_group(c, t):
         deva(c, "चाची", 96, 296, 50, "#c0392b"); n = 4
         for j in range(4): c.save(); rr(c, 92 + (j % 2) * 318, 318 + (j // 2) * 112, 306, 102, 12); c.clip(); c.translate(92 + (j % 2) * 318, 318 + (j // 2) * 112 - 155 - 60 * (j % 2)); c.scale(.285, .285); party(c, j, 5); c.restore()
         rr(c, 410, 430, 306, 102, 12); fill(c, "#000000", .55); num(c, "+200", 563, 482, 64, "#ffffff"); c.restore()
-    if bubble(c, 60, 620, 830, 250, k=pop(t, P("group", 1) - .1)): deva(c, "चाची", 96, 686, 50, "#c0392b"); deva(c, "बेटा कल तू", 96, 764, 70, "#1b2229"); deva(c, "कितना नाचा", 96, 842, 70, "#1b2229"); c.select_font_face("Hind"); c.set_font_size(72); c.move_to(352, 840); c.text_path("!!"); fill(c, "#1b2229"); c.restore()
+    if bubble(c, 60, 620, 830, 250, k=pop(t, P("group", 1) - .1)): deva(c, "चाची", 96, 686, 50, "#c0392b"); deva(c, "बेटा कल तू", 96, 764, 70, "#1b2229"); deva(c, "कितना नाचा", 96, 842, 70, "#1b2229"); c.select_font_face("Hind"); c.set_font_size(72); c.move_to(452, 840); c.text_path("!!"); fill(c, "#1b2229"); c.restore()
     if t > CUE["group"][-1][2] + .1 and bubble(c, 420, 930, 600, 130, "#d6f5c6", pop(t, CUE["group"][-1][2] + .1), False): [(ell(c, 640 + i * 70, 995 - 14 * max(0, math.sin(t * 9 - i)), 15, 15), fill(c, "#6d8a66")) for i in range(3)]; c.restore()
 def s_one(c, t):
     a = START["one"]; phone_bg(c); c.save(); zoom_to(c, t, P("one", 2), 776, 640, 1.95, 1.1); photo(c, t, 0, ""); ring(c, t, SEE1, 905, 575, 124); c.restore(); stamp(c, "12:00", pop(t, P("one", 1)))
@@ -107,14 +107,14 @@ def s_new(c, t):
 def s_end(c, t):
     a = START["end"]
     if t < MINE + 1.0:
-        cam(c, lerp(1.0, 1.10, prog(t, a, 4)), 540, 700); chat(c); bar(c); bubble(c, 60, 240, 900, 620) and (c.save(), rr(c, 92, 340, 836, 490, 18), c.clip(), c.translate(92, 200), c.scale(.775, .775), bedshot(c, t), c.restore(), deva(c, "भेजने वाला", 96, 316, 56, "#125d4f"), c.restore())
+        cam(c, lerp(1.0, 1.10, prog(t, a, 4)), 540, 700); chat(c); bar(c); bubble(c, 60, 240, 900, 620) and (c.save(), rr(c, 92, 340, 836, 490, 18), c.clip(), c.translate(92, -110), c.scale(.775, .775), bedshot(c, t), c.restore(), deva(c, "भेजने वाला", 96, 316, 56, "#125d4f"), c.restore())
         k = pop(t, MINE)
         if k > .02: c.save(); c.translate(540, 1030); c.scale(k, k); rr(c, -430, -110, 860, 220, 40); fill(c, "#c4201a"); deva(c, "मैं", -330, 46, 150, "#ffffff"); num(c, "98•••••217", 130, 4, 92, "#ffffff"); c.restore()
         return
     f = math.exp(-((t - FLASH) / .06) ** 2) if t < FLASH else math.exp(-(t - FLASH) * 3.2); u = t - FLASH; cam(c, 1.04 + .10 * prog(t, FLASH, 1.5), 540, 800, 12 * math.exp(-max(u, 0) * 4) * math.sin(t * 70) if u > 0 else 0); bedroom(c, t)
     if u < 0: dark(c, .35); bust(c, "boy", 540, 900, 1.2, eyes=1.15, look=10 * math.sin(t * 3), brow=1.5); glow(c, 540, 1250, 520, "#cfeee0", .5); rr(c, 430, 1230, 220, 400, 30); fill(c, "#0b0d10"); dark(c, .18)
     else:
-        me(c, 760, 560, .92, eyes=1.25, t=t); rr(c, 560, 700, 130, 230, 20); fill(c, "#0b0d10"); ell(c, 596, 742, 13, 13); fill(c, "#ffffff"); glow(c, 596, 742, 420, "#ffffff", .8 * f + .15); hand(c, 690, 830, .8, mode="fist"); back(c, 330, 1180, 1.25, "boy"); dark(c, .25 * (1 - f))
+        me(c, 760, 590, 1.10, eyes=1.25, t=t); rr(c, 560, 700, 130, 230, 20); fill(c, "#0b0d10"); ell(c, 596, 742, 13, 13); fill(c, "#ffffff"); glow(c, 596, 742, 420, "#ffffff", .8 * f + .15); hand(c, 690, 830, .8, mode="fist", skin="#a9ad9b", line="#5d6358"); back(c, 330, 1180, 1.25, "boy"); dark(c, .25 * (1 - f))
     if f > .02: c.identity_matrix(); c.rectangle(0, 0, W, H); fill(c, "#ffffff", clamp(f))
     if u > 1.35: c.identity_matrix(); c.rectangle(0, 0, W, H); fill(c, "#000000", prog(t, FLASH + 1.35, .4))
 def s_card(c, t): phone_bg(c); c.save(); c.translate(0, 130); photo(c, t, 2, ""); c.restore(); dark(c, .62)

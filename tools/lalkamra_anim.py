@@ -92,7 +92,7 @@ def s_marks(c, t):
 def s_name(c, t):
     a = START["name"]; n = Q("name", 0, .55); cam(c, lerp(1.35, 1.5, prog(t, a, 4)), 600, 860); redwall(c, t); marks(c, t, 6, names=clamp((t - n) / .16, 0, 6)); dark(c, .10)
 def s_today(c, t):
-    a = START["today"]; k = prog(t, a + .2, 1.4); cam(c, lerp(1.5, 1.75, k), 640, lerp(860, 600, k), -90 * k, lerp(0, 200, k)); redwall(c, t); d = prog(t, TODAY, .25); marks(c, t, 6, names=6, hot=5 if k > .6 else -1, date=d)
+    a = START["today"]; k = prog(t, a + .2, 1.4); cam(c, lerp(1.5, 1.75, k), 640, lerp(860, 600, k), -90 * k, lerp(0, -40, k)); redwall(c, t); d = prog(t, TODAY, .25); marks(c, t, 6, names=6, hot=5 if k > .6 else -1, date=d)
     if d > 0: glow(c, 760, 560, 330, "#ffd24d", .35 * d * (.8 + .2 * math.sin(t * 9)))
 def s_same(c, t):
     a = START["same"]; cam(c, lerp(1.0, 1.22, prog(t, a, 4)), 500, 760); redwall(c, t); marks(c, t, 6, names=6, x0=200, x1=655, hot=5 if t > EQ else -1, date=1); y = 610 + 220 * .92

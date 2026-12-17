@@ -487,33 +487,43 @@
       },
       {
         "night": "2026-12-20 20:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "New original drawn 'house rule' story (both slots are drawn stories now)."
+        "series": "farsh",
+        "status": "rendering",
+        "note": "फ़र्श में मत देखना: first 3D reel (tools/farsh_3d.py)",
+        "part": 1,
+        "voice": "manan"
       },
       {
         "night": "2026-12-21 17:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "New original drawn 'house rule' story (both slots are drawn stories now)."
+        "series": "lalkamra",
+        "status": "rendering",
+        "note": "लाल कमरा: says '21 दिसंबर' in the picture, so it must go out on 21 Dec",
+        "part": 1,
+        "voice": "manan"
       },
       {
         "night": "2026-12-21 20:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "New original drawn 'house rule' story (both slots are drawn stories now)."
+        "series": "khuligaadi",
+        "status": "rendering",
+        "note": "खुली गाड़ी",
+        "part": 1,
+        "voice": "manan"
       },
       {
         "night": "2026-12-22 17:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "New original drawn story. Train and well are used now; try hospital night shift, school, highway dhaba, wedding or hill homestay. Not a time loop or narrator-voice twist."
+        "series": "peeliparchi",
+        "status": "rendering",
+        "note": "पीली पर्ची: retelling of the 2015 carbon monoxide post-it post, ends with a geyser safety tip",
+        "part": 1,
+        "voice": "manan"
       },
       {
         "night": "2026-12-22 20:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "New original drawn story. Train and well are used now; try hospital night shift, school, highway dhaba, wedding or hill homestay. Not a time loop or narrator-voice twist."
+        "series": "shaadiphoto",
+        "status": "rendering",
+        "note": "शादी की फ़ोटो: phone/chat format",
+        "part": 1,
+        "voice": "manan"
       },
       {
         "night": "2026-12-24 17:30",
@@ -646,6 +656,56 @@
       "hook_pattern": "I asked, it answered",
       "title_pattern": "object + sound",
       "palette": "mustard day / violet night"
+    },
+    {
+      "id": "farsh",
+      "premise_object": "wet floor reflection",
+      "rule_giver": "hotel manager",
+      "setting": "old hotel corridor",
+      "twist_type": "answering her proves he sees her",
+      "hook_pattern": "don't look into the floor",
+      "title_pattern": "command",
+      "palette": "amber/teal, 3D"
+    },
+    {
+      "id": "lalkamra",
+      "premise_object": "sealed red room, height marks",
+      "rule_giver": "none (daughter knows)",
+      "setting": "new rented house",
+      "twist_type": "someone we trust is not who we think",
+      "hook_pattern": "child's impossible question",
+      "title_pattern": "object",
+      "palette": "blue then blood red"
+    },
+    {
+      "id": "khuligaadi",
+      "premise_object": "empty car",
+      "rule_giver": "stranger on the back seat",
+      "setting": "forest highway",
+      "twist_type": "the danger was inside all along",
+      "hook_pattern": "empty car, engine running",
+      "title_pattern": "object",
+      "palette": "night blue, tail-light red"
+    },
+    {
+      "id": "peeliparchi",
+      "premise_object": "sticky notes",
+      "rule_giver": "internet stranger",
+      "setting": "flat",
+      "twist_type": "he wrote them himself (true post)",
+      "hook_pattern": "I live alone, who writes these",
+      "title_pattern": "object",
+      "palette": "grey + yellow"
+    },
+    {
+      "id": "shaadiphoto",
+      "premise_object": "group chat photos",
+      "rule_giver": "none",
+      "setting": "wedding / phone",
+      "twist_type": "double is in the room",
+      "hook_pattern": "I'm in a photo taken after I left",
+      "title_pattern": "object",
+      "palette": "magenta, chat screen"
     }
   ]
 }
