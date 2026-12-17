@@ -131,7 +131,7 @@ if __name__ == "__main__":
     if a[0] == "--times": print({i: round(START[i], 1) for i in IDS}, END); sys.exit()
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
     if a[0] == "--cover": kit.cover(a[1], SEE3 + .9, [("ये मैं", 1450, 210, "&H00FFFFFF&"), ("नहीं हूँ", 1650, 210, "&H002828E6&")]); sys.exit()
-    kit.captions([("मैं तो 9 बजे", 1430), ("घर चला गया था!", 1580)], {"नौ", "बुख़ार", "नाचा!", "पीछे…", "आगे", "मुझे", "चेहरा।", "किसने", "बंद", "सो", "मेरा", "नई"},
+    kit.captions([("मैं तो 9 बजे", 180), ("घर चला गया था!", 330)], {"नौ", "बुख़ार", "नाचा!", "पीछे…", "आगे", "मुझे", "चेहरा।", "किसने", "बंद", "सो", "मेरा", "नई"},
         [("शादी की फ़ोटो", "Hook", 400, .15, ""), ("अपनी पुरानी फ़ोटो देखो…", "Card", 560, .35, ""), ("पीछे कौन खड़ा है?", "Card", 660, .35, ""), ("कमेंट में बताओ", "Card", 1510, .9, r"\c&H0030C8FF&")], hook_end=2.5, cap_y=1500)
     ev = [(0, shutter(), 1.), (0, dhol(3.2), .55), (.75, boom(1.8, 40), .7), (START["group"] + .35, ping(), .8), (P("group", 1) - .1, ping(), .8), (START["one"], dhol(2.6), .40), (SEE1, boom(1.8, 40), .8), (START["two"], cloth(.3), .6), (SEE2, boom(1.8, 40), .8), (START["three"], cloth(.3), .6), (SEE3, boom(2.2, 36), 1.), (SEE3, sting(), .5), (START["last"], cloth(.3), .6), (FACE, sting(), 1.), (FACE, boom(2.4, 34), 1.)]
     ev += [(START["call"], tone(1.3), .7), (P("hall", 1) if len(CUE["hall"]) > 1 else START["hall"] + 1, boom(2, 38), .7), (PING, ping(880), 1.), (BED - .3, shutter(), .7), (BED + 1.2, boom(2, 36), .8), (MINE, boom(2.4, 34), 1.), (FLASH, shutter(), 1.3), (FLASH, sting(), 1.2), (FLASH, boom(2.4, 34), 1.1)]

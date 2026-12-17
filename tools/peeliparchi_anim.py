@@ -34,7 +34,7 @@ def many(c, t, a, n=10, gap=.16):
     for i in range(n): x, y = 150 + (i % 3) * 390 + 30 * math.sin(i * 5), 250 + (i // 3) * 330 + 34 * math.sin(i * 3.1); note(c, x, y, .86 * pop(t, a + i * gap), WORDS[i], .12 * math.sin(i * 2.3), size=66)
 
 def s_hook(c, t):
-    cam(c, lerp(1.10, 1.0, prog(t, 0, 4)), 540, 820); wall(c); many(c, t, -.35, 10, .17); back(c, 540, 1270, .92, "boy"); dark(c, .10)
+    cam(c, lerp(1.10, 1.0, prog(t, 0, 4)), 540, 820); wall(c); c.save(); c.translate(0, 330); many(c, t, -.35, 9, .17); c.restore(); back(c, 540, 1270, .92, "boy"); dark(c, .10)
 def s_one(c, t):
     a = START["one"]; m = P("one", 1) - .1
     if t < m: cam(c, lerp(1.0, 1.1, prog(t, a, 3)), 540, 900); wall(c); lamp(c, t); table(c, 1230); bust(c, "boy", 330, 890, 1.0, eyes=1.05, look=14, lookv=12); table(c, 1230); note(c, 740, 1240, .60, [], .10); return
@@ -97,7 +97,7 @@ def s_end(c, t):
     deva(c, "गैस गीज़र", 275, 460, 54, "#2d4a55", "center"); c.set_line_cap(R); c.move_to(275, 890); c.line_to(275, 1100); stroke(c, "#b9c4c8", 22); haze(c, t, 2.4 * (1 - o)); c.rectangle(600, 330, 400, 560); fill(c, "#1c2c33"); grad(c, 345, 875, [(0, "#9fd4ee"), (1, "#e9f6e0")], 615, 985); glow(c, 800, 600, 620, "#fffbe0", .65 * o)
     for s in (0, 1): w = lerp(185, 40, o); x = 615 if s == 0 else 985 - w; c.rectangle(x, 345, w, 530); fill(c, "#dfe9ea"); c.rectangle(x + w * .14, 375, w * .72, 470); fill(c, "#7fa9b8")
     for i in range(6): u = (t * .6 + i / 6) % 1; c.move_to(640 - 500 * u, 480 + i * 60); c.curve_to(560 - 500 * u, 450 + i * 60, 500 - 500 * u, 510 + i * 60, 430 - 500 * u, 480 + i * 60); stroke(c, "#ffffff", 8, .6 * o * math.sin(math.pi * u))
-def s_card(c, t): cam(c, 1., 540, 800); wall(c); c.save(); c.translate(0, 560); many(c, t, END - 4, 9); c.restore(); dark(c, .50)
+def s_card(c, t): cam(c, 1., 540, 800); wall(c); c.save(); c.translate(0, 560); many(c, t, END - 4, 6); c.restore(); dark(c, .50)
 
 
 kit.SCENES = [(0. if i == "hook" else START[i], globals()["s_" + i]) for i in IDS] + [(END, s_card)]
@@ -113,7 +113,7 @@ if __name__ == "__main__":
     if a[0] == "--times": print({i: round(START[i], 1) for i in IDS}, END); sys.exit()
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
     if a[0] == "--cover": kit.cover(a[1], 3.2, [("कौन लिख", 1480, 190, "&H00FFFFFF&"), ("रहा है?", 1660, 190, "&H0030C8FF&")]); sys.exit()
-    kit.captions([("मैं अकेला रहता हूँ…", 110), ("तो ये किसने लिखा?", 250)], {"अकेला", "पर्चियाँ", "कौन", "मत", "भूलना।", "किसी", "कैमरा", "मिटा", "अजनबी", "गैस", "याददाश्त", "ख़ुद", "असली", "खिड़की", "खुली"},
+    kit.captions([("मैं अकेला रहता हूँ…", 180), ("तो ये किसने लिखा?", 330)], {"अकेला", "पर्चियाँ", "कौन", "मत", "भूलना।", "किसी", "कैमरा", "मिटा", "अजनबी", "गैस", "याददाश्त", "ख़ुद", "असली", "खिड़की", "खुली"},
         [("पीली पर्ची", "Hook", 330, .15, ""), ("ये रील उसे भेजो", "Card", 480, .35, ""), ("जिसके घर गैस गीज़र है", "Card", 580, .35, ""), ("किसी की जान बच सकती है", "Card", 1510, .9, r"\c&H0030C8FF&")], hook_end=2.4, cap_y=1480)
     ev = [(0, boom(1.6, 42), .5)] + [(.10 + .17 * i, paper(), .7) for i in range(8)] + [(P("one", 1) - .1, paper(), .9), (P("two", 1) - .05, paper(), .9), (START["cam"] + .5, jingle(), .9), (START["cam"] + 1.5, jingle(), .7), (REC, beep(), .7), (ERASE, boom(2, 38), .9), (ERASE, sting(), .5), (START["post"], keys(BUB - START["post"]), .9), (BUB, beep(), .8), (Q("reply", 0, .22), boom(2, 38), .8)]
     ev += [(P("gas", 1) + .35 + .4 * i, beep(), .6) for i in range(5)] + [(TRUTH, boom(2.4, 34), 1.), (TRUTH + .05, pen(), 1.), (OPENW, cloth(.7), .7), (OPENW + .1, swell(), .6)]
