@@ -319,7 +319,9 @@
     "2026-12-17 18:40: Aman: don't let quality slip and don't get repetitive. PLAYBOOK 'Quality and variety gate' added (score >= 7 on hook/tension/twist/visuals or don't post; variety_log; no new ordinal/number titles until 2027-01-01; rotate rule-giver, setting, twist, format). Fill the '?' fields of variety_log from the episodes when next touched.",
     "2026-12-17 18:40: Chauthi Manzil moved to 24 Dec 17:30 (Metricool 472806541) so ordinal titles don't run 4 days in a row; 19 Dec 17:30 is now 'to prepare' for a fresh, different reel.",
     "2026-12-17 19:10: Metricool budget re-checked in getScheduledPosts: 10 posts published through it 8-16 Dec + 5 pending = 15, so the two new reels make 17 of 20. The stored task prompt still says '20/20 full'; that count was corrected on 2026-12-16 23:55. The slots 20 Dec 20:30 to 22 Dec 20:30 are 5 more reels, but only 3 fit: the last 2 need Meta Business Suite.",
-    "2026-12-17 22:35: Aman chose Manan as the narrator. Code is ready but Sarvam is not connected yet (needs his account + network secret). Reels scheduled 18-24 Dec still have voice A; re-voice the ones not yet out once he approves a real Manan sample."
+    "2026-12-17 22:35: Aman chose Manan as the narrator. Code is ready but Sarvam is not connected yet (needs his account + network secret). Reels scheduled 18-24 Dec still have voice A; re-voice the ones not yet out once he approves a real Manan sample.",
+    "2026-12-17 23:05: 18 Dec reels (Teesri Ghanti, Khaali Jhoola) re-voiced with Manan and swapped in Metricool. IMPORTANT: api.sarvam.ai and its key work ONLY in Claude's 'Default' cloud environment (sessions started at claude.ai/code), NOT in the environment of Aman's chats and of the nightly scheduled task. To voice a story: start a claude.ai/code session on this repo and run HS_VOICE=manan python3 tools/voice_only.py <id> (episodes.json needs 'hold'), push series/<id>/voice, then render anywhere with HS_SAVED=1. Still with voice A: 19, 20 and 24 Dec.",
+    "2026-12-17 23:05: test reel 'farsh' (Farsh Mein Mat Dekhna) is the first 3D reel (tools/farsh_3d.py + tools/farsh3d). Aman has not approved it for posting yet: do not schedule it."
   ],
   "rotation": {
     "rule": "TWO reels a day at 17:30 and 20:30 IST, BOTH original drawn 'house rule' stories (Aman, 2026-12-16 23:13). Follow 'plan' first.",
@@ -420,8 +422,11 @@
         "files_sent": "2026-12-16",
         "sent_as": "3_teesrighanti.mp4",
         "via": "Metricool",
-        "metricool_post_id": 471630176,
-        "metricool_uuid": "-7403260782008385306"
+        "metricool_post_id": 473231780,
+        "metricool_uuid": "-7403260782008385306",
+        "voice": "manan",
+        "old_video_url": null,
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/teesrighanti_p1_hi_manan.mp4"
       },
       {
         "night": "2026-12-18 20:30",
@@ -433,8 +438,11 @@
         "files_sent": "2026-12-16",
         "sent_as": "4_khaalijhoola.mp4",
         "via": "Metricool",
-        "metricool_post_id": 471630188,
-        "metricool_uuid": "-506111295098762960"
+        "metricool_post_id": 473231811,
+        "metricool_uuid": "-506111295098762960",
+        "voice": "manan",
+        "old_video_url": null,
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/khaalijhoola_p1_hi_manan.mp4"
       },
       {
         "night": "2026-12-19 17:30",
@@ -535,7 +543,7 @@
     ]
   },
   "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
-  "voice": "manan (Sarvam Bulbul v4 Flash, manan_hi_conversational; chosen by Aman 2026-12-17). Until the Sarvam key is set up, flat_kit falls back to indic_male (आवाज़ A) with a warning.",
+  "voice": "manan (Sarvam Bulbul v4 Flash, manan_hi_conversational; chosen by Aman 2026-12-17)",
   "limit_notified": "2026-12",
   "networks": [
     "instagram"
