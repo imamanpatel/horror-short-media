@@ -1,0 +1,82 @@
+{
+ "series_id": "farsh",
+ "series_title_hi": "फ़र्श में मत देखना",
+ "series_title_en": "Do Not Look Into the Floor",
+ "total_parts": 1,
+ "format": "original fiction, first 3D reel (own C++ renderer in tools/farsh3d; look inspired by petergpt/cpp-3d-styles, MIT)",
+ "renderer": "tools/farsh_3d.py",
+ "voice": "manan",
+ "status": "test: do not schedule until Aman approves",
+ "hold": {
+  "hook": 0.6,
+  "rule": 0.5,
+  "alone": 0.5,
+  "shine": 0.9,
+  "up": 0.7,
+  "down": 0.6,
+  "pretend": 0.4,
+  "closer": 0.5,
+  "behind": 0.8,
+  "whisper": 0.8,
+  "no": 0.9,
+  "end": 2.6
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "पोंछा लगाते वक़्त फ़र्श में मत देखना 🧹 | Andhera Files",
+   "cover_hi": "फ़र्श में\nमत देखना",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "पोंछा लगाते वक़्त… फ़र्श में मत देखना।"
+    },
+    {
+     "id": "rule",
+     "hi": "पुराने होटल में, ये मेरी पहली रात थी। मैनेजर ने बस इतना कहा। {m:गीले फ़र्श में जो भी दिखे… उसे पता मत चलने देना, कि तुमने देख लिया।}"
+    },
+    {
+     "id": "alone",
+     "hi": "रात के दो बजे। लंबा गलियारा। और मैं… बिल्कुल अकेला।"
+    },
+    {
+     "id": "shine",
+     "hi": "फ़र्श चमकने लगा। उसमें लाइटें दिखीं। दरवाज़े दिखे। और फिर… दो पैर।"
+    },
+    {
+     "id": "up",
+     "hi": "मैंने झट से ऊपर देखा। सामने… कोई नहीं था।"
+    },
+    {
+     "id": "down",
+     "hi": "फिर नीचे देखा। वो वहीं खड़ी थी। और मुझे ही देख रही थी।"
+    },
+    {
+     "id": "pretend",
+     "hi": "मैं डर गया। पर सिर झुकाकर… पोंछा लगाता रहा। जैसे कुछ देखा ही नहीं।"
+    },
+    {
+     "id": "closer",
+     "hi": "पोंछा एक बार चला… वो एक क़दम पास आई। फिर एक और क़दम। फिर एक और।"
+    },
+    {
+     "id": "behind",
+     "hi": "और फिर… वो ठीक मेरे पीछे आकर रुक गई।"
+    },
+    {
+     "id": "whisper",
+     "hi": "मेरे कान में, एक ठंडी आवाज़ आई। {f:तुमने मुझे देख लिया… ना?}"
+    },
+    {
+     "id": "no",
+     "hi": "मैंने काँपते हुए कहा। नहीं।"
+    },
+    {
+     "id": "end",
+     "hi": "वो मुस्कुराई। {f:तो फिर… जवाब किसको दिया?}"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}
