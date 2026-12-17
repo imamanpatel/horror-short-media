@@ -7,7 +7,8 @@ CAST = {  # skin, dark skin, hair, clothes, trim
     "boy": ("#a8703f", "#64391c", "#17100d", "#c98a1e", "#8a5a10"), "girl": ("#b07a4a", "#6b4022", "#17100d", "#8c4a9c", "#5f2d6c"),
     "maa": ("#9b6240", "#5f361e", "#120b08", "#a7324a", "#e0a83a"), "papa": ("#8d5732", "#532f18", "#16100d", "#3f6d8c", "#274a63"),
     "dadi": ("#9b6a44", "#5f3a22", "#cfcbc2", "#1f6a58", "#e6c25a"), "nana": ("#94603a", "#57341c", "#d4d0c8", "#d9cfb4", "#a89a78"),
-    "it": ("#93a69a", "#4c5d55", "#060808", "#39463f", "#1f2a25"), "guard": ("#7d4b2d", "#472712", "#14100d", "#4d6148", "#2e3c2b")}
+    "it": ("#93a69a", "#4c5d55", "#060808", "#39463f", "#1f2a25"), "guard": ("#7d4b2d", "#472712", "#14100d", "#4d6148", "#2e3c2b"),
+    "chhotu": ("#b07a4a", "#6b4022", "#17100d", "#4f8f4a", "#2f5f2c")}
 
 
 def face(c, who="boy", eyes=1., look=0., lookv=0., mouth="flat", t=0., ghost=False, brow=0.):
@@ -21,7 +22,7 @@ def face(c, who="boy", eyes=1., look=0., lookv=0., mouth="flat", t=0., ghost=Fal
         for i in range(13): x = -168 + i * 28; c.move_to(x, -20); c.curve_to(x - 16, 180, x + 14, 300, x + 10 * math.sin(i * 2.3), 440 + 60 * (i % 3)); c.set_line_cap(R); stroke(c, hair, 34)
     c.move_to(-146, -50); c.curve_to(-152, 90, -98, 190, 0, 194); c.curve_to(98, 190, 152, 90, 146, -50); c.curve_to(138, -178, -138, -178, -146, -50); fill(c, skin)
     for s in (-1, 1): ell(c, s * 84, 74, 30, 20); fill(c, "#6d8077" if g else "#c25b3a", .28)
-    if who in ("boy",):
+    if who in ("boy", "chhotu"):
         c.move_to(-160, 6); c.curve_to(-182, -150, -108, -222, 0, -220); c.curve_to(112, -222, 180, -146, 160, 6); c.curve_to(150, -40, 138, -76, 112, -92)
         c.line_to(84, -52); c.line_to(52, -100); c.line_to(14, -50); c.line_to(-22, -102); c.line_to(-60, -54); c.line_to(-96, -98); c.curve_to(-136, -70, -150, -36, -160, 6); fill(c, hair)
     elif who in ("papa", "guard"):

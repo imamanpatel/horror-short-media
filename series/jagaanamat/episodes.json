@@ -1,0 +1,64 @@
+{
+ "series_id": "jagaanamat",
+ "series_title_hi": "उसे जगाना मत",
+ "series_title_en": "Do Not Wake Him",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel (train, time loop: the last line is the first line)",
+ "renderer": "tools/jagaanamat_anim.py",
+ "voice": "indic_male",
+ "ghost_voice": "indic_female",
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "मेरी सीट पर कौन सो रहा है? 🚆 | Andhera Files",
+   "cover_hi": "उसे\nजगाना मत",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "सर… मेरी सीट पर कोई सो रहा है।"
+    },
+    {
+     "id": "tt",
+     "hi": "रात की आख़िरी ट्रेन थी। टीटी ने उसे देखा… और धीरे से बोला… {m:उसे जगाना मत। सुबह से पहले… ख़ुद उतर जाएगा।}"
+    },
+    {
+     "id": "alone",
+     "hi": "मैं सामने वाली सीट पर लेट गया। पूरे डिब्बे में… बस हम दो थे।"
+    },
+    {
+     "id": "breath",
+     "hi": "फिर मैंने ग़ौर किया। चादर हिल नहीं रही थी। वो… साँस नहीं ले रहा था।"
+    },
+    {
+     "id": "stop",
+     "hi": "रात तीन बजे, ट्रेन रुक गई। मुझे लगा, अब वो उतरेगा। पर उसने बस… करवट बदली।"
+    },
+    {
+     "id": "watch",
+     "hi": "उसका हाथ बाहर लटक गया। कलाई पर वही घड़ी थी… जो मैंने पहनी थी।"
+    },
+    {
+     "id": "lift",
+     "hi": "मैंने चादर खींच दी।"
+    },
+    {
+     "id": "me",
+     "hi": "चादर के नीचे… मैं ही लेटा था।"
+    },
+    {
+     "id": "open",
+     "hi": "उसने आँखें खोलीं। और सब सफ़ेद हो गया।"
+    },
+    {
+     "id": "stuck",
+     "hi": "अब मैं लेटा हूँ। मेरे चेहरे पर चादर है। और मैं… हिल नहीं सकता।"
+    },
+    {
+     "id": "end",
+     "hi": "बाहर से मेरी ही आवाज़ आ रही है। सर… मेरी सीट पर कोई सो रहा है। {m:उसे जगाना मत।}"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}
