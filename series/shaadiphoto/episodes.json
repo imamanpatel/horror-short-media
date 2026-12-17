@@ -1,0 +1,76 @@
+{
+ "series_id": "shaadiphoto",
+ "series_title_hi": "शादी की फ़ोटो",
+ "series_title_en": "The Wedding Photos",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel",
+ "renderer": "tools/shaadiphoto_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.5,
+  "sleep": 0.4,
+  "group": 0.5,
+  "one": 0.5,
+  "two": 0.4,
+  "three": 0.8,
+  "last": 0.8,
+  "call": 0.4,
+  "hall": 0.7,
+  "new": 0.8,
+  "end": 2.6
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "शादी की फ़ोटो में मैं कैसे हूँ? 📸 | Andhera Files",
+   "cover_hi": "ये मैं\nनहीं हूँ",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "मैं शादी से नौ बजे निकल आया था। तो बारह बजे की फ़ोटो में… मैं कैसे हूँ?"
+    },
+    {
+     "id": "sleep",
+     "hi": "तेज़ बुख़ार था। घर आकर मैं सीधा सो गया।"
+    },
+    {
+     "id": "group",
+     "hi": "सुबह ग्रुप में चाची का मैसेज था। {f:बेटा, कल तू कितना नाचा!}"
+    },
+    {
+     "id": "one",
+     "hi": "मैंने फ़ोटो खोली। रात के बारह बजे। सबसे पीछे… मैं खड़ा था।"
+    },
+    {
+     "id": "two",
+     "hi": "अगली फ़ोटो। साढ़े बारह। मैं थोड़ा आगे था।"
+    },
+    {
+     "id": "three",
+     "hi": "एक बजे। और आगे। सब हँस रहे थे। और वो… सीधा मुझे देख रहा था।"
+    },
+    {
+     "id": "last",
+     "hi": "आख़िरी फ़ोटो में कोई और नहीं था। बस… मेरा चेहरा।"
+    },
+    {
+     "id": "call",
+     "hi": "मैंने चाची को फ़ोन किया। ये आख़िरी फ़ोटो किसने खींची?"
+    },
+    {
+     "id": "hall",
+     "hi": "{f:कौन सी फ़ोटो? हॉल तो एक बजे ही बंद हो गया था।}"
+    },
+    {
+     "id": "new",
+     "hi": "तभी ग्रुप में एक नई फ़ोटो आई। उसमें मैं… अपने बिस्तर पर सो रहा था।"
+    },
+    {
+     "id": "end",
+     "hi": "और भेजने वाला नंबर… मेरा ही था।"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

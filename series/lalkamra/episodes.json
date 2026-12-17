@@ -1,0 +1,77 @@
+{
+ "series_id": "lalkamra",
+ "series_title_hi": "लाल कमरा",
+ "series_title_en": "The Red Room",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel",
+ "renderer": "tools/lalkamra_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.5,
+  "new": 0.4,
+  "point": 0.5,
+  "push": 0.5,
+  "red": 0.8,
+  "marks": 0.5,
+  "name": 0.7,
+  "today": 0.9,
+  "same": 0.5,
+  "ask": 0.5,
+  "end": 2.4
+ },
+ "voice_fx": "child",
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "मेरा लाल कमरा कहाँ है? 🚪 | Andhera Files",
+   "cover_hi": "लाल\nकमरा",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "मेरी बेटी ने पूछा… {f:पापा, मेरा लाल कमरा कहाँ है?}"
+    },
+    {
+     "id": "new",
+     "hi": "हम इस घर में आज ही आए थे। और यहाँ… कोई लाल कमरा नहीं था।"
+    },
+    {
+     "id": "point",
+     "hi": "उसने अलमारी की तरफ़ उँगली उठाई। {f:वो इसके पीछे है।}"
+    },
+    {
+     "id": "push",
+     "hi": "मैंने अलमारी हटाई। पीछे सिर्फ़ दीवार थी। मैंने खटखटाया… वो खोखली थी।"
+    },
+    {
+     "id": "red",
+     "hi": "दीवार टूटी। अंदर एक छोटा सा कमरा था। पूरा… लाल।"
+    },
+    {
+     "id": "marks",
+     "hi": "दीवार पर लाइनें बनी थीं। किसी बच्ची की लंबाई। हर साल की।"
+    },
+    {
+     "id": "name",
+     "hi": "और हर लाइन के आगे… मेरी बेटी का नाम लिखा था।"
+    },
+    {
+     "id": "today",
+     "hi": "सबसे ऊपर वाली लाइन पर… आज की तारीख़ थी।"
+    },
+    {
+     "id": "same",
+     "hi": "मैंने उसे वहाँ खड़ा किया। लंबाई… बिल्कुल बराबर।"
+    },
+    {
+     "id": "ask",
+     "hi": "मैंने पूछा। इसके ऊपर कोई लाइन क्यों नहीं है?"
+    },
+    {
+     "id": "end",
+     "hi": "वो मुस्कुराई। {f:क्योंकि पापा… आज के बाद, मैं कभी बड़ी नहीं होती।}"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

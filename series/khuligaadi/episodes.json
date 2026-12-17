@@ -1,0 +1,71 @@
+{
+ "series_id": "khuligaadi",
+ "series_title_hi": "खुली गाड़ी",
+ "series_title_en": "The Open Car",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel",
+ "renderer": "tools/khuligaadi_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.4,
+  "open": 0.6,
+  "call": 0.6,
+  "phone": 0.8,
+  "run": 0.4,
+  "breath": 0.7,
+  "man": 0.5,
+  "say": 0.5,
+  "why": 0.5,
+  "end": 2.8
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "रात एक बजे सड़क पर खुली गाड़ी 🚗 | Andhera Files",
+   "cover_hi": "गाड़ी\nमत रोकना",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "रात के एक बजे… सड़क के बीच एक गाड़ी खड़ी थी।"
+    },
+    {
+     "id": "open",
+     "hi": "इंजन चालू। दरवाज़ा खुला। और अंदर… कोई नहीं।"
+    },
+    {
+     "id": "call",
+     "hi": "मैं मदद के लिए उतरा। आवाज़ लगाई। जंगल से… कोई जवाब नहीं आया।"
+    },
+    {
+     "id": "phone",
+     "hi": "सीट पर एक फ़ोन पड़ा था। उस पर एक मैसेज लिखा था… {m:अपनी गाड़ी से मत उतरना।}"
+    },
+    {
+     "id": "run",
+     "hi": "मैं भागकर अपनी गाड़ी में बैठा। दरवाज़े लॉक किए। और तेज़ी से निकल गया।"
+    },
+    {
+     "id": "breath",
+     "hi": "तभी पिछली सीट से… किसी के साँस लेने की आवाज़ आई।"
+    },
+    {
+     "id": "man",
+     "hi": "एक आदमी सीट के नीचे छुपा था। डर से काँपता हुआ।"
+    },
+    {
+     "id": "say",
+     "hi": "वो फुसफुसाया… {m:वो मेरी गाड़ी थी। कुछ भी हो… गाड़ी मत रोकना।}"
+    },
+    {
+     "id": "why",
+     "hi": "मैंने पूछा। क्यों?"
+    },
+    {
+     "id": "end",
+     "hi": "उसने उँगली उठाई। {m:क्योंकि वो… तुम्हारे बगल में बैठी है।}"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

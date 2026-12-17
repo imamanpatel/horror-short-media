@@ -1,0 +1,71 @@
+{
+ "series_id": "peeliparchi",
+ "series_title_hi": "पीली पर्ची",
+ "series_title_en": "The Yellow Notes",
+ "total_parts": 1,
+ "format": "retelling in our own words of the well-known 2015 'post-it notes' internet post (carbon monoxide), flat-drawn",
+ "renderer": "tools/peeliparchi_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.4,
+  "one": 0.4,
+  "two": 0.5,
+  "cam": 0.4,
+  "gone": 0.7,
+  "post": 0.4,
+  "reply": 0.7,
+  "gas": 0.5,
+  "truth": 1.2,
+  "end": 1.0
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "मेरे घर में ये पर्चियाँ कौन लिख रहा है? 🟨 | Andhera Files",
+   "cover_hi": "पीली\nपर्ची",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "मैं अकेला रहता हूँ। तो फिर… ये पर्चियाँ कौन लिख रहा है?"
+    },
+    {
+     "id": "one",
+     "hi": "पहली पर्ची मेज़ पर मिली। लिखा था… दूध लाना मत भूलना।"
+    },
+    {
+     "id": "two",
+     "hi": "अगली पर्ची दरवाज़े पर थी। अपने काग़ज़ संभालकर रखो। ये बात मैंने किसी को बताई ही नहीं थी।"
+    },
+    {
+     "id": "cam",
+     "hi": "मुझे लगा, मकान मालिक चुपके से अंदर आता है। मैंने कैमरा लगा दिया।"
+    },
+    {
+     "id": "gone",
+     "hi": "सुबह देखा। रिकॉर्डिंग… किसी ने मिटा दी थी।"
+    },
+    {
+     "id": "post",
+     "hi": "डरकर मैंने इंटरनेट पर सब कुछ लिख दिया। एक अजनबी का जवाब आया।"
+    },
+    {
+     "id": "reply",
+     "hi": "{m:अपने कमरे में ज़हरीली गैस की जाँच करो। अभी।}"
+    },
+    {
+     "id": "gas",
+     "hi": "जाँच हुई। कमरे में सच में गैस भरी थी। न रंग… न गंध। और वो धीरे धीरे, याददाश्त छीन रही थी।"
+    },
+    {
+     "id": "truth",
+     "hi": "वो सारी पर्चियाँ… मैंने ख़ुद लिखी थीं।"
+    },
+    {
+     "id": "end",
+     "hi": "ये इंटरनेट की एक असली पोस्ट है। सर्दियों में गैस गीज़र चलाओ… तो खिड़की खुली रखना।"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

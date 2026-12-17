@@ -18,6 +18,13 @@ def setup(series, hold):
     CACHE = f"/tmp/flat_{series}"; os.makedirs(CACHE, exist_ok=True)
     DATA = json.load(open(os.path.join(HERE, "series", series, "episodes.json"), encoding="utf-8"))
     SC = DATA["parts"][0]["scenes"]; IDS = [x["id"] for x in SC]; HOLD = hold
+    if DATA.get("voice_fx") == "child":  # {f:} lines are a little girl: the same voice, pitched up, dry
+        global VOICE_FX, VOICE_TAG
+        def child(x, pitch, default):
+            if pitch < .8: return default(x, pitch)
+            sf.write(f"{CACHE}/_c.wav", x, SR); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{CACHE}/_c.wav", "-af", "rubberband=pitch=1.26:formant=shifted:tempo=1.06", f"{CACHE}/_d.wav"], check=True)
+            return audio_fx.reverb(sf.read(f"{CACHE}/_d.wav", dtype="float32")[0], .8, .2, .10, seed=5)[:int(len(x) / 1.06) + int(.2 * SR)]
+        VOICE_FX, VOICE_TAG = child, "child1"
     START, CUE, END, TOTAL = narration()
     return IDS, START, CUE, END, TOTAL
 
