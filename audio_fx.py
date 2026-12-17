@@ -80,6 +80,40 @@ def ghostify(x, pitch=0.88):
 
 
 # ---------------------------------------------------------------- speech
+def _scene_takes(tts, phrases, voice, speed):
+    """Natural delivery: the narrator reads all his neighbouring phrases of a scene in ONE take, and the take is cut at its own
+    pauses. Returns {phrase index: samples}; a run whose pauses don't match the text is left out, so it is voiced phrase by phrase."""
+    out, i = {}, 0
+    while i < len(phrases):
+        j = i
+        while j < len(phrases) and not phrases[j][1]: j += 1
+        if j - i >= 2:
+            tx = [re.sub(r"\s*…\s*", ", ", p[0].strip(" …,")) for p in phrases[i:j]]
+            full = " ".join(x if re.search(r"[।?!]$", x) else x + "," for x in tx)
+            w, _ = tts.create(full, voice=voice, speed=speed)
+            e = np.sqrt(np.convolve(w.astype(np.float64) ** 2, np.ones(480) / 480, mode="same")); q = e < 0.035 * np.percentile(e, 95)
+            d = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0])); runs = [(a, b) for a, b in zip(d[::2], d[1::2]) if b - a > 0.07 * SR and a > 0.15 * SR and b < len(w) - 0.1 * SR]
+            n = np.cumsum([max(len(x), 4) for x in tx]); want = n[:-1] / n[-1] * len(w); m = len(want); tol = 0.16 * len(w) + 0.15 * SR
+            best = {(-1, -1): (0.0, [])}  # choose one pause per phrase end: near the expected place, the longer the better
+            for k in range(m):
+                new = {}
+                for (pk, pr), (c, path) in best.items():
+                    for r in range(pr + 1, len(runs)):
+                        mid = sum(runs[r]) / 2
+                        if abs(mid - want[k]) > tol: continue
+                        cost = c + abs(mid - want[k]) / SR - 2.2 * min((runs[r][1] - runs[r][0]) / SR, 0.5)
+                        if (k, r) not in new or cost < new[(k, r)][0]: new[(k, r)] = (cost, path + [r])
+                best = new
+            if best:
+                cut = [runs[r] for r in min(best.values(), key=lambda v: v[0])[1]]
+                st = [0] + [b for a, b in cut]; en = [a for a, b in cut] + [len(w)]
+                for x, (a, b) in enumerate(zip(st, en)): out[i + x] = w[max(a - 480, 0): min(b + 960, len(w))].astype(np.float32)
+                print(f"  one take, {j - i} phrases", flush=True)
+            else: print("  pauses unclear, phrase by phrase:", full[:50], flush=True)
+        i = max(j, i) + 1
+    return out
+
+
 CAST_VOICES = {"indic": ("indic_male", "indic_female"), "manan": ("ratan_hi_documentary", "simran_hi_narration")}  # {m:} and {f:} lines
 
 
@@ -91,13 +125,16 @@ def speak(kokoro, scenes_text, voice, speed, lang, ghost_voice="hf_beta", lead=0
     for si, text in enumerate(scenes_text):
         phrases = split_phrases(text)
         scene_t0, ph_t = t, []
+        ready = _scene_takes(kokoro, phrases, voice, speed) if voice == "manan" else {}
         for pi, (p, ghost, pause) in enumerate(phrases):
             clean = p.replace("…", ",").replace("।", ".").strip(" ,")
             last_of_last = si == len(scenes_text) - 1 and pi == len(phrases) - 1
             sp = speed * (0.93 if last_of_last else 1.0)
             m, f = CAST_VOICES.get(voice.split("_")[0], ("hm_omega", "hf_beta"))
             v = {"m": m, "f": f, True: ghost_voice}.get(ghost, voice)
-            s, _ = kokoro.create(clean, voice=v, speed=sp * (0.85 if ghost else 1.0), lang=lang)
+            s = ready.get(pi)
+            if s is None:
+                s, _ = kokoro.create(clean, voice=v, speed=sp * (0.85 if ghost else 1.0), lang=lang)
             s = s.astype(np.float32)
             if ghost:
                 gap = np.zeros(int(0.2 * SR), np.float32)

@@ -1,60 +1,72 @@
 {
-  "series_id": "teesrighanti",
-  "series_title_hi": "तीसरी घंटी",
-  "series_title_en": "The Third Bell",
-  "total_parts": 1,
-  "format": "original fiction, flat-drawn animated reel (one odd house rule)",
-  "renderer": "tools/teesrighanti_anim.py",
-  "voice": "indic_male",
-  "ghost_voice": "indic_female",
-  "parts": [
+ "series_id": "teesrighanti",
+ "series_title_hi": "तीसरी घंटी",
+ "series_title_en": "The Third Bell",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel (one odd house rule)",
+ "renderer": "tools/teesrighanti_anim.py",
+ "voice": "indic_male",
+ "ghost_voice": "indic_female",
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "तीसरी घंटी पर दरवाज़ा मत खोलना 🔔 | Andhera Files",
+   "cover_hi": "तीसरी\nघंटी",
+   "scenes": [
     {
-      "part": 1,
-      "title_hi": "तीसरी घंटी पर दरवाज़ा मत खोलना 🔔 | Andhera Files",
-      "cover_hi": "तीसरी\nघंटी",
-      "scenes": [
-        {
-          "id": "hook",
-          "hi": "रात को तीसरी घंटी बजे… तो दरवाज़ा मत खोलना।"
-        },
-        {
-          "id": "dadi",
-          "hi": "दादी हमेशा कहती थीं… {f:इंसान दो बार बजाता है। तीसरी बार… इंसान नहीं बजाता।}"
-        },
-        {
-          "id": "one",
-          "hi": "उस रात मैं घर पर अकेला था। पहली घंटी बजी। मैंने दरवाज़ा खोला… बाहर कोई नहीं था।"
-        },
-        {
-          "id": "two",
-          "hi": "दूसरी घंटी। फिर कोई नहीं।"
-        },
-        {
-          "id": "three",
-          "hi": "और फिर बजी… तीसरी।"
-        },
-        {
-          "id": "peep",
-          "hi": "मैंने छेद से झाँका। बाहर पापा खड़े थे। डर से काँपते हुए।"
-        },
-        {
-          "id": "papa",
-          "hi": "वो चिल्लाए… {m:बेटा, बाहर भाग! पहली दो बार… घंटी मैंने नहीं बजाई थी।}"
-        },
-        {
-          "id": "floor",
-          "hi": "मैंने नीचे देखा। गीले पैरों के निशान… बाहर से अंदर आ रहे थे।"
-        },
-        {
-          "id": "behind",
-          "hi": "और ठीक मेरे पीछे… रुक गए थे।"
-        },
-        {
-          "id": "last",
-          "hi": "फिर मेरे कान में, दादी की आवाज़ आई… {f:मैंने कहा था ना… तीसरी पर मत खोलना।}"
-        }
-      ]
+     "id": "hook",
+     "hi": "रात को तीसरी घंटी बजे… तो दरवाज़ा मत खोलना।"
+    },
+    {
+     "id": "dadi",
+     "hi": "दादी हमेशा कहती थीं… {f:इंसान दो बार बजाता है। तीसरी बार… इंसान नहीं बजाता।}"
+    },
+    {
+     "id": "one",
+     "hi": "उस रात मैं घर पर अकेला था। पहली घंटी बजी। मैंने दरवाज़ा खोला… बाहर कोई नहीं था।"
+    },
+    {
+     "id": "two",
+     "hi": "दूसरी घंटी। फिर कोई नहीं।"
+    },
+    {
+     "id": "three",
+     "hi": "और फिर बजी… तीसरी।"
+    },
+    {
+     "id": "peep",
+     "hi": "मैंने छेद से झाँका। बाहर पापा खड़े थे। डर से काँपते हुए।"
+    },
+    {
+     "id": "papa",
+     "hi": "वो चिल्लाए… {m:बेटा, बाहर भाग! पहली दो बार… घंटी मैंने नहीं बजाई थी।}"
+    },
+    {
+     "id": "floor",
+     "hi": "मैंने नीचे देखा। गीले पैरों के निशान… बाहर से अंदर आ रहे थे।"
+    },
+    {
+     "id": "behind",
+     "hi": "और ठीक मेरे पीछे… रुक गए थे।"
+    },
+    {
+     "id": "last",
+     "hi": "फिर मेरे कान में, दादी की आवाज़ आई… {f:मैंने कहा था ना… तीसरी पर मत खोलना।}"
     }
-  ],
-  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+ "hold": {
+  "hook": 0.5,
+  "dadi": 0.2,
+  "one": 0.5,
+  "two": 0.4,
+  "three": 0.7,
+  "peep": 0.3,
+  "papa": 0.3,
+  "floor": 0.5,
+  "behind": 0.9,
+  "last": 2.3
+ }
 }
