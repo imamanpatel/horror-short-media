@@ -161,5 +161,17 @@
       "title": "The Dybbuk Box",
       "status": "todo"
     }
+  ],
+  "originals": [
+    {
+      "id": "jagaanamat",
+      "title": "उसे जगाना मत - someone is asleep in my seat (night train)",
+      "status": "scheduled 2026-12-19 17:30"
+    },
+    {
+      "id": "kuenkiawaaz",
+      "title": "कुएं की आवाज़ - the well that keeps your voice",
+      "status": "scheduled 2026-12-20 17:30"
+    }
   ]
 }

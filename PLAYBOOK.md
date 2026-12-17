@@ -201,3 +201,10 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 - About every 5th reel, break the format: POV ("तुम…") story, a chat-screen story, a sound-led story, or a short
   real-place story, so the feed never looks the same.
 - Vary palettes (blue night, sodium orange, sickly green, candle red, monochrome grey) and the opening shot.
+
+## Kit additions (2026-12-17)
+- New starting points: tools/jagaanamat_anim.py (train coach, berths from above, cloth over a face, silhouettes through a sheet) and tools/kuenkiawaaz_anim.py
+  (well from inside and from above, day/night field, small running figures, a mouth synced to the narration with loud()).
+- kit.VOICE_FX + kit.VOICE_TAG (set before kit.setup) give a reel its own {f:}/{m:} voices: child = pitched up, well = the narrator's own voice with echo.
+  Keep echo light (first repeat >= 0.35 s, gain <= 0.2), or the words become unclear.
+- Used now: sleeper under a sheet / train / time loop; echo / well / narrator's voice was the stolen one.

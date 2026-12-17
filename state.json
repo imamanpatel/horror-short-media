@@ -242,6 +242,44 @@
       "time": "20:40 IST",
       "duration_s": 66.6,
       "note": "First drawn 'house rule' story."
+    },
+    {
+      "date": "2026-12-17",
+      "series": "jagaanamat",
+      "part": 1,
+      "via": "Metricool (scheduled task run 2026-12-17 evening)",
+      "scheduled": [
+        "2026-12-19 17:30 IST Instagram Reel, with cover"
+      ],
+      "metricool_post_id": 472853630,
+      "duration_s": 63.8,
+      "scores": {
+        "hook": 8,
+        "tension": 9,
+        "twist": 9,
+        "visuals": 8
+      },
+      "why": "Breaks the home/ordinal run: train setting, TT as rule-giver, no number in the title; a loop ending should drive replays.",
+      "note": "Pronunciation checked with a Hindi speech recogniser, not by ear."
+    },
+    {
+      "date": "2026-12-17",
+      "series": "kuenkiawaaz",
+      "part": 1,
+      "via": "Metricool (scheduled task run 2026-12-17 evening)",
+      "scheduled": [
+        "2026-12-20 17:30 IST Instagram Reel, with cover"
+      ],
+      "metricool_post_id": 472853704,
+      "duration_s": 64.0,
+      "scores": {
+        "hook": 9,
+        "tension": 8,
+        "twist": 9,
+        "visuals": 8
+      },
+      "why": "Sound-led format break; opens in daylight; the question 'whose voice is this?' is made for comments.",
+      "note": "The AI voice says कुएँ a little unclearly; 'कुएं' was the clearest spelling. The caption shows the word."
     }
   ],
   "publisher": "metricool",
@@ -279,7 +317,8 @@
     "2026-12-16 23:55: Aman wants these reels scheduled in Meta Business Suite, NOT Metricool. The six Metricool copies (metricool_draft_uuid in the plan) are drafts and must stay off. Metricool's planner itself shows '10 out of your 20 available posts' used in December, so the earlier '20/20' count was wrong (a post to two networks counts once).",
     "2026-12-17 00:05 (replaces the 23:55 note): Aman chose Meta for Paanchvi Parchhai (17 Dec 17:30) and Metricool for the other five (17 Dec 20:30 to 19 Dec 20:30), two reels a day. All six are scheduled. In Metricool only the copies of Paanchvi Parchhai, Dow Hill P3 and Chauthi Chappal are drafts and must stay off. Metricool will show 15 of 20 used for December after these.",
     "2026-12-17 18:40: Aman: don't let quality slip and don't get repetitive. PLAYBOOK 'Quality and variety gate' added (score >= 7 on hook/tension/twist/visuals or don't post; variety_log; no new ordinal/number titles until 2027-01-01; rotate rule-giver, setting, twist, format). Fill the '?' fields of variety_log from the episodes when next touched.",
-    "2026-12-17 18:40: Chauthi Manzil moved to 24 Dec 17:30 (Metricool 472806541) so ordinal titles don't run 4 days in a row; 19 Dec 17:30 is now 'to prepare' for a fresh, different reel."
+    "2026-12-17 18:40: Chauthi Manzil moved to 24 Dec 17:30 (Metricool 472806541) so ordinal titles don't run 4 days in a row; 19 Dec 17:30 is now 'to prepare' for a fresh, different reel.",
+    "2026-12-17 19:10: Metricool budget re-checked in getScheduledPosts: 10 posts published through it 8-16 Dec + 5 pending = 15, so the two new reels make 17 of 20. The stored task prompt still says '20/20 full'; that count was corrected on 2026-12-16 23:55. The slots 20 Dec 20:30 to 22 Dec 20:30 are 5 more reels, but only 3 fit: the last 2 need Meta Business Suite."
   ],
   "rotation": {
     "rule": "TWO reels a day at 17:30 and 20:30 IST, BOTH original drawn 'house rule' stories (Aman, 2026-12-16 23:13). Follow 'plan' first.",
@@ -398,9 +437,17 @@
       },
       {
         "night": "2026-12-19 17:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "PRIORITY for tonight's run. Must break the pattern: NOT an ordinal/number title, NOT a door/house-entrance setting, rule-giver not नानी/दादी, ideally outside the home (hostel, train, hospital, school, highway)."
+        "series": "jagaanamat",
+        "part": 1,
+        "status": "scheduled",
+        "caption": "रात की आख़िरी ट्रेन… और मेरी सीट पर कोई सो रहा था 🚆\nटीटी ने बस इतना कहा… उसे जगाना मत।\n\nआप होते तो चादर हटाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+        "note": "Original drawn story. Night train, TT gives the rule, time loop (last line = first line).",
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/renders/jagaanamat_p1_hi.mp4",
+        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/jagaanamat_p1_hi.jpg",
+        "via": "Metricool",
+        "metricool_post_id": 472853630,
+        "metricool_uuid": "-7637225763824776219",
+        "files_sent": "2026-12-17"
       },
       {
         "night": "2026-12-19 20:30",
@@ -417,9 +464,17 @@
       },
       {
         "night": "2026-12-20 17:30",
-        "series": "next drawn",
-        "status": "to prepare",
-        "note": "New original drawn 'house rule' story (both slots are drawn stories now)."
+        "series": "kuenkiawaaz",
+        "part": 1,
+        "status": "scheduled",
+        "caption": "मैंने कुएं में पूछा… कोई है?\nऔर कुएं ने जवाब दे दिया 🕳️\n\nआख़िर तक सुनना… ये आवाज़ किसकी है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+        "note": "Original drawn story. Village well, little brother gives the rule, sound-led; the narrator's voice is the twist.",
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/renders/kuenkiawaaz_p1_hi.mp4",
+        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/kuenkiawaaz_p1_hi.jpg",
+        "via": "Metricool",
+        "metricool_post_id": 472853704,
+        "metricool_uuid": "859846522418054444",
+        "files_sent": "2026-12-17"
       },
       {
         "night": "2026-12-20 20:30",
@@ -438,6 +493,18 @@
         "series": "next drawn",
         "status": "to prepare",
         "note": "New original drawn 'house rule' story (both slots are drawn stories now)."
+      },
+      {
+        "night": "2026-12-22 17:30",
+        "series": "next drawn",
+        "status": "to prepare",
+        "note": "New original drawn story. Train and well are used now; try hospital night shift, school, highway dhaba, wedding or hill homestay. Not a time loop or narrator-voice twist."
+      },
+      {
+        "night": "2026-12-22 20:30",
+        "series": "next drawn",
+        "status": "to prepare",
+        "note": "New original drawn story. Train and well are used now; try hospital night shift, school, highway dhaba, wedding or hill homestay. Not a time loop or narrator-voice twist."
       },
       {
         "night": "2026-12-24 17:30",
@@ -476,8 +543,8 @@
     "rule": "20 published posts per calendar month per brand; Metricool's own planner counts a post once even if it goes to two networks",
     "2026-12": {
       "used": 10,
-      "scheduled": 5,
-      "note": "10 used as shown in Metricool's planner on 2026-12-16; 5 more scheduled 17-19 Dec, so 5 remain"
+      "scheduled": 7,
+      "note": "10 published 8-16 Dec + 7 scheduled (17-24 Dec) = 17 of 20, so 3 remain"
     }
   },
   "variety_log": [
@@ -489,7 +556,7 @@
       "twist_type": "extra member in the house",
       "hook_pattern": "count mismatch (3 people, 4 pairs)",
       "title_pattern": "ordinal",
-      "palette": "?"
+      "palette": "lantern orange / teal night"
     },
     {
       "id": "aainekichadar",
@@ -504,52 +571,72 @@
     {
       "id": "paanchviparchhai",
       "premise_object": "shadow",
-      "rule_giver": "family rule",
+      "rule_giver": "नाना",
       "setting": "room, candle",
       "twist_type": "extra presence",
       "hook_pattern": "count mismatch (4 people, 5 shadows)",
       "title_pattern": "ordinal",
-      "palette": "?"
+      "palette": "candle orange"
     },
     {
       "id": "teesrighanti",
       "premise_object": "doorbell",
       "rule_giver": "दादी",
       "setting": "front door",
-      "twist_type": "?",
+      "twist_type": "rule-giver was the ghost",
       "hook_pattern": "don't open on the 3rd",
       "title_pattern": "ordinal",
-      "palette": "?"
+      "palette": "rainy teal"
     },
     {
       "id": "khaalijhoola",
       "premise_object": "swing",
-      "rule_giver": "?",
+      "rule_giver": "बाबा",
       "setting": "courtyard",
-      "twist_type": "it stops, and that is worse",
-      "hook_pattern": "?",
+      "twist_type": "even the ghost is hiding",
+      "hook_pattern": "the swing moves by itself",
       "title_pattern": "object",
       "palette": "?"
     },
     {
       "id": "chauthimanzil",
       "premise_object": "floor/lift",
-      "rule_giver": "?",
+      "rule_giver": "गार्ड",
       "setting": "building",
-      "twist_type": "?",
-      "hook_pattern": "?",
+      "twist_type": "wrong floor after all",
+      "hook_pattern": "missing lift button",
       "title_pattern": "ordinal",
-      "palette": "?"
+      "palette": "steel grey / warm yellow"
     },
     {
       "id": "tedhitasveer",
       "premise_object": "photo frame",
-      "rule_giver": "?",
+      "rule_giver": "दादी",
       "setting": "home wall",
-      "twist_type": "?",
-      "hook_pattern": "?",
+      "twist_type": "दादी locked in the photo",
+      "hook_pattern": "photo is always crooked",
       "title_pattern": "object",
       "palette": "?"
+    },
+    {
+      "id": "jagaanamat",
+      "premise_object": "sleeper under a white sheet",
+      "rule_giver": "TT (ticket checker)",
+      "setting": "night train",
+      "twist_type": "time loop",
+      "hook_pattern": "someone is asleep in my seat",
+      "title_pattern": "command",
+      "palette": "sickly green + white"
+    },
+    {
+      "id": "kuenkiawaaz",
+      "premise_object": "echo / voice in a well",
+      "rule_giver": "little brother",
+      "setting": "village well and field",
+      "twist_type": "viewer pulled in (the narrator's voice is the stolen one)",
+      "hook_pattern": "I asked, it answered",
+      "title_pattern": "object + sound",
+      "palette": "mustard day / violet night"
     }
   ]
 }
