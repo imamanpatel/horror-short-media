@@ -1,0 +1,28 @@
+angithi: Sarvam speech-to-text (saarika:v2.5, hi-IN) of voice/raw.wav, cut at scene starts from timing.json, compared word by word with the script.
+Spelling-only differences (nukta, ये/यह, वो/वह, ँ/ं, digits, joined/split words) are ignored. A difference can be the recogniser's mistake, not the voice's: listen before re-recording.
+Differences flagged: 3
+
+[hook, rule, why]  0.1-22.0 s
+  script: उस रात अंगीठी के पास… कोई और भी हाथ सेंक रहा था। होमस्टे के बूढ़े मालिक ने चाबी देकर कहा… रात भर अंगीठी जलती रहे। बुझने मत देना। मैंने पूछा, क्यों? ठंड… सिर्फ़ तुम्हें नहीं लगती।
+  heard:  उस रात अंगीठी के पास कोई और भी हाथ सेंक रहा था। होमस्टे के बूढ़े मालिक ने चाबी देकर कहा, रात भर अंगीठी जलती रहे, बुझने मत देना। मैंने पूछा क्यों? ठंड सिर्फ तुम्हें नहीं लगती।
+  - ok
+
+[two, lazy, teeth, hands]  22.0-44.3 s
+  script: रात दो बजे आँख खुली। आग बुझ चुकी थी। लकड़ियाँ बाहर बर्फ़ में थीं। मैंने सोचा, सुबह देखेंगे। तभी अंधेरे में किसी के दाँत किटकिटाने लगे। मेरे नहीं। राख के पास दो लंबे, नीले हाथ काँप रहे थे… गर्मी ढूँढते हुए।
+  heard:  रात दो बजे आग खुली, आग बुझ चुकी थी। लकड़ियां बाहर बर्फ में थी, मैंने सोचा सुबह देखेंगे। तभी अंधेरे में किसी के दांत किटकिटाने लगे, मेरे नहीं। राख के पास दो लंबे नीले हाथ काँप रहे थे, गर्मी ढूंढते हुए।
+  - wrong: 'आंख' heard as 'आग'
+  - wrong: 'थीं' heard as 'थी'
+
+[turn, quilt, end]  44.3-66.4 s
+  script: फिर वो हाथ मेरी तरफ़ मुड़े। कमरे में गर्मी… अब सिर्फ़ मुझमें बची थी। रज़ाई का कोना उठा… और एक बर्फ़ जैसी साँस मेरी गर्दन पर आई। सुबह मालिक ने राख देखी, और बस इतना बोला… अब वो तुम्हारे साथ ही जाएगा।
+  heard:  फिर वो हाथ मेरी तरफ मुड़े, कमरे में गर्मी अब सिर्फ मुझमें बची थी। रजाई का कोना उठा और एक बर्फ जैसी सांस मेरी गर्दन पर आई। सुबह मालिक ने राख देखी और बस इतना बोला, अब वो तुम्हारे साथ ही जाएगा।
+  - ok
+
+[home]  66.4-74.9 s
+  script: घर आए एक हफ़्ता हो गया… मेरी रज़ाई, अब कभी गरम नहीं होती।
+  heard:  घर आए एक हफ़्ता हो गया, मेरी रज़ाई अब कभी गर्म नहीं होती।
+  - wrong: 'गरम' heard as 'गर्म'
+
+Re-check of the flags:
+- 'रात दो बजे आँख खुली।' (22.0-23.5 s), transcribed on its own from raw.wav -> heard correctly ('आँख'): the recogniser's mistake in the long cut, not the voice.
+- 'थीं' -> 'थी' and 'गरम' -> 'गर्म' are spelling/nasal-ending differences the recogniser makes in every story; not misreads.

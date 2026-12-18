@@ -1,0 +1,23 @@
+khaalibistar: Sarvam speech-to-text (saarika:v2.5, hi-IN) of voice/raw.wav, cut at scene starts from timing.json, compared word by word with the script.
+Spelling-only differences (nukta, ये/यह, वो/वह, ँ/ं, digits, joined/split words) are ignored. A difference can be the recogniser's mistake, not the voice's: listen before re-recording.
+Differences flagged: 2
+
+[hook, duty, note, beep]  0.1-24.4 s
+  script: वो बिस्तर ख़ाली था… फिर भी मॉनिटर पर धड़कन चल रही थी। अस्पताल में मेरी पहली नाइट ड्यूटी थी। कोने वाला बेड… हमेशा ख़ाली रहता था। उसके मॉनिटर पर सिस्टर की एक पर्ची चिपकी थी। इसे कभी बंद मत करना। रात भर वो बजता रहा। बीप। बीप। और बिस्तर पर… कोई नहीं।
+  heard:  वह बिस्तर खाली था, फिर भी मॉनिटर पर धड़कन चल रही थी। अस्पताल में मेरी पहली नाइट ड्यूटी थी, खोने वाला बेड हमेशा खाली रहता था। उसके मॉनिटर पर सिस्टर की एक पर्ची चिपकी थी। इसे कभी बंद मत करना। रात भर वह बचता रहा, बीप बीप और बिस्तर पर कोई नहीं।
+  - wrong: 'कोने' heard as 'खोने'
+  - wrong: 'बजता' heard as 'बचता'
+
+[reach, stop, pulse, file]  24.4-48.7 s
+  script: रात के तीन बजे मैं चिढ़ गया। मैंने स्विच की तरफ़ हाथ बढ़ाया। उंगली छूते ही मेरा दिल रुक गया… और स्क्रीन की लाइन भी। मैंने हाथ खींचा, लाइन फिर चल पड़ी। मेरी नब्ज़… उसी बीप के साथ धड़क रही थी। मैंने उस बेड की फ़ाइल खोली। मरीज़ का नाम… मेरा था।
+  heard:  रात के 3 बजे मैं चिढ़ गया, मैंने स्विच की तरफ़ हाथ बढ़ाया, उंगली छूते ही मेरा दिल रुक गया और स्क्रीन की लाइन भी, मैंने हाथ खींचा, लाइन फिर चल पड़ी, मेरी नब्ज़ उसी बीप के साथ धड़क रही थी, मैंने उस बेड की फ़ाइल खोली, मरीज़ का नाम मेरा था।
+  - ok
+
+[date, end]  48.7-66.2 s
+  script: भर्ती… उसी रात, जब मैं अपनी पहली ड्यूटी के लिए घर से निकला था। सुबह सिस्टर आई। ख़ाली बिस्तर की चादर ठीक की, और धीरे से बोली… डॉक्टर साहब, आज भी ड्यूटी पर आए थे?
+  heard:  भर्ती उसी रात जब मैं अपनी पहली ड्यूटी के लिए घर से निकला था। सुबह सिस्टर आई, खाली बिस्तर की चादर ठीक की और धीरे से बोली, डॉक्टर साहब आज भी ड्यूटी पर आए थे?
+  - ok
+
+Re-check of the two flags, each phrase transcribed on its own from raw.wav (timing.json cues):
+- 'कोने वाला बेड… हमेशा ख़ाली रहता था।' (7.8-10.5 s) -> heard correctly alone ('कोने'): the recogniser's mistake in the long cut, not the voice.
+- 'रात भर वो बजता रहा।' (17.9-19.4 s) -> still heard as 'बचता' alone. Possibly a real soft 'ज' from Manan: listen here before deciding to re-record this phrase.
