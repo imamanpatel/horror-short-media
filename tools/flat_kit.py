@@ -34,6 +34,7 @@ def narration():
     if os.environ.get("HS_SAVED") and os.path.exists(saved + "/timing.json"):  # recorded earlier with tools/voice_only.py
         import shutil
         r = json.load(open(saved + "/timing.json", encoding="utf-8")); shutil.copy(saved + "/voice.wav", f"{CACHE}/voice.wav")
+        if os.path.exists(saved + "/raw.wav"): shutil.copy(saved + "/raw.wav", f"{CACHE}/raw.wav")
         return r["start"], {k: [tuple(x) for x in v] for k, v in r["cue"].items()}, r["end"], r["total"]
     p = f"{CACHE}/narr.pkl"
     tts, voice, ghost = audio_fx.narrator(os.path.join(HERE, "models/indic_hi")); print("narrator:", voice, flush=True)
