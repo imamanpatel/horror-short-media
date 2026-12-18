@@ -280,6 +280,42 @@
       },
       "why": "Sound-led format break; opens in daylight; the question 'whose voice is this?' is made for comments.",
       "note": "The AI voice says कुएँ a little unclearly; 'कुएं' was the clearest spelling. The caption shows the word."
+    },
+    {
+      "date": "2026-12-18",
+      "series": "khaalibistar",
+      "part": 1,
+      "slot": "2026-12-23 17:30",
+      "via": "scheduled task run 2026-12-18 evening",
+      "scheduled": [],
+      "status": "needs Manan recording",
+      "duration_s_estimate": 64,
+      "scores": {
+        "hook": 8,
+        "tension": 8,
+        "twist": 8,
+        "visuals": 8
+      },
+      "why": "Next empty slot in rotation.plan. New setting (hospital), new rule-giver (a note from the senior sister), new twist (narrator is the coma patient); no number title; teal palette after the magenta wedding reel.",
+      "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.9 LUFS."
+    },
+    {
+      "date": "2026-12-18",
+      "series": "angithi",
+      "part": 1,
+      "slot": "2026-12-23 20:30",
+      "via": "scheduled task run 2026-12-18 evening",
+      "scheduled": [],
+      "status": "needs Manan recording",
+      "duration_s_estimate": 67,
+      "scores": {
+        "hook": 8,
+        "tension": 8,
+        "twist": 8,
+        "visuals": 8
+      },
+      "why": "Winter-timed hill-station story; different setting, rule-giver and twist (rule protected the ghost) from the hospital reel the same day; warm-to-cold palette.",
+      "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.6 LUFS."
     }
   ],
   "publisher": "metricool",
@@ -322,7 +358,8 @@
     "2026-12-17 22:35: Aman chose Manan as the narrator. Code is ready but Sarvam is not connected yet (needs his account + network secret). Reels scheduled 18-24 Dec still have voice A; re-voice the ones not yet out once he approves a real Manan sample.",
     "2026-12-17 23:05: 18 Dec reels (Teesri Ghanti, Khaali Jhoola) re-voiced with Manan and swapped in Metricool. IMPORTANT: api.sarvam.ai and its key work ONLY in Claude's 'Default' cloud environment (sessions started at claude.ai/code), NOT in the environment of Aman's chats and of the nightly scheduled task. To voice a story: start a claude.ai/code session on this repo and run HS_VOICE=manan python3 tools/voice_only.py <id> (episodes.json needs 'hold'), push series/<id>/voice, then render anywhere with HS_SAVED=1. Still with voice A: 19, 20 and 24 Dec.",
     "2026-12-18 00:20: farsh, lalkamra, khuligaadi, peeliparchi and shaadiphoto scheduled in Metricool at Aman's request (reels until Tue 22 Dec), all PENDING. The farsh video was sent to him at the same time.",
-    "2026-12-18 09:15: jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil re-voiced with Manan (recorded in the Claude Code session, speech-to-text checked) and swapped into their Metricool posts (new ids, same uuids, covers, captions, times). Every scheduled reel now uses Manan."
+    "2026-12-18 09:15: jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil re-voiced with Manan (recorded in the Claude Code session, speech-to-text checked) and swapped into their Metricool posts (new ids, same uuids, covers, captions, times). Every scheduled reel now uses Manan.",
+    "2026-12-18 evening: khaalibistar (23 Dec 17:30) and angithi (23 Dec 20:30) written and drawn, covers made; both need a Manan recording (Sarvam blocked in the nightly task). Metricool: Teesri Ghanti published (https://www.instagram.com/reel/DhFtNHEsigN/); 18 Dec 20:30 to 22 Dec 20:30 and 24 Dec 17:30 all PENDING. 24 Dec 20:30 is 'to prepare'."
   ],
   "rotation": {
     "rule": "TWO reels a day at 17:30 and 20:30 IST, BOTH original drawn 'house rule' stories (Aman, 2026-12-16 23:13). Follow 'plan' first.",
@@ -417,7 +454,7 @@
         "night": "2026-12-18 17:30",
         "series": "teesrighanti",
         "part": 1,
-        "status": "scheduled",
+        "status": "published",
         "caption": "दो घंटी तक ठीक है… तीसरी पर दरवाज़ा मत खोलना 🔔\nदादी हमेशा यही कहती थीं।\n\nआप होते तो दरवाज़ा खोलते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
         "note": "Original drawn 'house rule' story.",
         "files_sent": "2026-12-16",
@@ -427,7 +464,8 @@
         "metricool_uuid": "-7403260782008385306",
         "voice": "manan",
         "old_video_url": null,
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/teesrighanti_p1_hi_manan.mp4"
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/teesrighanti_p1_hi_manan.mp4",
+        "instagram": "https://www.instagram.com/reel/DhFtNHEsigN/"
       },
       {
         "night": "2026-12-18 20:30",
@@ -556,6 +594,26 @@
         "caption": "मैं शादी से नौ बजे घर चला गया था… तो बारह बजे की फ़ोटो में मैं कैसे हूँ? 📸\nहर फ़ोटो में वो थोड़ा और पास आ रहा था।\n\nवो कौन था? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
       },
       {
+        "night": "2026-12-23 17:30",
+        "series": "khaalibistar",
+        "part": 1,
+        "status": "needs Manan recording",
+        "voice": "manan",
+        "caption": "अस्पताल का कोने वाला बेड हमेशा ख़ाली रहता था… फिर भी उसका मॉनिटर रात भर बजता था 🩺\nपर्ची पर बस इतना लिखा था: इसे कभी बंद मत करना।\n\nआप होते तो स्विच दबाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+        "cover": "covers/khaalibistar_p1_hi.jpg",
+        "note": "ख़ाली बिस्तर: original drawn story (hospital night shift, a note on the monitor of an empty bed). Script, drawing (tools/khaalibistar_anim.py) and cover ready; stills checked with temporary timing. Sarvam blocked in the nightly run: needs HS_VOICE=manan python3 tools/voice_only.py khaalibistar, then render with HS_SAVED=1."
+      },
+      {
+        "night": "2026-12-23 20:30",
+        "series": "angithi",
+        "part": 1,
+        "status": "needs Manan recording",
+        "voice": "manan",
+        "caption": "पहाड़ के होमस्टे में एक ही नियम था… रात भर अंगीठी बुझने मत देना 🔥\nउस रात आग बुझ गई। और अंधेरे में किसी के दाँत किटकिटाने लगे।\n\nआप होते तो उठकर लकड़ी डालते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+        "cover": "covers/angithi_p1_hi.jpg",
+        "note": "अंगीठी: original drawn story (snowy hill homestay, keep the brazier burning all night). Script, drawing (tools/angithi_anim.py) and cover ready; stills checked with temporary timing. Needs HS_VOICE=manan python3 tools/voice_only.py angithi, then render with HS_SAVED=1."
+      },
+      {
         "night": "2026-12-24 17:30",
         "series": "chauthimanzil",
         "part": 1,
@@ -569,6 +627,13 @@
         "metricool_uuid": "993041046579200320",
         "voice": "manan",
         "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/chauthimanzil_p1_hi.mp4"
+      },
+      {
+        "night": "2026-12-24 20:30",
+        "series": null,
+        "part": 1,
+        "status": "to prepare",
+        "note": "Next drawn story. Avoid hospital and hill homestay settings, 'narrator was the ghost' and 'rule protects the ghost' twists (used 23 Dec)."
       }
     ],
     "mode": "standalone",
@@ -593,9 +658,9 @@
   "metricool_budget": {
     "rule": "20 published posts per calendar month per brand; Metricool's own planner counts a post once even if it goes to two networks",
     "2026-12": {
-      "used": 11,
-      "scheduled": 11,
-      "note": "By our count 22 of 20. Metricool accepted all of them. If it enforces the limit when publishing, the last two (22 Dec 20:30 and 24 Dec 17:30) are at risk: check them and use Meta Business Suite if they fail. Do not add more December posts in Metricool."
+      "used": 12,
+      "scheduled": 10,
+      "note": "By our count 22 of 20. Metricool accepted all of them. If it enforces the limit when publishing, the last two (22 Dec 20:30 and 24 Dec 17:30) are at risk: check them and use Meta Business Suite if they fail. Do not add more December posts in Metricool. 18 Dec evening: nothing added; Teesri Ghanti (18 Dec 17:30) published."
     }
   },
   "variety_log": [
@@ -738,6 +803,26 @@
       "hook_pattern": "I'm in a photo taken after I left",
       "title_pattern": "object",
       "palette": "magenta, chat screen"
+    },
+    {
+      "id": "khaalibistar",
+      "premise_object": "heart monitor of an empty bed",
+      "rule_giver": "senior sister (a note on the monitor)",
+      "setting": "hospital ward, night shift",
+      "twist_type": "narrator was the ghost (he is the coma patient in that bed)",
+      "hook_pattern": "empty bed, heartbeat on the monitor",
+      "title_pattern": "object",
+      "palette": "cold teal + monitor green"
+    },
+    {
+      "id": "angithi",
+      "premise_object": "brazier (angithi) that must burn all night",
+      "rule_giver": "old homestay owner",
+      "setting": "snowy hill-station homestay",
+      "twist_type": "rule protects the ghost, not us (now it follows him home)",
+      "hook_pattern": "someone else was warming their hands",
+      "title_pattern": "object",
+      "palette": "ember orange -> snow blue"
     }
   ]
 }

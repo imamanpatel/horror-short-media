@@ -1,0 +1,77 @@
+{
+ "series_id": "angithi",
+ "series_title_hi": "अंगीठी",
+ "series_title_en": "The Brazier",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel",
+ "renderer": "tools/angithi_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.4,
+  "rule": 0.5,
+  "why": 0.6,
+  "two": 0.4,
+  "lazy": 0.5,
+  "teeth": 0.6,
+  "hands": 0.5,
+  "turn": 0.7,
+  "quilt": 0.7,
+  "end": 0.7,
+  "home": 2.4
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "रात भर अंगीठी बुझने मत देना 🔥 | Andhera Files",
+   "cover_hi": "बुझने\nमत देना",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "उस रात अंगीठी के पास… कोई और भी हाथ सेंक रहा था।"
+    },
+    {
+     "id": "rule",
+     "hi": "होमस्टे के बूढ़े मालिक ने चाबी देकर कहा… {m:रात भर अंगीठी जलती रहे। बुझने मत देना।}"
+    },
+    {
+     "id": "why",
+     "hi": "मैंने पूछा, क्यों? {m:ठंड… सिर्फ़ तुम्हें नहीं लगती।}"
+    },
+    {
+     "id": "two",
+     "hi": "रात दो बजे आँख खुली। आग बुझ चुकी थी।"
+    },
+    {
+     "id": "lazy",
+     "hi": "लकड़ियाँ बाहर बर्फ़ में थीं। मैंने सोचा, सुबह देखेंगे।"
+    },
+    {
+     "id": "teeth",
+     "hi": "तभी अंधेरे में किसी के दाँत किटकिटाने लगे। मेरे नहीं।"
+    },
+    {
+     "id": "hands",
+     "hi": "राख के पास दो लंबे, नीले हाथ काँप रहे थे… गर्मी ढूँढते हुए।"
+    },
+    {
+     "id": "turn",
+     "hi": "फिर वो हाथ मेरी तरफ़ मुड़े। कमरे में गर्मी… अब सिर्फ़ मुझमें बची थी।"
+    },
+    {
+     "id": "quilt",
+     "hi": "रज़ाई का कोना उठा… और एक बर्फ़ जैसी साँस मेरी गर्दन पर आई।"
+    },
+    {
+     "id": "end",
+     "hi": "सुबह मालिक ने राख देखी, और बस इतना बोला… {m:अब वो तुम्हारे साथ ही जाएगा।}"
+    },
+    {
+     "id": "home",
+     "hi": "घर आए एक हफ़्ता हो गया… मेरी रज़ाई, अब कभी गरम नहीं होती।"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+ "caption_hi": "पहाड़ के होमस्टे में एक ही नियम था… रात भर अंगीठी बुझने मत देना 🔥\nउस रात आग बुझ गई। और अंधेरे में किसी के दाँत किटकिटाने लगे।\n\nआप होते तो उठकर लकड़ी डालते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

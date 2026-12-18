@@ -1,0 +1,72 @@
+{
+ "series_id": "khaalibistar",
+ "series_title_hi": "ख़ाली बिस्तर",
+ "series_title_en": "The Empty Bed",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel",
+ "renderer": "tools/khaalibistar_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.4,
+  "duty": 0.4,
+  "note": 0.6,
+  "beep": 0.5,
+  "reach": 0.4,
+  "stop": 0.8,
+  "pulse": 0.6,
+  "file": 0.9,
+  "date": 0.7,
+  "end": 2.6
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "ख़ाली बिस्तर, फिर भी धड़कन 🩺 | Andhera Files",
+   "cover_hi": "ख़ाली\nबिस्तर",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "वो बिस्तर ख़ाली था… फिर भी मॉनिटर पर धड़कन चल रही थी।"
+    },
+    {
+     "id": "duty",
+     "hi": "अस्पताल में मेरी पहली नाइट ड्यूटी थी। कोने वाला बेड… हमेशा ख़ाली रहता था।"
+    },
+    {
+     "id": "note",
+     "hi": "उसके मॉनिटर पर सिस्टर की एक पर्ची चिपकी थी। {f:इसे कभी बंद मत करना।}"
+    },
+    {
+     "id": "beep",
+     "hi": "रात भर वो बजता रहा। बीप। बीप। और बिस्तर पर… कोई नहीं।"
+    },
+    {
+     "id": "reach",
+     "hi": "रात के तीन बजे मैं चिढ़ गया। मैंने स्विच की तरफ़ हाथ बढ़ाया।"
+    },
+    {
+     "id": "stop",
+     "hi": "उंगली छूते ही मेरा दिल रुक गया… और स्क्रीन की लाइन भी।"
+    },
+    {
+     "id": "pulse",
+     "hi": "मैंने हाथ खींचा, लाइन फिर चल पड़ी। मेरी नब्ज़… उसी बीप के साथ धड़क रही थी।"
+    },
+    {
+     "id": "file",
+     "hi": "मैंने उस बेड की फ़ाइल खोली। मरीज़ का नाम… मेरा था।"
+    },
+    {
+     "id": "date",
+     "hi": "भर्ती… उसी रात, जब मैं अपनी पहली ड्यूटी के लिए घर से निकला था।"
+    },
+    {
+     "id": "end",
+     "hi": "सुबह सिस्टर आई। ख़ाली बिस्तर की चादर ठीक की, और धीरे से बोली… {f:डॉक्टर साहब, आज भी ड्यूटी पर आए थे?}"
+    }
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+ "caption_hi": "अस्पताल का कोने वाला बेड हमेशा ख़ाली रहता था… फिर भी उसका मॉनिटर रात भर बजता था 🩺\nपर्ची पर बस इतना लिखा था: इसे कभी बंद मत करना।\n\nआप होते तो स्विच दबाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

@@ -235,3 +235,10 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 ## Re-voicing the older drawn reels with Manan (2026-12-18)
 - jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil now have "hold" in episodes.json. tools/voice_only.py also runs a reel's own voice effects
   (kuenkiawaaz: the voice from the well), so record with: HS_VOICE=manan python3 tools/voice_only.py <id>, then render anywhere with HS_SAVED=1.
+
+## Kit additions (2026-12-18)
+- tools/khaalibistar_anim.py: hospital ward (flickering tube light, curtains, beds, sleeping patients), an ECG monitor whose beeps are synced to the drawn
+  spikes (BEATS), a doctor in a white coat with a name badge, a nurse with a cap, a clipboard, a top view of a patient with an oxygen mask.
+- tools/angithi_anim.py: wooden hill cabin with a snowy window, an iron brazier whose fire can die to ash and smoke, an old pahadi man with a topi,
+  too-long cold hands that fade out at the forearm, a top view of someone under a red quilt (lift the corner, frost, breath mist), a city window.
+- Used now: heart monitor / hospital / narrator is the coma patient; brazier / snowy homestay / the rule protected the ghost (it follows him home).
