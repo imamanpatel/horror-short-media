@@ -1,0 +1,22 @@
+kuenkiawaaz: Sarvam speech-to-text (saarika:v2.5, hi-IN) of voice/raw.wav, cut at scene starts from timing.json, compared word by word with the script.
+Spelling-only differences (nukta, ये/यह, वो/वह, ँ/ं, digits, joined/split words) are ignored. A difference can be the recogniser's mistake, not the voice's: listen before re-recording.
+Differences flagged: 2
+
+[hook, bhai, shout, silence]  0.1-24.3 s
+  script: मैंने कुएं में पूछा… कोई है? कुएं ने जवाब दिया… नहीं। छोटे भाई ने झट से मेरा मुँह दबा दिया। भैया… इसमें आवाज़ मत डालो। ये वापस नहीं करता। मैं हँसा। और पूरी ताक़त से… चिल्लाया। इस बार… गूँज नहीं लौटी।
+  heard:  मैंने कुएँ में पूछा, कोई है? कुएँ ने जवाब दिया, नहीं नहीं नहीं नहीं। छोटे भाई ने झट से मेरा मुँह दबा दिया, भैया इसमें आवाज़ मत डालो, यह वापस नहीं करता। मैं हंसा और पूरी ताकत से चिल्लाया, इस बार गूंज नहीं लौटी।
+  - extra: 'नहीं नहीं नहीं'
+
+[home, night, run]  24.3-45.3 s
+  script: घर पर माँ ने मुझे पुकारा। मैंने मुँह खोला… पर आवाज़ ही नहीं निकली। आधी रात को, बाहर से मेरी आवाज़ आई। कुएं के अंदर से। माँ… मुझे बाहर निकालो। माँ दौड़ पड़ी। मैं पीछे भागा। पर उसे रोकता कैसे?
+  heard:  घर पर माँ ने मुझे पुकारा, मैंने मुँह खोला पर आवाज़ ही नहीं निकली। आधी रात को बाहर से मेरी आवाज़ आई, कुएँ के अंदर से। माँ, मुझे बाहर निकालेगा। माँ दौड़ पड़ी, मैं पीछे भागा, पर उसे रोकता कैसे?
+  - wrong: 'निकालो' heard as 'निकालेगा'
+
+[lean, save, mute, end]  45.3-66.8 s
+  script: वो कुएं में झुकने लगी। थोड़ा और झुको… माँ। मैंने उसका पल्लू पकड़ा… और पीछे खींच लिया। उस रात के बाद… मैं कभी नहीं बोला। तो सोचो… ये कहानी तुम्हें कौन सुना रहा है?
+  heard:  वो कुएं में झुकने लगी। थोड़ा और झुको मां। मैंने उसका पल्लू पकड़ा और पीछे खींच लिया। उस रात के बाद मैं कभी नहीं बोला। तो सोचो, यह कहानी तुम्हें कौन सुना रहा है?
+  - ok
+
+Note on the two flags above: both fall on the {m:...} lines, which carry the deliberate well-voice effect (well_voice in tools/kuenkiawaaz_anim.py: three fading echoes plus reverb).
+The extra 'नहीं नहीं नहीं' is that echo. The same two lines read by Sarvam without the effect transcribe exactly ('माँ मुझे बाहर निकालो।', 'नहीं।'),
+so 'निकालेगा' is the recogniser blurring the echo, not a misread by Manan.
