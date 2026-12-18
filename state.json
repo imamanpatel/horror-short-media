@@ -321,7 +321,8 @@
     "2026-12-17 19:10: Metricool budget re-checked in getScheduledPosts: 10 posts published through it 8-16 Dec + 5 pending = 15, so the two new reels make 17 of 20. The stored task prompt still says '20/20 full'; that count was corrected on 2026-12-16 23:55. The slots 20 Dec 20:30 to 22 Dec 20:30 are 5 more reels, but only 3 fit: the last 2 need Meta Business Suite.",
     "2026-12-17 22:35: Aman chose Manan as the narrator. Code is ready but Sarvam is not connected yet (needs his account + network secret). Reels scheduled 18-24 Dec still have voice A; re-voice the ones not yet out once he approves a real Manan sample.",
     "2026-12-17 23:05: 18 Dec reels (Teesri Ghanti, Khaali Jhoola) re-voiced with Manan and swapped in Metricool. IMPORTANT: api.sarvam.ai and its key work ONLY in Claude's 'Default' cloud environment (sessions started at claude.ai/code), NOT in the environment of Aman's chats and of the nightly scheduled task. To voice a story: start a claude.ai/code session on this repo and run HS_VOICE=manan python3 tools/voice_only.py <id> (episodes.json needs 'hold'), push series/<id>/voice, then render anywhere with HS_SAVED=1. Still with voice A: 19, 20 and 24 Dec.",
-    "2026-12-18 00:20: farsh, lalkamra, khuligaadi, peeliparchi and shaadiphoto scheduled in Metricool at Aman's request (reels until Tue 22 Dec), all PENDING. The farsh video was sent to him at the same time."
+    "2026-12-18 00:20: farsh, lalkamra, khuligaadi, peeliparchi and shaadiphoto scheduled in Metricool at Aman's request (reels until Tue 22 Dec), all PENDING. The farsh video was sent to him at the same time.",
+    "2026-12-18 09:15: jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil re-voiced with Manan (recorded in the Claude Code session, speech-to-text checked) and swapped into their Metricool posts (new ids, same uuids, covers, captions, times). Every scheduled reel now uses Manan."
   ],
   "rotation": {
     "rule": "TWO reels a day at 17:30 and 20:30 IST, BOTH original drawn 'house rule' stories (Aman, 2026-12-16 23:13). Follow 'plan' first.",
@@ -451,12 +452,13 @@
         "status": "scheduled",
         "caption": "रात की आख़िरी ट्रेन… और मेरी सीट पर कोई सो रहा था 🚆\nटीटी ने बस इतना कहा… उसे जगाना मत।\n\nआप होते तो चादर हटाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
         "note": "Original drawn story. Night train, TT gives the rule, time loop (last line = first line).",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/renders/jagaanamat_p1_hi.mp4",
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/jagaanamat_p1_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/jagaanamat_p1_hi.jpg",
         "via": "Metricool",
-        "metricool_post_id": 472853630,
+        "metricool_post_id": 473892440,
         "metricool_uuid": "-7637225763824776219",
-        "files_sent": "2026-12-17"
+        "files_sent": "2026-12-17",
+        "voice": "manan"
       },
       {
         "night": "2026-12-19 20:30",
@@ -468,8 +470,10 @@
         "files_sent": "2026-12-16",
         "sent_as": "6_tedhitasveer.mp4",
         "via": "Metricool",
-        "metricool_post_id": 471630217,
-        "metricool_uuid": "1262032225438485219"
+        "metricool_post_id": 473892466,
+        "metricool_uuid": "1262032225438485219",
+        "voice": "manan",
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/tedhitasveer_p1_hi.mp4"
       },
       {
         "night": "2026-12-20 17:30",
@@ -478,12 +482,13 @@
         "status": "scheduled",
         "caption": "मैंने कुएं में पूछा… कोई है?\nऔर कुएं ने जवाब दे दिया 🕳️\n\nआख़िर तक सुनना… ये आवाज़ किसकी है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
         "note": "Original drawn story. Village well, little brother gives the rule, sound-led; the narrator's voice is the twist.",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/renders/kuenkiawaaz_p1_hi.mp4",
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/kuenkiawaaz_p1_hi.mp4",
         "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/kuenkiawaaz_p1_hi.jpg",
         "via": "Metricool",
-        "metricool_post_id": 472853704,
+        "metricool_post_id": 473892507,
         "metricool_uuid": "859846522418054444",
-        "files_sent": "2026-12-17"
+        "files_sent": "2026-12-17",
+        "voice": "manan"
       },
       {
         "night": "2026-12-20 20:30",
@@ -560,8 +565,10 @@
         "files_sent": "2026-12-16",
         "sent_as": "5_chauthimanzil.mp4",
         "via": "Metricool",
-        "metricool_post_id": 472806541,
-        "metricool_uuid": "993041046579200320"
+        "metricool_post_id": 473892536,
+        "metricool_uuid": "993041046579200320",
+        "voice": "manan",
+        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/chauthimanzil_p1_hi.mp4"
       }
     ],
     "mode": "standalone",
