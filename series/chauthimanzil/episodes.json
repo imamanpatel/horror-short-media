@@ -56,5 +56,17 @@
       ]
     }
   ],
-  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+  "hold": {
+    "hook": 0.4,
+    "guard": 0.3,
+    "stop": 0.7,
+    "open": 0.4,
+    "call": 0.5,
+    "phone": 0.5,
+    "back": 0.7,
+    "seven": 0.4,
+    "window": 0.5,
+    "end": 2.6
+  }
 }

@@ -1,64 +1,77 @@
 {
- "series_id": "kuenkiawaaz",
- "series_title_hi": "कुएं की आवाज़",
- "series_title_en": "The Voice in the Well",
- "total_parts": 1,
- "format": "original fiction, flat-drawn animated reel, sound-led (the narrator's own voice is the twist)",
- "renderer": "tools/kuenkiawaaz_anim.py",
- "voice": "indic_male",
- "ghost_voice": "indic_female",
- "parts": [
-  {
-   "part": 1,
-   "title_hi": "मैंने कुएं में पूछा… कोई है? 🕳️ | Andhera Files",
-   "cover_hi": "कुएं ने\nजवाब दिया",
-   "scenes": [
+  "series_id": "kuenkiawaaz",
+  "series_title_hi": "कुएं की आवाज़",
+  "series_title_en": "The Voice in the Well",
+  "total_parts": 1,
+  "format": "original fiction, flat-drawn animated reel, sound-led (the narrator's own voice is the twist)",
+  "renderer": "tools/kuenkiawaaz_anim.py",
+  "voice": "indic_male",
+  "ghost_voice": "indic_female",
+  "parts": [
     {
-     "id": "hook",
-     "hi": "मैंने कुएं में पूछा… कोई है? कुएं ने जवाब दिया… {m:नहीं।}"
-    },
-    {
-     "id": "bhai",
-     "hi": "छोटे भाई ने झट से मेरा मुँह दबा दिया। {f:भैया… इसमें आवाज़ मत डालो। ये वापस नहीं करता।}"
-    },
-    {
-     "id": "shout",
-     "hi": "मैं हँसा। और पूरी ताक़त से… चिल्लाया।"
-    },
-    {
-     "id": "silence",
-     "hi": "इस बार… गूँज नहीं लौटी।"
-    },
-    {
-     "id": "home",
-     "hi": "घर पर माँ ने मुझे पुकारा। मैंने मुँह खोला… पर आवाज़ ही नहीं निकली।"
-    },
-    {
-     "id": "night",
-     "hi": "आधी रात को, बाहर से मेरी आवाज़ आई। कुएं के अंदर से। {m:माँ… मुझे बाहर निकालो।}"
-    },
-    {
-     "id": "run",
-     "hi": "माँ दौड़ पड़ी। मैं पीछे भागा। पर उसे रोकता कैसे?"
-    },
-    {
-     "id": "lean",
-     "hi": "वो कुएं में झुकने लगी। {m:थोड़ा और झुको… माँ।}"
-    },
-    {
-     "id": "save",
-     "hi": "मैंने उसका पल्लू पकड़ा… और पीछे खींच लिया।"
-    },
-    {
-     "id": "mute",
-     "hi": "उस रात के बाद… मैं कभी नहीं बोला।"
-    },
-    {
-     "id": "end",
-     "hi": "तो सोचो… ये कहानी तुम्हें कौन सुना रहा है?"
+      "part": 1,
+      "title_hi": "मैंने कुएं में पूछा… कोई है? 🕳️ | Andhera Files",
+      "cover_hi": "कुएं ने\nजवाब दिया",
+      "scenes": [
+        {
+          "id": "hook",
+          "hi": "मैंने कुएं में पूछा… कोई है? कुएं ने जवाब दिया… {m:नहीं।}"
+        },
+        {
+          "id": "bhai",
+          "hi": "छोटे भाई ने झट से मेरा मुँह दबा दिया। {f:भैया… इसमें आवाज़ मत डालो। ये वापस नहीं करता।}"
+        },
+        {
+          "id": "shout",
+          "hi": "मैं हँसा। और पूरी ताक़त से… चिल्लाया।"
+        },
+        {
+          "id": "silence",
+          "hi": "इस बार… गूँज नहीं लौटी।"
+        },
+        {
+          "id": "home",
+          "hi": "घर पर माँ ने मुझे पुकारा। मैंने मुँह खोला… पर आवाज़ ही नहीं निकली।"
+        },
+        {
+          "id": "night",
+          "hi": "आधी रात को, बाहर से मेरी आवाज़ आई। कुएं के अंदर से। {m:माँ… मुझे बाहर निकालो।}"
+        },
+        {
+          "id": "run",
+          "hi": "माँ दौड़ पड़ी। मैं पीछे भागा। पर उसे रोकता कैसे?"
+        },
+        {
+          "id": "lean",
+          "hi": "वो कुएं में झुकने लगी। {m:थोड़ा और झुको… माँ।}"
+        },
+        {
+          "id": "save",
+          "hi": "मैंने उसका पल्लू पकड़ा… और पीछे खींच लिया।"
+        },
+        {
+          "id": "mute",
+          "hi": "उस रात के बाद… मैं कभी नहीं बोला।"
+        },
+        {
+          "id": "end",
+          "hi": "तो सोचो… ये कहानी तुम्हें कौन सुना रहा है?"
+        }
+      ]
     }
-   ]
+  ],
+  "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+  "hold": {
+    "hook": 0.35,
+    "bhai": 0.3,
+    "shout": 0.9,
+    "silence": 1.1,
+    "home": 0.7,
+    "night": 0.3,
+    "run": 0.35,
+    "lean": 0.5,
+    "save": 0.9,
+    "mute": 0.9,
+    "end": 2.7
   }
- ],
- "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
 }

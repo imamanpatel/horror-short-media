@@ -231,3 +231,7 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 ## 3D reels (tools/farsh3d + tools/farsh_3d.py)
 - Own C++ ray tracer, about 4 s of CPU per frame at 810x1440, so a 75 s reel needs about an hour on 2 cores. Render with --frames in blocks of 48, then assemble.
 - Inspired by github.com/petergpt/cpp-3d-styles (MIT). Compare its views, skip rate and watch time with the drawn reels before making more.
+
+## Re-voicing the older drawn reels with Manan (2026-12-18)
+- jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil now have "hold" in episodes.json. tools/voice_only.py also runs a reel's own voice effects
+  (kuenkiawaaz: the voice from the well), so record with: HS_VOICE=manan python3 tools/voice_only.py <id>, then render anywhere with HS_SAVED=1.
