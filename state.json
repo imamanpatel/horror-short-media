@@ -316,6 +316,62 @@
    },
    "why": "Winter-timed hill-station story; different setting, rule-giver and twist (rule protected the ghost) from the hospital reel the same day; warm-to-cold palette.",
    "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.6 LUFS."
+  },
+  {
+   "date": "2026-12-19",
+   "series": "khaalibistar",
+   "part": 1,
+   "slot": "2026-12-28 19:30",
+   "duration_s": 69.2,
+   "status": "ready, waiting for Meta",
+   "voice": "manan",
+   "scores": {
+    "hook": 8,
+    "tension": 8,
+    "twist": 8,
+    "visuals": 8
+   },
+   "why": "Next reel in the plan; its Manan narration was recorded on 18 Dec. Hospital setting after the lift reel of 27 Dec.",
+   "note": "Loudness -13.7 LUFS. Frames checked at 0.1-68.5 s."
+  },
+  {
+   "date": "2026-12-19",
+   "series": "gpblock",
+   "part": 1,
+   "slot": "2026-12-29 19:30",
+   "duration_s_estimate": 52,
+   "status": "needs Manan recording",
+   "voice": "manan",
+   "scores": {
+    "hook": 8,
+    "tension": 7,
+    "twist": 7,
+    "visuals": 8
+   },
+   "why": "The prompt now asks to alternate drawn / 3D / real-place; 21-28 Dec are all drawn. GP Block is a widely told Meerut story with a countable hook (4 men, 1 candle, a girl in red), easy to picture and to tag Meerut friends.",
+   "sources": [
+    "https://traveltriangle.com/blog/haunted-houses-in-india/",
+    "https://www.thrillophilia.com/blog/most-haunted-places-in-india/",
+    "https://en.wikipedia.org/wiki/List_of_reportedly_haunted_locations_in_India"
+   ],
+   "note": "Temporary voice-A timing 45 s; Manan is slower (about 52-56 s). Final image: the window lights up again as the tag line is said."
+  },
+  {
+   "date": "2026-12-19",
+   "series": "angithi",
+   "part": 1,
+   "slot": "2026-12-30 19:30",
+   "duration_s": 77.9,
+   "status": "ready, waiting for Meta",
+   "voice": "manan",
+   "scores": {
+    "hook": 8,
+    "tension": 8,
+    "twist": 8,
+    "visuals": 8
+   },
+   "why": "Winter hill-station story; moved one day later to make room for the real-place reel.",
+   "note": "Loudness -13.5 LUFS. 77.9 s is over the 70 s target; the recorded narration can't be shortened without a new recording."
   }
  ],
  "publisher": "metricool",
@@ -359,7 +415,8 @@
   "2026-12-17 23:05: 18 Dec reels (Teesri Ghanti, Khaali Jhoola) re-voiced with Manan and swapped in Metricool. IMPORTANT: api.sarvam.ai and its key work ONLY in Claude's 'Default' cloud environment (sessions started at claude.ai/code), NOT in the environment of Aman's chats and of the nightly scheduled task. To voice a story: start a claude.ai/code session on this repo and run HS_VOICE=manan python3 tools/voice_only.py <id> (episodes.json needs 'hold'), push series/<id>/voice, then render anywhere with HS_SAVED=1. Still with voice A: 19, 20 and 24 Dec.",
   "2026-12-18 00:20: farsh, lalkamra, khuligaadi, peeliparchi and shaadiphoto scheduled in Metricool at Aman's request (reels until Tue 22 Dec), all PENDING. The farsh video was sent to him at the same time.",
   "2026-12-18 09:15: jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil re-voiced with Manan (recorded in the Claude Code session, speech-to-text checked) and swapped into their Metricool posts (new ids, same uuids, covers, captions, times). Every scheduled reel now uses Manan.",
-  "2026-12-18 evening: khaalibistar (23 Dec 17:30) and angithi (23 Dec 20:30) written and drawn, covers made; both need a Manan recording (Sarvam blocked in the nightly task). Metricool: Teesri Ghanti published (https://www.instagram.com/reel/DhFtNHEsigN/); 18 Dec 20:30 to 22 Dec 20:30 and 24 Dec 17:30 all PENDING. 24 Dec 20:30 is 'to prepare'."
+  "2026-12-18 evening: khaalibistar (23 Dec 17:30) and angithi (23 Dec 20:30) written and drawn, covers made; both need a Manan recording (Sarvam blocked in the nightly task). Metricool: Teesri Ghanti published (https://www.instagram.com/reel/DhFtNHEsigN/); 18 Dec 20:30 to 22 Dec 20:30 and 24 Dec 17:30 all PENDING. 24 Dec 20:30 is 'to prepare'.",
+  "2026-12-19 evening: one reel a day at 19:30. Rendered khaalibistar and angithi from the saved Manan narration (both 'ready, waiting for Meta': December Metricool budget is full). New real-place reel gpblock for 29 Dec (needs Manan + girl.png from Figma); angithi moved to 30 Dec. Metricool: 19-27 Dec all PENDING. Figma MCP call limit reached after 3 images today."
  ],
  "rotation": {
   "rule": "ONE reel a day at 19:30 IST, Instagram only (Aman, 2026-12-19; replaces the two-a-day rule). Follow 'plan' first. Alternate formats (drawn / 3D / real-place), no look-alike back-to-back.",
@@ -429,26 +486,28 @@
     "night": "2026-12-17 17:30",
     "series": "paanchviparchhai",
     "part": 1,
-    "status": "scheduled",
+    "status": "published",
     "caption": "कमरे में 4 लोग थे… और दीवार पर 5 परछाइयाँ 🕯️\nजो परछाई हिले… वो हमारी नहीं है।\n\nमेरी दूसरी परछाई किसकी थी? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "Original drawn 'house rule' story.",
     "files_sent": "2026-12-16",
     "sent_as": "1_paanchviparchhai.mp4",
     "metricool_draft_uuid": "1380409119308860579",
-    "via": "Meta Business Suite (17 Dec 17:30)"
+    "via": "Meta Business Suite (17 Dec 17:30)",
+    "instagram": "https://www.instagram.com/reel/DhDIRGrh90n/"
    },
    {
     "night": "2026-12-17 20:30",
     "series": "aainekichadar",
     "part": 1,
-    "status": "scheduled",
+    "status": "published",
     "caption": "उस रात मेरा अक्स… मुझसे पहले जाग गया 🪞\nनानी रोज़ आईने पर चादर क्यों डालती थीं?\n\nआपके कमरे में आईना बिस्तर के सामने है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "Original drawn 'house rule' story.",
     "files_sent": "2026-12-16",
     "sent_as": "2_aainekichadar.mp4",
     "via": "Metricool",
     "metricool_post_id": 471630158,
-    "metricool_uuid": "-7717384700445046888"
+    "metricool_uuid": "-7717384700445046888",
+    "instagram": "https://www.instagram.com/reel/DhDd8WgvcVC/"
    },
    {
     "night": "2026-12-18 17:30",
@@ -471,7 +530,7 @@
     "night": "2026-12-18 20:30",
     "series": "khaalijhoola",
     "part": 1,
-    "status": "scheduled",
+    "status": "published",
     "caption": "जब तक झूला चल रहा है… डरने की कोई बात नहीं 🌙\nडरना उस रात, जब वो रुक जाए।\n\nअब झूले पर कौन बैठा है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "Original drawn 'house rule' story.",
     "files_sent": "2026-12-16",
@@ -481,7 +540,8 @@
     "metricool_uuid": "-506111295098762960",
     "voice": "manan",
     "old_video_url": null,
-    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/khaalijhoola_p1_hi_manan.mp4"
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/khaalijhoola_p1_hi_manan.mp4",
+    "instagram": "https://www.instagram.com/reel/DhGCobEBvSd/"
    },
    {
     "night": "2026-12-19 19:30",
@@ -612,21 +672,35 @@
     "night": "2026-12-28 19:30",
     "series": "khaalibistar",
     "part": 1,
-    "status": "needs Manan recording",
+    "status": "ready, waiting for Meta",
     "voice": "manan",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/e8a075e667f74e4c50ceff262b4a79ac87f8c6a6/renders/khaalibistar_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/e8a075e667f74e4c50ceff262b4a79ac87f8c6a6/covers/khaalibistar_p1_hi.jpg",
+    "duration_s": 69.2,
     "caption": "अस्पताल का कोने वाला बेड हमेशा ख़ाली रहता था… फिर भी उसका मॉनिटर रात भर बजता था 🩺\nपर्ची पर बस इतना लिखा था: इसे कभी बंद मत करना।\n\nआप होते तो स्विच दबाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-    "cover": "covers/khaalibistar_p1_hi.jpg",
-    "note": "ख़ाली बिस्तर: original drawn story (hospital night shift, a note on the monitor of an empty bed). Script, drawing (tools/khaalibistar_anim.py) and cover ready; stills checked with temporary timing. Sarvam blocked in the nightly run: needs HS_VOICE=manan python3 tools/voice_only.py khaalibistar, then render with HS_SAVED=1."
+    "note": "ख़ाली बिस्तर: drawn, hospital night shift. Rendered 19 Dec with Aman's saved Manan narration; end card now has 'नाइट शिफ़्ट वाले दोस्त को टैग करो'. December Metricool budget is full, so: Meta Business Suite (hand to Aman by 25 Dec)."
    },
    {
     "night": "2026-12-29 19:30",
-    "series": "angithi",
+    "series": "gpblock",
     "part": 1,
     "status": "needs Manan recording",
     "voice": "manan",
+    "cover": "covers/gpblock_p1_hi.jpg",
+    "caption": "मेरठ का वो बंद मकान… जिसकी खिड़की में रात को चार आदमी बैठे दिखते हैं 🕯️\nऔर फिर दरवाज़े से निकलती है लाल कपड़ों वाली लड़की।\n\nआप रात को उस गली से गुज़रते? हाँ या ना 👇\n\n#horrorstory #meerut #hauntedplaces #bhootkikahani #hindihorror #darrawanikahani #horrorreels",
+    "note": "जीपी ब्लॉक, मेरठ: real-place story (kind b) to break the run of drawn reels. Script, 2 Figma pictures, drawing (tools/gpblock_anim.py) and cover ready; stills checked with temporary timing. Needs: (1) girl.png from Figma node 8:4 (images_pending_figma; the Figma call limit hit), (2) HS_VOICE=manan python3 tools/voice_only.py gpblock, then HS_SAVED=1 render. gpblock_anim.py refuses to render without girl.png."
+   },
+   {
+    "night": "2026-12-30 19:30",
+    "series": "angithi",
+    "part": 1,
+    "status": "ready, waiting for Meta",
+    "voice": "manan",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/e8a075e667f74e4c50ceff262b4a79ac87f8c6a6/renders/angithi_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/e8a075e667f74e4c50ceff262b4a79ac87f8c6a6/covers/angithi_p1_hi.jpg",
+    "duration_s": 77.9,
     "caption": "पहाड़ के होमस्टे में एक ही नियम था… रात भर अंगीठी बुझने मत देना 🔥\nउस रात आग बुझ गई। और अंधेरे में किसी के दाँत किटकिटाने लगे।\n\nआप होते तो उठकर लकड़ी डालते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-    "cover": "covers/angithi_p1_hi.jpg",
-    "note": "अंगीठी: original drawn story (snowy hill homestay, keep the brazier burning all night). Script, drawing (tools/angithi_anim.py) and cover ready; stills checked with temporary timing. Needs HS_VOICE=manan python3 tools/voice_only.py angithi, then render with HS_SAVED=1."
+    "note": "अंगीठी: drawn, snowy homestay. Rendered 19 Dec with saved Manan narration; end card now has 'पहाड़ जाने वाले दोस्त को टैग करो'. 77.9 s, longer than the 70 s target (the recording is fixed); moved from 29 to 30 Dec so a real-place reel sits between two drawn ones."
    }
   ],
   "mode": "standalone",
@@ -651,9 +725,14 @@
  "metricool_budget": {
   "rule": "20 published posts per calendar month per brand; Metricool's own planner counts a post once even if it goes to two networks",
   "2026-12": {
-   "used": 12,
-   "scheduled": 10,
-   "note": "By our count 22 of 20. Metricool accepted all of them. If it enforces the limit when publishing, the last two (22 Dec 20:30 and 24 Dec 17:30) are at risk: check them and use Meta Business Suite if they fail. Do not add more December posts in Metricool. 18 Dec evening: nothing added; Teesri Ghanti (18 Dec 17:30) published."
+   "used": 13,
+   "scheduled": 9,
+   "note": "19 Dec evening, from getScheduledPosts: 13 Instagram posts published through Metricool in December (8-16 Dec: 10, 17 Dec 20:30, 18 Dec 17:30 and 20:30) + 9 PENDING (19-27 Dec 19:30) = 22 of 20. All 9 still PENDING (none refused yet); 26 and 27 Dec are #21 and #22, most at risk: check them on 25-26 Dec and hand them to Aman for Meta Business Suite if refused. Add NO more December posts in Metricool."
+  },
+  "2027-01": {
+   "used": 0,
+   "scheduled": 0,
+   "note": "20 free from 1 Jan; with one reel a day, after the 20th the rest go through Meta Business Suite."
   }
  },
  "variety_log": [
@@ -816,6 +895,101 @@
    "hook_pattern": "someone else was warming their hands",
    "title_pattern": "object",
    "palette": "ember orange -> snow blue"
+  },
+  {
+   "id": "gpblock",
+   "premise_object": "candle in a locked house's window",
+   "rule_giver": "none (real-place story)",
+   "setting": "Meerut town lane, abandoned house",
+   "twist_type": "the window lights up again (it is still happening)",
+   "hook_pattern": "4 men, 1 candle, locked house",
+   "title_pattern": "place",
+   "palette": "night blue + candle orange, photo-real"
   }
- ]
+ ],
+ "analytics_2026-12-19": {
+  "source": "Metricool getAnalyticsDataByMetrics IGRE23/24/30/07/21, read 19 Dec 19:00 IST (lifetime so far, not 24 h)",
+  "drawn": {
+   "chauthichappal (16 Dec)": [
+    2889,
+    29.5,
+    23.7,
+    2,
+    13
+   ],
+   "paanchviparchhai (17 Dec 17:30)": [
+    2390,
+    25.2,
+    29.4,
+    1,
+    0
+   ],
+   "aainekichadar (17 Dec 20:30)": [
+    1868,
+    22.3,
+    33.3,
+    4,
+    0
+   ],
+   "teesrighanti (18 Dec 17:30)": [
+    1625,
+    27.1,
+    34.7,
+    4,
+    9
+   ],
+   "khaalijhoola (18 Dec 20:30)": [
+    1458,
+    15.8,
+    45.7,
+    0,
+    5
+   ]
+  },
+  "real_place": {
+   "kuldhara P2 (15 Dec)": [
+    1188,
+    17.7,
+    41.9,
+    0,
+    15
+   ],
+   "annabellevsbrahm (16 Dec 00:00)": [
+    672,
+    11.9,
+    47.4,
+    0,
+    5
+   ],
+   "dowhill P2 (14 Dec)": [
+    272,
+    7.3,
+    59.5,
+    0,
+    4
+   ],
+   "kuldhara P1 (13 Dec)": [
+    157,
+    11.0,
+    46.7,
+    0,
+    6
+   ],
+   "dowhill P1 (12 Dec)": [
+    171,
+    8.4,
+    65.1,
+    1,
+    0
+   ]
+  },
+  "columns": [
+   "views",
+   "avg watch s",
+   "3-s skip %",
+   "comments",
+   "shares"
+  ],
+  "takeaway": "Drawn reels: 1,458-2,889 views, 16-30 s watch, 24-46 % skip. Real-place reels (older format, voice A, posted at 22:00 to a smaller account): 157-1,188 views, 7-18 s watch, 42-65 % skip; not a fair test yet. Views fall with each drawn reel in a row (2,889 -> 1,458) and skip rose 24 -> 46 %: sameness, so the next real-place reel (GP Block) goes in the new hook-first, Manan, 19:30 format. 3D (farsh) posts 20 Dec 19:30: compare its 24 h views with jagaanamat (19 Dec) in the next run. jagaanamat had not posted yet at this read."
+ }
 }

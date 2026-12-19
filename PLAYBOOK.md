@@ -242,3 +242,9 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 - tools/angithi_anim.py: wooden hill cabin with a snowy window, an iron brazier whose fire can die to ash and smoke, an old pahadi man with a topi,
   too-long cold hands that fade out at the forearm, a top view of someone under a red quilt (lift the corner, frost, breath mist), a city window.
 - Used now: heart monitor / hospital / narrator is the coma patient; brazier / snowy homestay / the rule protected the ghost (it follows him home).
+
+## Real-place reels with Manan (2026-12-19)
+- tools/gpblock_anim.py is the starting point for a real-place reel in the drawn reels' pipeline: Figma pictures moved with shot() (zoom on a focus point), relit with
+  overlays in image pixels (a window that goes dark or lights up, candle flicker), quick hook beats with white flashes, kit captions and end card. Voice it like a drawn reel:
+  HS_VOICE=manan python3 tools/voice_only.py <id>, then HS_SAVED=1. It refuses to render while a picture is still only in Figma (images_pending_figma).
+- Every end card now has a share line under the comment ask (fs60, y 1620), e.g. "मेरठ वाले दोस्त को टैग करो".

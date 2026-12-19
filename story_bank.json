@@ -1,187 +1,190 @@
 {
-  "_rules": "[\"Each story = ONE standalone 30-40 s video (since 2026-12-14). Only a story that takes off gets 2-3 parts, each understandable alone.\", \"Real, well-documented legends/mysteries only. Verify facts with web search before writing; keep legend vs history clearly separated (say 'kehte hain' / 'legend says').\", \"No gore, no suicide-centred stories, no recent tragedies with identifiable private victims or their families.\", \"Alternate Indian and international stories; Indian stories first while the channel is new.\"] | 2026-12-16 (Aman): prefer the most talked-about / viral horror stories on the internet; search what is viral before writing each new story. Tell them as true horror (no 'unverified'/'viral story says' hedges), end with 'सच या वहम? कमेंट में बताओ'. No fake proof, never name/show private real people.",
-  "queue": [
-    {
-      "id": "bhangarh",
-      "title": "Bhangarh Fort, Rajasthan - the tantrik's curse",
-      "status": "done"
-    },
-    {
-      "id": "kuldhara",
-      "title": "Kuldhara, Jaisalmer - the village that emptied overnight",
-      "status": "in_progress"
-    },
-    {
-      "id": "dowhill",
-      "title": "Dow Hill, Kurseong - the headless boy of the forest road",
-      "status": "done"
-    },
-    {
-      "id": "shaniwarwada",
-      "title": "Shaniwar Wada, Pune - 'Kaka mala vachva' on full-moon nights",
-      "status": "scrapped",
-      "note": "Scrapped by Aman 2026-12-16; do not post."
-    },
-    {
-      "id": "annabellevsbrahm",
-      "title": "Experiment: Annabelle vs Brahmarakshas - who would win?",
-      "status": "done"
-    },
-    {
-      "id": "brijrajbhawan",
-      "title": "Brij Raj Bhawan, Kota - Major Burton's ghost who slaps sleeping guards",
-      "status": "scrapped",
-      "note": "Scrapped by Aman 2026-12-16; do not post."
-    },
-    {
-      "id": "delhicantt",
-      "title": "Delhi Cantonment - the woman in white who asks for a lift (and runs beside your car)",
-      "status": "scrapped",
-      "viral": "classic viral Delhi ghost story; tops most 'haunted Delhi' lists",
-      "note": "Removed by Aman 2026-12-16; do not post."
-    },
-    {
-      "id": "mgroadcallcentre",
-      "title": "Bengaluru MG Road call centre ghost - viral online since 2003, many versions",
-      "status": "todo",
-      "viral": "Asianet 2026: 'viral for years', versions on Google, blogs, Reddit"
-    },
-    {
-      "id": "sakleshpur",
-      "title": "Sakleshpur forest road - two bikers and a headless shadow",
-      "status": "todo",
-      "viral": "Asianet 2026: viral story resurfaced; unverified - present as a viral claim"
-    },
-    {
-      "id": "agrasenbaoli",
-      "title": "Agrasen ki Baoli, Delhi - the black water stepwell",
-      "status": "todo"
-    },
-    {
-      "id": "saffronbpo",
-      "title": "Gurugram Saffron BPO - the employee who died before she joined",
-      "status": "todo",
-      "viral": "Gurugram's best-known haunted-office legend (TravelTriangle 2026)"
-    },
-    {
-      "id": "mukeshmills",
-      "title": "Mukesh Mills, Mumbai - the abandoned mill where film crews say an actress got possessed",
-      "status": "todo",
-      "viral": "widely shared Mumbai haunted-shoot story"
-    },
-    {
-      "id": "morganhouse",
-      "title": "Morgan House, Kalimpong - Lady Morgan's footsteps",
-      "status": "todo",
-      "viral": "listed among India's most haunted (Wikipedia list)"
-    },
-    {
-      "id": "ramoji",
-      "title": "Ramoji Film City - warrior spirits that scare film crews",
-      "status": "todo",
-      "viral": "housing.com 2026 'most haunted' list"
-    },
-    {
-      "id": "malchamahal",
-      "title": "Malcha Mahal, Delhi - the palace in the forest",
-      "status": "todo"
-    },
-    {
-      "id": "dyatlov",
-      "title": "Dyatlov Pass, 1959 - nine hikers, tents cut from inside",
-      "status": "todo"
-    },
-    {
-      "id": "annabelle",
-      "title": "Annabelle - the real doll behind the films (Warren case)",
-      "status": "todo"
-    },
-    {
-      "id": "roopkund",
-      "title": "Roopkund - the lake full of skeletons",
-      "status": "todo"
-    },
-    {
-      "id": "barogtunnel",
-      "title": "Tunnel No. 33, Barog - Colonel Barog's unfinished tunnel",
-      "status": "todo"
-    },
-    {
-      "id": "enfield",
-      "title": "Enfield Poltergeist, London 1977",
-      "status": "todo"
-    },
-    {
-      "id": "dumas",
-      "title": "Dumas Beach, Surat - black sand and whispers",
-      "status": "todo"
-    },
-    {
-      "id": "jatinga",
-      "title": "Jatinga, Assam - where birds fall from the sky",
-      "status": "todo"
-    },
-    {
-      "id": "marycleste",
-      "title": "Mary Celeste - the ship found sailing with no one aboard",
-      "status": "todo"
-    },
-    {
-      "id": "savoy",
-      "title": "Savoy Hotel, Mussoorie - Lady Garnet Orme's poisoning",
-      "status": "todo"
-    },
-    {
-      "id": "robertdoll",
-      "title": "Robert the Doll, Key West",
-      "status": "todo"
-    },
-    {
-      "id": "lambidehar",
-      "title": "Lambi Dehar Mines, Mussoorie",
-      "status": "todo"
-    },
-    {
-      "id": "winchester",
-      "title": "Winchester Mystery House - stairs to nowhere",
-      "status": "todo"
-    },
-    {
-      "id": "bellwitch",
-      "title": "The Bell Witch, Tennessee",
-      "status": "todo"
-    },
-    {
-      "id": "gpblock",
-      "title": "GP Block, Meerut - candles and four figures on the roof",
-      "status": "todo"
-    },
-    {
-      "id": "dybbuk",
-      "title": "The Dybbuk Box",
-      "status": "todo"
-    }
-  ],
-  "originals": [
-    {
-      "id": "jagaanamat",
-      "title": "उसे जगाना मत - someone is asleep in my seat (night train)",
-      "status": "scheduled 2026-12-19 17:30"
-    },
-    {
-      "id": "kuenkiawaaz",
-      "title": "कुएं की आवाज़ - the well that keeps your voice",
-      "status": "scheduled 2026-12-20 17:30"
-    },
-    {
-      "id": "khaalibistar",
-      "title": "ख़ाली बिस्तर - the empty bed whose monitor keeps beating (hospital night shift)",
-      "status": "needs Manan recording, for 2026-12-23 17:30"
-    },
-    {
-      "id": "angithi",
-      "title": "अंगीठी - keep the brazier burning all night (snowy homestay)",
-      "status": "needs Manan recording, for 2026-12-23 20:30"
-    }
-  ]
+ "_rules": "[\"Each story = ONE standalone 30-40 s video (since 2026-12-14). Only a story that takes off gets 2-3 parts, each understandable alone.\", \"Real, well-documented legends/mysteries only. Verify facts with web search before writing; keep legend vs history clearly separated (say 'kehte hain' / 'legend says').\", \"No gore, no suicide-centred stories, no recent tragedies with identifiable private victims or their families.\", \"Alternate Indian and international stories; Indian stories first while the channel is new.\"] | 2026-12-16 (Aman): prefer the most talked-about / viral horror stories on the internet; search what is viral before writing each new story. Tell them as true horror (no 'unverified'/'viral story says' hedges), end with 'सच या वहम? कमेंट में बताओ'. No fake proof, never name/show private real people.",
+ "queue": [
+  {
+   "id": "bhangarh",
+   "title": "Bhangarh Fort, Rajasthan - the tantrik's curse",
+   "status": "done"
+  },
+  {
+   "id": "kuldhara",
+   "title": "Kuldhara, Jaisalmer - the village that emptied overnight",
+   "status": "in_progress"
+  },
+  {
+   "id": "dowhill",
+   "title": "Dow Hill, Kurseong - the headless boy of the forest road",
+   "status": "done"
+  },
+  {
+   "id": "shaniwarwada",
+   "title": "Shaniwar Wada, Pune - 'Kaka mala vachva' on full-moon nights",
+   "status": "scrapped",
+   "note": "Scrapped by Aman 2026-12-16; do not post."
+  },
+  {
+   "id": "annabellevsbrahm",
+   "title": "Experiment: Annabelle vs Brahmarakshas - who would win?",
+   "status": "done"
+  },
+  {
+   "id": "brijrajbhawan",
+   "title": "Brij Raj Bhawan, Kota - Major Burton's ghost who slaps sleeping guards",
+   "status": "scrapped",
+   "note": "Scrapped by Aman 2026-12-16; do not post."
+  },
+  {
+   "id": "delhicantt",
+   "title": "Delhi Cantonment - the woman in white who asks for a lift (and runs beside your car)",
+   "status": "scrapped",
+   "viral": "classic viral Delhi ghost story; tops most 'haunted Delhi' lists",
+   "note": "Removed by Aman 2026-12-16; do not post."
+  },
+  {
+   "id": "mgroadcallcentre",
+   "title": "Bengaluru MG Road call centre ghost - viral online since 2003, many versions",
+   "status": "todo",
+   "viral": "Asianet 2026: 'viral for years', versions on Google, blogs, Reddit"
+  },
+  {
+   "id": "sakleshpur",
+   "title": "Sakleshpur forest road - two bikers and a headless shadow",
+   "status": "todo",
+   "viral": "Asianet 2026: viral story resurfaced; unverified - present as a viral claim"
+  },
+  {
+   "id": "agrasenbaoli",
+   "title": "Agrasen ki Baoli, Delhi - the black water stepwell",
+   "status": "todo"
+  },
+  {
+   "id": "saffronbpo",
+   "title": "Gurugram Saffron BPO - the employee who died before she joined",
+   "status": "todo",
+   "viral": "Gurugram's best-known haunted-office legend (TravelTriangle 2026)"
+  },
+  {
+   "id": "mukeshmills",
+   "title": "Mukesh Mills, Mumbai - the abandoned mill where film crews say an actress got possessed",
+   "status": "todo",
+   "viral": "widely shared Mumbai haunted-shoot story"
+  },
+  {
+   "id": "morganhouse",
+   "title": "Morgan House, Kalimpong - Lady Morgan's footsteps",
+   "status": "todo",
+   "viral": "listed among India's most haunted (Wikipedia list)"
+  },
+  {
+   "id": "ramoji",
+   "title": "Ramoji Film City - warrior spirits that scare film crews",
+   "status": "todo",
+   "viral": "housing.com 2026 'most haunted' list"
+  },
+  {
+   "id": "malchamahal",
+   "title": "Malcha Mahal, Delhi - the palace in the forest",
+   "status": "todo"
+  },
+  {
+   "id": "dyatlov",
+   "title": "Dyatlov Pass, 1959 - nine hikers, tents cut from inside",
+   "status": "todo"
+  },
+  {
+   "id": "annabelle",
+   "title": "Annabelle - the real doll behind the films (Warren case)",
+   "status": "todo"
+  },
+  {
+   "id": "roopkund",
+   "title": "Roopkund - the lake full of skeletons",
+   "status": "todo"
+  },
+  {
+   "id": "barogtunnel",
+   "title": "Tunnel No. 33, Barog - Colonel Barog's unfinished tunnel",
+   "status": "todo"
+  },
+  {
+   "id": "enfield",
+   "title": "Enfield Poltergeist, London 1977",
+   "status": "todo"
+  },
+  {
+   "id": "dumas",
+   "title": "Dumas Beach, Surat - black sand and whispers",
+   "status": "todo"
+  },
+  {
+   "id": "jatinga",
+   "title": "Jatinga, Assam - where birds fall from the sky",
+   "status": "todo"
+  },
+  {
+   "id": "marycleste",
+   "title": "Mary Celeste - the ship found sailing with no one aboard",
+   "status": "todo"
+  },
+  {
+   "id": "savoy",
+   "title": "Savoy Hotel, Mussoorie - Lady Garnet Orme's poisoning",
+   "status": "todo"
+  },
+  {
+   "id": "robertdoll",
+   "title": "Robert the Doll, Key West",
+   "status": "todo"
+  },
+  {
+   "id": "lambidehar",
+   "title": "Lambi Dehar Mines, Mussoorie",
+   "status": "todo"
+  },
+  {
+   "id": "winchester",
+   "title": "Winchester Mystery House - stairs to nowhere",
+   "status": "todo"
+  },
+  {
+   "id": "bellwitch",
+   "title": "The Bell Witch, Tennessee",
+   "status": "todo"
+  },
+  {
+   "id": "gpblock",
+   "title": "GP Block, Meerut - four men by candlelight in a locked house, a girl in red at the door",
+   "status": "needs Manan recording, for 2026-12-29 19:30",
+   "voice": "manan"
+  },
+  {
+   "id": "dybbuk",
+   "title": "The Dybbuk Box",
+   "status": "todo"
+  }
+ ],
+ "originals": [
+  {
+   "id": "jagaanamat",
+   "title": "उसे जगाना मत - someone is asleep in my seat (night train)",
+   "status": "scheduled 2026-12-19 17:30"
+  },
+  {
+   "id": "kuenkiawaaz",
+   "title": "कुएं की आवाज़ - the well that keeps your voice",
+   "status": "scheduled 2026-12-20 17:30"
+  },
+  {
+   "id": "khaalibistar",
+   "title": "ख़ाली बिस्तर - the empty bed whose monitor keeps beating (hospital night shift)",
+   "status": "ready (Manan), for 2026-12-28 19:30 via Meta",
+   "voice": "manan"
+  },
+  {
+   "id": "angithi",
+   "title": "अंगीठी - keep the brazier burning all night (snowy homestay)",
+   "status": "ready (Manan), for 2026-12-30 19:30 via Meta",
+   "voice": "manan"
+  }
+ ]
 }
