@@ -220,7 +220,7 @@ if __name__ == "__main__":
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
     if a[0] == "--cover": kit.cover(a[1], 1.0, [("ख़ाली", 1420, 230, "&H00FFFFFF&"), ("बिस्तर", 1620, 220, "&H002828E6&")]); sys.exit()
     kit.captions([("बिस्तर ख़ाली…", 190), ("धड़कन चालू", 340)], {"ख़ाली", "धड़कन", "पर्ची", "बंद", "बीप।", "कोई", "तीन", "स्विच", "रुक", "नब्ज़…", "नाम…", "मेरा", "भर्ती…", "पहली"},
-        [("ख़ाली बिस्तर", "Hook", 330, .15, ""), ("क्या वो कभी", "Card", 480, .35, ""), ("जाग पाएगा?", "Card", 580, .35, ""), ("कमेंट में बताओ", "Card", 1510, .9, r"\c&H0030C8FF&")], hook_end=2.4)
+        [("ख़ाली बिस्तर", "Hook", 330, .15, ""), ("क्या वो कभी", "Card", 480, .35, ""), ("जाग पाएगा?", "Card", 580, .35, ""), ("कमेंट में बताओ", "Card", 1510, .9, r"\c&H0030C8FF&"), ("नाइट शिफ़्ट वाले दोस्त को टैग करो", "Card", 1620, 1.1, r"\fs60")], hook_end=2.4)
     ev = [(b, beep(), .22 if not (START["beep"] < b < START["reach"]) else .55) for b in BEATS] + [(0, boom(1.6, 42), .5), (NOTE, kit.cloth(.3), .5), (TOUCH, flat(RELEASE - TOUCH), .7), (TOUCH, boom(2.2, 38), 1.), (TOUCH, sting(), .6)]
     ev += [(START["reach"] + .1 * i, tickk(), .5) for i in range(0, 12, 3)] + [(b, thump(), .9) for b in BEATS if WRIST < b < START["file"]] + [(NAME, boom(2.4, 34), 1.), (ROAD, screech(), .8), (WHITE, boom(2.5, 32), 1.), (REVEAL, sting(), .7), (DIE, boom(2.4, 36), .8), (END, boom(2., 38), .7)]
     kit.mix(ev, START["file"], hushes=(TOUCH, NAME, REVEAL), seed=61); sys.exit(kit.render(a[0]))

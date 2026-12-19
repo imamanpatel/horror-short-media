@@ -1,0 +1,89 @@
+{
+ "series_id": "gpblock",
+ "series_title_hi": "जीपी ब्लॉक, मेरठ",
+ "series_title_en": "GP Block, Meerut",
+ "total_parts": 1,
+ "format": "real-place story (images + flat kit), told as it is told locally",
+ "renderer": "tools/gpblock_anim.py",
+ "voice": "manan",
+ "sources": [
+  "https://traveltriangle.com/blog/haunted-houses-in-india/",
+  "https://www.thrillophilia.com/blog/most-haunted-places-in-india/",
+  "https://en.wikipedia.org/wiki/List_of_reportedly_haunted_locations_in_India"
+ ],
+ "hold": {
+  "hook": 0.3,
+  "place": 0.3,
+  "light": 0.4,
+  "four": 0.5,
+  "girl": 0.6,
+  "gone": 0.7,
+  "end": 1.6
+ },
+ "images": {
+  "house.png": "Figma 8:2",
+  "four.png": "Figma 8:3",
+  "girl.png": "Figma 8:4 (pending: fetch with get_screenshot)"
+ },
+ "images_pending_figma": [
+  {
+   "name": "girl.png",
+   "nodeId": "8:4",
+   "note": "generated 2026-12-19; screenshot hit the Figma Starter call limit. Until fetched, tools/gpblock_anim.py uses a stand-in."
+  }
+ ],
+ "hashtags_hi": "#horrorstory #meerut #hauntedplaces #bhootkikahani #hindihorror #darrawanikahani #horrorreels",
+ "caption_hi": "मेरठ का वो बंद मकान… जिसकी खिड़की में रात को चार आदमी बैठे दिखते हैं 🕯️\nऔर फिर दरवाज़े से निकलती है लाल कपड़ों वाली लड़की।\n\nआप रात को उस गली से गुज़रते? हाँ या ना 👇\n\n#horrorstory #meerut #hauntedplaces #bhootkikahani #hindihorror #darrawanikahani #horrorreels",
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "बंद मकान, चार आदमी, एक मोमबत्ती 🕯️ | Andhera Files",
+   "title_en": "Locked house, four men, one candle | Andhera Files",
+   "cover_hi": "बंद मकान में\n4 आदमी?",
+   "scenes": [
+    {
+     "id": "hook",
+     "img": "house.png",
+     "hi": "चार आदमी… एक मोमबत्ती… और वो मकान सालों से बंद है।",
+     "en": "Four men… one candle… and that house has been locked for years."
+    },
+    {
+     "id": "place",
+     "img": "house.png",
+     "hi": "मेरठ का जीपी ब्लॉक। यहाँ अब कोई नहीं रहता।",
+     "en": "GP Block, Meerut. Nobody lives here any more."
+    },
+    {
+     "id": "light",
+     "img": "house.png",
+     "hi": "लेकिन रात होते ही… ऊपर की खिड़की जल उठती है।",
+     "en": "But as soon as night falls… the upstairs window lights up."
+    },
+    {
+     "id": "four",
+     "img": "four.png",
+     "hi": "अंदर चार आदमी ज़मीन पर बैठे दिखते हैं… बीच में मोमबत्ती, और वो हँस रहे हैं।",
+     "en": "Inside, four men are seen sitting on the floor… a candle between them, and they are laughing."
+    },
+    {
+     "id": "girl",
+     "img": "girl.png",
+     "hi": "फिर दरवाज़े से… लाल कपड़ों में एक लड़की निकलती है। चेहरा, बालों में छिपा।",
+     "en": "Then from the door… a girl in red comes out. Her face hidden behind her hair."
+    },
+    {
+     "id": "gone",
+     "img": "house.png",
+     "hi": "पलक झपकी… और सब ग़ायब। खिड़की अँधेरी। दरवाज़े पर वही पुराना ताला।",
+     "en": "One blink… and everything is gone. The window dark. The same old lock on the door."
+    },
+    {
+     "id": "end",
+     "img": "house.png",
+     "hi": "वो चार कौन हैं… वो लड़की किसका इंतज़ार करती है… कोई नहीं जानता। मेरठ वाले दोस्त को टैग करो। सच या वहम? कमेंट में बताओ।",
+     "en": "Who those four are… who that girl is waiting for… nobody knows. Tag a friend from Meerut. True or just a rumour? Tell us in the comments."
+    }
+   ]
+  }
+ ]
+}
