@@ -1,828 +1,821 @@
 {
-  "channel_name": "Andhera Files",
-  "buffer_org_id": "6b16c0d489210b1717909464",
-  "excluded_buffer_channels": [
-    "candleandcosmos",
-    "Debug Daisy",
-    "debugdaisy"
-  ],
-  "github_media_repo": "imamanpatel/horror-short-media",
-  "figma_file_key": "miWmz3HIJCbMmOLgeOqkj1",
-  "post_times_ist": {
-    "hi": "22:00"
+ "channel_name": "Andhera Files",
+ "buffer_org_id": "6b16c0d489210b1717909464",
+ "excluded_buffer_channels": [
+  "candleandcosmos",
+  "Debug Daisy",
+  "debugdaisy"
+ ],
+ "github_media_repo": "imamanpatel/horror-short-media",
+ "figma_file_key": "miWmz3HIJCbMmOLgeOqkj1",
+ "post_times_ist": {
+  "hi": "22:00"
+ },
+ "log": [
+  {
+   "date": "2026-12-08",
+   "series": "bhangarh",
+   "part": 1,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short"
+   ],
+   "via": "Metricool, by hand",
+   "note": "English 02:20 post removed; one video a day from now on",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/DgqVxGhBQsH/",
+    "youtube": "https://www.youtube.com/shorts/q4ljT-4DeVk"
+   }
   },
-  "log": [
-    {
-      "date": "2026-12-08",
-      "series": "bhangarh",
-      "part": 1,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short"
-      ],
-      "via": "Metricool, by hand",
-      "note": "English 02:20 post removed; one video a day from now on",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/DgqVxGhBQsH/",
-        "youtube": "https://www.youtube.com/shorts/q4ljT-4DeVk"
-      }
-    },
-    {
-      "date": "2026-12-09",
-      "series": "bhangarh",
-      "part": 2,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short"
-      ],
-      "via": "Metricool connector",
-      "metricool_post_id": 458814023,
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dgs3gRvhnqE/",
-        "youtube": "https://www.youtube.com/shorts/Q3z9SeiNDbk"
-      }
-    },
-    {
-      "date": "2026-12-10",
-      "series": "bhangarh",
-      "part": 3,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short"
-      ],
-      "via": "Metricool connector (scheduled task run 2026-12-08 evening)",
-      "networks": [
-        "instagram",
-        "youtube"
-      ],
-      "metricool_post_id": 459295183,
-      "published": {
-        "instagram": "https://www.instagram.com/reel/DgvcTEGJPzf/",
-        "youtube": "https://www.youtube.com/shorts/wU_NJDT-mCc"
-      }
-    },
-    {
-      "date": "2026-12-14",
-      "series": "kuldhara",
-      "part": 1,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short"
-      ],
-      "via": "Metricool connector (scheduled task run 2026-12-09 evening)",
-      "networks": [
-        "instagram",
-        "youtube"
-      ],
-      "metricool_post_id": 461912672,
-      "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image; moved again to 2026-12-14 for the Lucknow experiment Actually posted 2026-12-13 22:00 as Metricool post 465456375.",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dg5UKFip_se/",
-        "youtube": "https://www.youtube.com/shorts/S4ma-WvmUco"
-      }
-    },
-    {
-      "date": "2026-12-13",
-      "series": "dowhill",
-      "part": 1,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "metricool_post_id": 461912680,
-      "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images; moved to 2026-12-13 for the Lucknow experiment Actually posted 2026-12-12 22:00 as Metricool post 463328957.",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dg2vQDZOoHl/",
-        "youtube": "https://www.youtube.com/shorts/vStW6eY3Ok0"
-      }
-    },
-    {
-      "date": "2026-12-11",
-      "series": "lucknow",
-      "part": 1,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "metricool_post_id": 461915585,
-      "note": "Experiment: Aman's script, 99.5 s, art drawn with tools/lucknow_art.py. Compare its views/comments with the real-story episodes. YouTube posted but custom thumbnail failed (channel not verified).",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/DgyBH5aBJYm/",
-        "youtube": "https://www.youtube.com/shorts/NILe8sMtIpY"
-      }
-    },
-    {
-      "date": "2026-12-12",
-      "series": "lucknow",
-      "part": 2,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "metricool_post_id": 461915608,
-      "note": "103.6 s Actually posted 2026-12-11 22:00 as Metricool post 463324246.",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dg0KkKEBKpO/",
-        "youtube": "https://www.youtube.com/shorts/vAY-GH8fyCE"
-      }
-    },
-    {
-      "date": "2026-12-15",
-      "series": "dowhill",
-      "part": 2,
-      "scheduled": [
-        "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "via": "Metricool connector (scheduled task run 2026-12-10 evening)",
-      "networks": [
-        "instagram",
-        "youtube"
-      ],
-      "metricool_post_id": 462398241,
-      "note": "54.4 s. Figma still at its MCP limit: school_exterior, corridor, red_eyes drawn with tools/dowhill_art.py; headless_boy/boy_mist -> road_headless/road_boy_close. December free-plan count after this: 16/20. Actually posted 2026-12-14 22:00 as Metricool post 467072657.",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dg74zYPKxyI/",
-        "youtube": "https://www.youtube.com/shorts/lrBkmNAX6xI"
-      }
-    },
-    {
-      "date": "2026-12-15",
-      "series": "kuldhara",
-      "part": 2,
-      "scheduled": [
-        "hi 22:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "via": "Metricool connector (scheduled task run 2026-12-11 evening)",
-      "networks": [
-        "instagram",
-        "youtube"
-      ],
-      "metricool_post_id": 467072687,
-      "note": "54.9 s, existing 8 Kuldhara images reused, existing cover. December free-plan count after this: 18/20 (12-16 Dow Hill P3 fills it).",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dg-dtCLhpwc/",
-        "youtube": "https://www.youtube.com/shorts/PHf7jQmaQNc"
-      }
-    },
-    {
-      "date": "2026-12-16",
-      "series": "dowhill",
-      "part": 3,
-      "scheduled": [
-        "hi 22:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "via": "Metricool connector (scheduled task run 2026-12-12 evening)",
-      "networks": [
-        "instagram",
-        "youtube"
-      ],
-      "metricool_post_id": 467072716,
-      "note": "55.1 s. Figma reachable again: grey_lady, kurseong_hills, headless_boy, red_eyes, school_exterior fetched (woodcutter, boy_mist, corridor still pending, not needed). Dow Hill finished. December free-plan count after this: 20/20."
-    },
-    {
-      "date": "2026-12-13",
-      "type": "weekly_review",
-      "via": "scheduled task run 2026-12-13 evening",
-      "scheduled": [],
-      "note": "Nothing scheduled: December free-plan budget 20/20 (10 nights x 2 networks, 12-08..12-16, confirmed in Metricool). Kuldhara P3 pre-rendered for 2027-01-01 (56.9 s, ghost line added for the curse, cover ready).",
-      "metrics_7d_instagram_views": {
-        "bhangarh_p1": 265,
-        "bhangarh_p2": 809,
-        "bhangarh_p3": 125,
-        "lucknow_p1": 263,
-        "lucknow_p2": 268,
-        "dowhill_p1": 146
-      },
-      "metrics_note": "YouTube per-video metrics not yet available in Metricool (null).",
-      "takeaway": "Best: Bhangarh P2 (809 IG views, 25 likes, 3 shares) - royal Rajasthan fort + princess/tantrik legend. Lucknow (fictional, Aman's script) ~265 views per part with the best avg watch time (17.3 s P1) and most comments. Dow Hill P1 with stand-in images was weakest (146). Final parts drop (Bhangarh P3 125). Moved Brij Raj Bhawan (Kota palace, Rajasthan) to the top of the todo queue."
-    },
-    {
-      "date": "2026-12-14",
-      "type": "prepare_only",
-      "via": "scheduled task run 2026-12-14 evening",
-      "scheduled": [],
-      "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada standalone written + rendered (39.8 s) + cover; 6 scenes drawn with cairo, Figma boy_face (5:2) pending."
-    },
-    {
-      "date": "2026-12-15",
-      "type": "prepare_only",
-      "via": "scheduled task run 2026-12-15 evening",
-      "scheduled": [],
-      "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada re-rendered (39.8 s) + new cover with the Figma boy_face. Brij Raj Bhawan (Kota) script written, test voice render 36.6 s; its 3 Figma images are generated (6:2, 6:3, 6:4) but not downloaded."
-    },
-    {
-      "date": "2026-12-16",
-      "series": "annabellevsbrahm",
-      "part": 1,
-      "scheduled": [
-        "hi 00:00 IST Instagram Reel + YouTube Short, with cover"
-      ],
-      "networks": [
-        "instagram",
-        "youtube"
-      ],
-      "metricool_post_id": 469800708,
-      "note": "Extra post requested by Aman; 42.6 s. Check it actually publishes (free-plan limit). Published 00:00 on both (YouTube without custom cover: channel not verified).",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/Dg-rnUbgmDz/",
-        "youtube": "https://www.youtube.com/shorts/uIQQ4lktk4M"
-      }
-    },
-    {
-      "date": "2026-12-16",
-      "type": "prepare_only",
-      "series": "delhicantt",
-      "part": 1,
-      "via": "scheduled task run 2026-12-16 evening",
-      "scheduled": [],
-      "duration_s": 36.7,
-      "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Delhi Cantt written, rendered + cover. Chosen from rotation.plan (classic viral Delhi ghost story). 6 scenes composited from saved photoreal art (tools/delhicantt_art.py) because Figma get_screenshot hit its limit after 1 generate_image; node 7:2 pending. Dow Hill P3 (470552145) still PENDING for 22:00 tonight at 18:45; it would be #21, so check tomorrow whether it published."
-    },
-    {
-      "date": "2026-12-16",
-      "series": "chauthichappal",
-      "part": 1,
-      "via": "Meta Business Suite",
-      "published": {
-        "instagram": "https://www.instagram.com/reel/DhA5QW0hsnK/"
-      },
-      "time": "20:40 IST",
-      "duration_s": 66.6,
-      "note": "First drawn 'house rule' story."
-    },
-    {
-      "date": "2026-12-17",
-      "series": "jagaanamat",
-      "part": 1,
-      "via": "Metricool (scheduled task run 2026-12-17 evening)",
-      "scheduled": [
-        "2026-12-19 17:30 IST Instagram Reel, with cover"
-      ],
-      "metricool_post_id": 472853630,
-      "duration_s": 63.8,
-      "scores": {
-        "hook": 8,
-        "tension": 9,
-        "twist": 9,
-        "visuals": 8
-      },
-      "why": "Breaks the home/ordinal run: train setting, TT as rule-giver, no number in the title; a loop ending should drive replays.",
-      "note": "Pronunciation checked with a Hindi speech recogniser, not by ear."
-    },
-    {
-      "date": "2026-12-17",
-      "series": "kuenkiawaaz",
-      "part": 1,
-      "via": "Metricool (scheduled task run 2026-12-17 evening)",
-      "scheduled": [
-        "2026-12-20 17:30 IST Instagram Reel, with cover"
-      ],
-      "metricool_post_id": 472853704,
-      "duration_s": 64.0,
-      "scores": {
-        "hook": 9,
-        "tension": 8,
-        "twist": 9,
-        "visuals": 8
-      },
-      "why": "Sound-led format break; opens in daylight; the question 'whose voice is this?' is made for comments.",
-      "note": "The AI voice says कुएँ a little unclearly; 'कुएं' was the clearest spelling. The caption shows the word."
-    },
-    {
-      "date": "2026-12-18",
-      "series": "khaalibistar",
-      "part": 1,
-      "slot": "2026-12-23 17:30",
-      "via": "scheduled task run 2026-12-18 evening",
-      "scheduled": [],
-      "status": "needs Manan recording",
-      "duration_s_estimate": 64,
-      "scores": {
-        "hook": 8,
-        "tension": 8,
-        "twist": 8,
-        "visuals": 8
-      },
-      "why": "Next empty slot in rotation.plan. New setting (hospital), new rule-giver (a note from the senior sister), new twist (narrator is the coma patient); no number title; teal palette after the magenta wedding reel.",
-      "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.9 LUFS."
-    },
-    {
-      "date": "2026-12-18",
-      "series": "angithi",
-      "part": 1,
-      "slot": "2026-12-23 20:30",
-      "via": "scheduled task run 2026-12-18 evening",
-      "scheduled": [],
-      "status": "needs Manan recording",
-      "duration_s_estimate": 67,
-      "scores": {
-        "hook": 8,
-        "tension": 8,
-        "twist": 8,
-        "visuals": 8
-      },
-      "why": "Winter-timed hill-station story; different setting, rule-giver and twist (rule protected the ghost) from the hospital reel the same day; warm-to-cold palette.",
-      "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.6 LUFS."
-    }
-  ],
-  "publisher": "metricool",
-  "metricool_plan": "free",
-  "accounts": {
-    "youtube": "@andherafiles_tv (anujmishratest@gmail.com) — STOPPED 2026-12-16, do not post",
-    "instagram": "@andherafilestv"
+  {
+   "date": "2026-12-09",
+   "series": "bhangarh",
+   "part": 2,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short"
+   ],
+   "via": "Metricool connector",
+   "metricool_post_id": 458814023,
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dgs3gRvhnqE/",
+    "youtube": "https://www.youtube.com/shorts/Q3z9SeiNDbk"
+   }
   },
-  "posts_per_day": "one video (Hindi) on Instagram only (YouTube stopped by Aman 2026-12-16)",
-  "metricool_brand_id": "8657287",
-  "notes": [
-    "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images.",
-    "2026-12-10: Figma still at its MCP limit. When Figma is blocked, scenes can be drawn locally with cairo (see tools/lucknow_art.py) instead of reusing images.",
-    "2026-12-10 evening: Free plan: December budget is 20 posts; 16 used after 2026-12-15, so 12-16 and 12-17 fill it. From 12-18 nothing fits until 1 Jan unless Aman upgrades or picks YouTube-only nights.",
-    "2026-12-11: Aman moved posting from 02:00 to 22:00 IST starting 11 Dec. Queued posts moved 4 h earlier (each to 22:00 the evening before); voice/caption promises changed to 'परसों रात दस/10 बजे'.",
-    "2026-12-11 evening: models/ is a tracked symlink to /home/claude/hs/models; create that folder and download the Kokoro files there. December free-plan count is 18/20 after 12-15 (8 published 12-08..12-11 02:00 + 5 nights at 22:00 from 12-11 to 12-15). 12-16 (Dow Hill P3) makes 20, so 12-17 (Kuldhara P3) does NOT fit, not even YouTube-only, unless Aman upgrades; next free night is 2027-01-01.",
-    "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan.",
-    "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit.",
-    "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending.",
-    "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded).",
-    "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band.",
-    "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked.",
-    "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network).",
-    "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s).",
-    "2026-12-16: Aman: use the Hindi AI voice (A) for reels, and pick the most talked-about / viral stories from the internet. Viral queue added to story_bank.json (Delhi Cantt woman in white, Bengaluru MG Road call centre, Sakleshpur headless shadow, Agrasen ki Baoli, Saffron BPO, Mukesh Mills, Morgan House, Ramoji). Daily task now searches for what is viral before each new story.",
-    "2026-12-16: Aman: tell stories like true horror and let viewers decide — no 'unverified' hedges or caption disclaimers; end with 'सच या वहम? कमेंट में बताओ'. AI label stays on posts.",
-    "2026-12-16: Aman scrapped Shaniwar Wada and Brij Raj Bhawan; viral stories run from 18 Dec (Delhi Cantt, MG Road call centre, Sakleshpur, ...). Their files stay in the repo, unused.",
-    "2026-12-16 (corrected): Metricool free plan = 20 published posts per calendar month for the WHOLE brand, and a post to 2 networks counts 2. December used exactly 20 (10 reels x Instagram+YouTube, 12-08..12-16 00:00 Annabelle). Earlier note saying 'December reopened for Instagram' was wrong. Dow Hill P3 (12-16 22:00) would be #21 and may be refused. Nothing more fits until 2027-01-01 unless Aman upgrades or posts by hand.",
-    "2026-12-16 evening: Figma fetch order for the next run: delhicantt window_face 7:2 first (skip 6:2-6:4, Brij Raj Bhawan is scrapped). Fetch before generating anything. tools/delhicantt_art.py has reusable helpers (cut-out + relight of grey_lady, car window, wing mirror, rear-view mirror) for road/car stories such as Sakleshpur.",
-    "2026-12-16 evening: Aman liked the flat-drawn 'one odd house rule' style (like scarybearhorror's reels, never the same story). First one: Chauthi Chappal, tonight 22:00; everything else moved one night later.",
-    "2026-12-16 19:57: Meta Business Suite works for @andherafilestv (free, no 20/month cap) but only through Aman's Chrome, and he must pick the video file himself. Use it when the Metricool budget is full. Chauthi Chappal goes out that way tonight, so it does NOT count towards or test the Metricool cap.",
-    "2026-12-16 20:10: Aman removed Delhi Cantonment; do not post it (files stay in the repo). He is considering two reels a day; not confirmed yet.",
-    "2026-12-16 20:17: Aman approved two reels a day (17:30 + 20:30) from 17 Dec and the new bio. Delhi Cantonment stays removed.",
-    "2026-12-16 23:15: Aman dropped the rest of Dow Hill and Kuldhara (no Part 3 of either: never post them). He wants reels like Chauthi Chappal, built on what works in viral reels. Decision: drawn 'house rule' stories in BOTH slots; real-place stories (MG Road, Sakleshpur) are paused unless he asks. The Metricool post of Dow Hill P3 (uuid -8254139199483392508) is a draft and must stay off.",
-    "2026-12-16 23:55: Aman wants these reels scheduled in Meta Business Suite, NOT Metricool. The six Metricool copies (metricool_draft_uuid in the plan) are drafts and must stay off. Metricool's planner itself shows '10 out of your 20 available posts' used in December, so the earlier '20/20' count was wrong (a post to two networks counts once).",
-    "2026-12-17 00:05 (replaces the 23:55 note): Aman chose Meta for Paanchvi Parchhai (17 Dec 17:30) and Metricool for the other five (17 Dec 20:30 to 19 Dec 20:30), two reels a day. All six are scheduled. In Metricool only the copies of Paanchvi Parchhai, Dow Hill P3 and Chauthi Chappal are drafts and must stay off. Metricool will show 15 of 20 used for December after these.",
-    "2026-12-17 18:40: Aman: don't let quality slip and don't get repetitive. PLAYBOOK 'Quality and variety gate' added (score >= 7 on hook/tension/twist/visuals or don't post; variety_log; no new ordinal/number titles until 2027-01-01; rotate rule-giver, setting, twist, format). Fill the '?' fields of variety_log from the episodes when next touched.",
-    "2026-12-17 18:40: Chauthi Manzil moved to 24 Dec 17:30 (Metricool 472806541) so ordinal titles don't run 4 days in a row; 19 Dec 17:30 is now 'to prepare' for a fresh, different reel.",
-    "2026-12-17 19:10: Metricool budget re-checked in getScheduledPosts: 10 posts published through it 8-16 Dec + 5 pending = 15, so the two new reels make 17 of 20. The stored task prompt still says '20/20 full'; that count was corrected on 2026-12-16 23:55. The slots 20 Dec 20:30 to 22 Dec 20:30 are 5 more reels, but only 3 fit: the last 2 need Meta Business Suite.",
-    "2026-12-17 22:35: Aman chose Manan as the narrator. Code is ready but Sarvam is not connected yet (needs his account + network secret). Reels scheduled 18-24 Dec still have voice A; re-voice the ones not yet out once he approves a real Manan sample.",
-    "2026-12-17 23:05: 18 Dec reels (Teesri Ghanti, Khaali Jhoola) re-voiced with Manan and swapped in Metricool. IMPORTANT: api.sarvam.ai and its key work ONLY in Claude's 'Default' cloud environment (sessions started at claude.ai/code), NOT in the environment of Aman's chats and of the nightly scheduled task. To voice a story: start a claude.ai/code session on this repo and run HS_VOICE=manan python3 tools/voice_only.py <id> (episodes.json needs 'hold'), push series/<id>/voice, then render anywhere with HS_SAVED=1. Still with voice A: 19, 20 and 24 Dec.",
-    "2026-12-18 00:20: farsh, lalkamra, khuligaadi, peeliparchi and shaadiphoto scheduled in Metricool at Aman's request (reels until Tue 22 Dec), all PENDING. The farsh video was sent to him at the same time.",
-    "2026-12-18 09:15: jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil re-voiced with Manan (recorded in the Claude Code session, speech-to-text checked) and swapped into their Metricool posts (new ids, same uuids, covers, captions, times). Every scheduled reel now uses Manan.",
-    "2026-12-18 evening: khaalibistar (23 Dec 17:30) and angithi (23 Dec 20:30) written and drawn, covers made; both need a Manan recording (Sarvam blocked in the nightly task). Metricool: Teesri Ghanti published (https://www.instagram.com/reel/DhFtNHEsigN/); 18 Dec 20:30 to 22 Dec 20:30 and 24 Dec 17:30 all PENDING. 24 Dec 20:30 is 'to prepare'."
-  ],
-  "rotation": {
-    "rule": "TWO reels a day at 17:30 and 20:30 IST, BOTH original drawn 'house rule' stories (Aman, 2026-12-16 23:13). Follow 'plan' first.",
-    "active": [],
-    "plan": [
-      {
-        "night": "2026-12-11 22:00",
-        "series": "lucknow",
-        "part": 2,
-        "status": "scheduled",
-        "metricool_post_id": 463324246
-      },
-      {
-        "night": "2026-12-12 22:00",
-        "series": "dowhill",
-        "part": 1,
-        "status": "scheduled",
-        "metricool_post_id": 463328957
-      },
-      {
-        "night": "2026-12-13 22:00",
-        "series": "kuldhara",
-        "part": 1,
-        "status": "scheduled",
-        "metricool_post_id": 465456375,
-        "note": "Aman's own voice (series/kuldhara/voice/p1_aman.mp3), 68.6 s"
-      },
-      {
-        "night": "2026-12-14 22:00",
-        "series": "dowhill",
-        "part": 2,
-        "status": "scheduled",
-        "metricool_post_id": 467072657,
-        "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
-      },
-      {
-        "night": "2026-12-15 22:00",
-        "series": "kuldhara",
-        "part": 2,
-        "status": "scheduled",
-        "metricool_post_id": 467072687,
-        "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
-      },
-      {
-        "night": "2026-12-16 00:00",
-        "series": "annabellevsbrahm",
-        "part": 1,
-        "status": "published",
-        "note": "Aman moved it to midnight (12 AM, 16 Dec). Metricool accepted it despite the 20/20 December count. 2027-01-02 is free again.",
-        "metricool_post_id": 469800708
-      },
-      {
-        "night": "2026-12-16 20:40",
-        "series": "chauthichappal",
-        "part": 1,
-        "status": "published",
-        "metricool_post_id": 471152046,
-        "metricool_uuid": "440413438665113877",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/renders/chauthichappal_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/covers/chauthichappal_p1_hi.jpg",
-        "caption": "घर में तीन लोग… दरवाज़े पर चार जोड़ी चप्पल 🩴\nचौथी को कभी मत छूना।\n\nआज रात अपने घर की चप्पलें गिनना… कितनी निकलीं? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels",
-        "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused. Scheduled in Meta Business Suite instead at 19:57; the Metricool copy (uuid 440413438665113877) is a draft and must stay off. Meta had no AI-label option: add it in the Instagram app after it posts. Moved to 20:40 in Meta at Aman's request.",
-        "via": "Meta Business Suite (Aman's Chrome), scheduled 16 Dec 22:00",
-        "instagram": "https://www.instagram.com/reel/DhA5QW0hsnK/"
-      },
-      {
-        "night": "2026-12-17 17:30",
-        "series": "paanchviparchhai",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "कमरे में 4 लोग थे… और दीवार पर 5 परछाइयाँ 🕯️\nजो परछाई हिले… वो हमारी नहीं है।\n\nमेरी दूसरी परछाई किसकी थी? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn 'house rule' story.",
-        "files_sent": "2026-12-16",
-        "sent_as": "1_paanchviparchhai.mp4",
-        "metricool_draft_uuid": "1380409119308860579",
-        "via": "Meta Business Suite (17 Dec 17:30)"
-      },
-      {
-        "night": "2026-12-17 20:30",
-        "series": "aainekichadar",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "उस रात मेरा अक्स… मुझसे पहले जाग गया 🪞\nनानी रोज़ आईने पर चादर क्यों डालती थीं?\n\nआपके कमरे में आईना बिस्तर के सामने है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn 'house rule' story.",
-        "files_sent": "2026-12-16",
-        "sent_as": "2_aainekichadar.mp4",
-        "via": "Metricool",
-        "metricool_post_id": 471630158,
-        "metricool_uuid": "-7717384700445046888"
-      },
-      {
-        "night": "2026-12-18 17:30",
-        "series": "teesrighanti",
-        "part": 1,
-        "status": "published",
-        "caption": "दो घंटी तक ठीक है… तीसरी पर दरवाज़ा मत खोलना 🔔\nदादी हमेशा यही कहती थीं।\n\nआप होते तो दरवाज़ा खोलते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn 'house rule' story.",
-        "files_sent": "2026-12-16",
-        "sent_as": "3_teesrighanti.mp4",
-        "via": "Metricool",
-        "metricool_post_id": 473231780,
-        "metricool_uuid": "-7403260782008385306",
-        "voice": "manan",
-        "old_video_url": null,
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/teesrighanti_p1_hi_manan.mp4",
-        "instagram": "https://www.instagram.com/reel/DhFtNHEsigN/"
-      },
-      {
-        "night": "2026-12-18 20:30",
-        "series": "khaalijhoola",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "जब तक झूला चल रहा है… डरने की कोई बात नहीं 🌙\nडरना उस रात, जब वो रुक जाए।\n\nअब झूले पर कौन बैठा है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn 'house rule' story.",
-        "files_sent": "2026-12-16",
-        "sent_as": "4_khaalijhoola.mp4",
-        "via": "Metricool",
-        "metricool_post_id": 473231811,
-        "metricool_uuid": "-506111295098762960",
-        "voice": "manan",
-        "old_video_url": null,
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/khaalijhoola_p1_hi_manan.mp4"
-      },
-      {
-        "night": "2026-12-19 17:30",
-        "series": "jagaanamat",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "रात की आख़िरी ट्रेन… और मेरी सीट पर कोई सो रहा था 🚆\nटीटी ने बस इतना कहा… उसे जगाना मत।\n\nआप होते तो चादर हटाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn story. Night train, TT gives the rule, time loop (last line = first line).",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/jagaanamat_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/jagaanamat_p1_hi.jpg",
-        "via": "Metricool",
-        "metricool_post_id": 473892440,
-        "metricool_uuid": "-7637225763824776219",
-        "files_sent": "2026-12-17",
-        "voice": "manan"
-      },
-      {
-        "night": "2026-12-19 20:30",
-        "series": "tedhitasveer",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "दादी कहती थीं… इस तस्वीर को कभी सीधा मत करना 🖼️\nदीवाली की सफ़ाई में, मैंने कर दिया।\n\nआप होते तो दोबारा सीधी करते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn 'house rule' story.",
-        "files_sent": "2026-12-16",
-        "sent_as": "6_tedhitasveer.mp4",
-        "via": "Metricool",
-        "metricool_post_id": 473892466,
-        "metricool_uuid": "1262032225438485219",
-        "voice": "manan",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/tedhitasveer_p1_hi.mp4"
-      },
-      {
-        "night": "2026-12-20 17:30",
-        "series": "kuenkiawaaz",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "मैंने कुएं में पूछा… कोई है?\nऔर कुएं ने जवाब दे दिया 🕳️\n\nआख़िर तक सुनना… ये आवाज़ किसकी है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn story. Village well, little brother gives the rule, sound-led; the narrator's voice is the twist.",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/kuenkiawaaz_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/kuenkiawaaz_p1_hi.jpg",
-        "via": "Metricool",
-        "metricool_post_id": 473892507,
-        "metricool_uuid": "859846522418054444",
-        "files_sent": "2026-12-17",
-        "voice": "manan"
-      },
-      {
-        "night": "2026-12-20 20:30",
-        "series": "farsh",
-        "status": "scheduled",
-        "note": "फ़र्श में मत देखना: first 3D reel (tools/farsh_3d.py)",
-        "part": 1,
-        "voice": "manan",
-        "metricool_post_id": 473330035,
-        "metricool_uuid": "-6785742673450546631",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/208b5b4d8855431032feb1e69e8e60f4433a30f0/renders/farsh_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/208b5b4d8855431032feb1e69e8e60f4433a30f0/covers/farsh_p1_hi.jpg",
-        "caption": "होटल की पहली नाइट ड्यूटी… और एक ही नियम। गीले फ़र्श में मत देखना 🧹\nरात के दो बजे, मैंने देख लिया।\n\nआप होते तो नीचे देखते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
-      },
-      {
-        "night": "2026-12-21 17:30",
-        "series": "lalkamra",
-        "status": "scheduled",
-        "note": "लाल कमरा: says '21 दिसंबर' in the picture, so it must go out on 21 Dec",
-        "part": 1,
-        "voice": "manan",
-        "metricool_post_id": 473278646,
-        "metricool_uuid": "-536405691191769636",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/lalkamra_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/lalkamra_p1_hi.jpg",
-        "caption": "नए घर की पहली रात… बेटी ने पूछा, मेरा लाल कमरा कहाँ है? 🚪\nउस घर में कोई लाल कमरा था ही नहीं।\n\nबेटी को पहले से कैसे पता था? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
-      },
-      {
-        "night": "2026-12-21 20:30",
-        "series": "khuligaadi",
-        "status": "scheduled",
-        "note": "खुली गाड़ी",
-        "part": 1,
-        "voice": "manan",
-        "metricool_post_id": 473278697,
-        "metricool_uuid": "-3030657681761025467",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/khuligaadi_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/khuligaadi_p1_hi.jpg",
-        "caption": "रात के एक बजे, जंगल का रास्ता… और बीच सड़क पर एक खाली गाड़ी 🚗\nइंजन चालू। दरवाज़ा खुला। अंदर कोई नहीं।\n\nआप होते तो गाड़ी रोकते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
-      },
-      {
-        "night": "2026-12-22 17:30",
-        "series": "peeliparchi",
-        "status": "scheduled",
-        "note": "पीली पर्ची: retelling of the 2015 carbon monoxide post-it post, ends with a geyser safety tip",
-        "part": 1,
-        "voice": "manan",
-        "metricool_post_id": 473330376,
-        "metricool_uuid": "-6613348782490040724",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/peeliparchi_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/peeliparchi_p1_hi.jpg",
-        "caption": "मैं अकेला रहता हूँ… तो मेरे घर में ये पर्चियाँ कौन लिख रहा है? 📝\nइंटरनेट पर छपी एक असली घटना से प्रेरित। जवाब भूत से भी डरावना है।\n\nआपके घर में गैस गीज़र है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
-      },
-      {
-        "night": "2026-12-22 20:30",
-        "series": "shaadiphoto",
-        "status": "scheduled",
-        "note": "शादी की फ़ोटो: phone/chat format",
-        "part": 1,
-        "voice": "manan",
-        "metricool_post_id": 473330415,
-        "metricool_uuid": "-3273096645176702434",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/shaadiphoto_p1_hi.mp4",
-        "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/shaadiphoto_p1_hi.jpg",
-        "caption": "मैं शादी से नौ बजे घर चला गया था… तो बारह बजे की फ़ोटो में मैं कैसे हूँ? 📸\nहर फ़ोटो में वो थोड़ा और पास आ रहा था।\n\nवो कौन था? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
-      },
-      {
-        "night": "2026-12-23 17:30",
-        "series": "khaalibistar",
-        "part": 1,
-        "status": "needs Manan recording",
-        "voice": "manan",
-        "caption": "अस्पताल का कोने वाला बेड हमेशा ख़ाली रहता था… फिर भी उसका मॉनिटर रात भर बजता था 🩺\nपर्ची पर बस इतना लिखा था: इसे कभी बंद मत करना।\n\nआप होते तो स्विच दबाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "cover": "covers/khaalibistar_p1_hi.jpg",
-        "note": "ख़ाली बिस्तर: original drawn story (hospital night shift, a note on the monitor of an empty bed). Script, drawing (tools/khaalibistar_anim.py) and cover ready; stills checked with temporary timing. Sarvam blocked in the nightly run: needs HS_VOICE=manan python3 tools/voice_only.py khaalibistar, then render with HS_SAVED=1."
-      },
-      {
-        "night": "2026-12-23 20:30",
-        "series": "angithi",
-        "part": 1,
-        "status": "needs Manan recording",
-        "voice": "manan",
-        "caption": "पहाड़ के होमस्टे में एक ही नियम था… रात भर अंगीठी बुझने मत देना 🔥\nउस रात आग बुझ गई। और अंधेरे में किसी के दाँत किटकिटाने लगे।\n\nआप होते तो उठकर लकड़ी डालते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "cover": "covers/angithi_p1_hi.jpg",
-        "note": "अंगीठी: original drawn story (snowy hill homestay, keep the brazier burning all night). Script, drawing (tools/angithi_anim.py) and cover ready; stills checked with temporary timing. Needs HS_VOICE=manan python3 tools/voice_only.py angithi, then render with HS_SAVED=1."
-      },
-      {
-        "night": "2026-12-24 17:30",
-        "series": "chauthimanzil",
-        "part": 1,
-        "status": "scheduled",
-        "caption": "हमारी लिफ़्ट में 4 का बटन ही नहीं है 🛗\nफिर उस रात लिफ़्ट… बीच में क्यों रुकी?\n\nआख़िर में वो किस मंज़िल पर है? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
-        "note": "Original drawn 'house rule' story. Moved from 19 Dec to 24 Dec (variety: 4 ordinal titles in a row).",
-        "files_sent": "2026-12-16",
-        "sent_as": "5_chauthimanzil.mp4",
-        "via": "Metricool",
-        "metricool_post_id": 473892536,
-        "metricool_uuid": "993041046579200320",
-        "voice": "manan",
-        "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/chauthimanzil_p1_hi.mp4"
-      },
-      {
-        "night": "2026-12-24 20:30",
-        "series": null,
-        "part": 1,
-        "status": "to prepare",
-        "note": "Next drawn story. Avoid hospital and hill homestay settings, 'narrator was the ghost' and 'rule protects the ghost' twists (used 23 Dec)."
-      }
-    ],
-    "mode": "standalone",
-    "scrapped": [
-      "delhicantt",
-      "shaniwarwada",
-      "brijrajbhawan",
-      "dowhill (Part 3)",
-      "kuldhara (Part 3)"
-    ],
-    "paused": [
-      "mgroadcallcentre",
-      "sakleshpur"
-    ]
+  {
+   "date": "2026-12-10",
+   "series": "bhangarh",
+   "part": 3,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short"
+   ],
+   "via": "Metricool connector (scheduled task run 2026-12-08 evening)",
+   "networks": [
+    "instagram",
+    "youtube"
+   ],
+   "metricool_post_id": 459295183,
+   "published": {
+    "instagram": "https://www.instagram.com/reel/DgvcTEGJPzf/",
+    "youtube": "https://www.youtube.com/shorts/wU_NJDT-mCc"
+   }
   },
-  "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
-  "voice": "manan (Sarvam Bulbul v4 Flash, manan_hi_conversational; chosen by Aman 2026-12-17)",
-  "limit_notified": "2026-12",
-  "networks": [
-    "instagram"
-  ],
-  "metricool_budget": {
-    "rule": "20 published posts per calendar month per brand; Metricool's own planner counts a post once even if it goes to two networks",
-    "2026-12": {
-      "used": 12,
-      "scheduled": 10,
-      "note": "By our count 22 of 20. Metricool accepted all of them. If it enforces the limit when publishing, the last two (22 Dec 20:30 and 24 Dec 17:30) are at risk: check them and use Meta Business Suite if they fail. Do not add more December posts in Metricool. 18 Dec evening: nothing added; Teesri Ghanti (18 Dec 17:30) published."
-    }
+  {
+   "date": "2026-12-14",
+   "series": "kuldhara",
+   "part": 1,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short"
+   ],
+   "via": "Metricool connector (scheduled task run 2026-12-09 evening)",
+   "networks": [
+    "instagram",
+    "youtube"
+   ],
+   "metricool_post_id": 461912672,
+   "note": "Moved from 2026-12-11 to 2026-12-12 for the Dow Hill / Kuldhara alternation; re-rendered with \"परसों रात\" and given a cover image; moved again to 2026-12-14 for the Lucknow experiment Actually posted 2026-12-13 22:00 as Metricool post 465456375.",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dg5UKFip_se/",
+    "youtube": "https://www.youtube.com/shorts/S4ma-WvmUco"
+   }
   },
-  "variety_log": [
-    {
-      "id": "chauthichappal",
-      "premise_object": "slippers at the door",
-      "rule_giver": "family rule",
-      "setting": "home entrance",
-      "twist_type": "extra member in the house",
-      "hook_pattern": "count mismatch (3 people, 4 pairs)",
-      "title_pattern": "ordinal",
-      "palette": "lantern orange / teal night"
-    },
-    {
-      "id": "aainekichadar",
-      "premise_object": "mirror",
-      "rule_giver": "नानी",
-      "setting": "bedroom",
-      "twist_type": "reflection acts first",
-      "hook_pattern": "my reflection woke before me",
-      "title_pattern": "object",
-      "palette": "?"
-    },
-    {
-      "id": "paanchviparchhai",
-      "premise_object": "shadow",
-      "rule_giver": "नाना",
-      "setting": "room, candle",
-      "twist_type": "extra presence",
-      "hook_pattern": "count mismatch (4 people, 5 shadows)",
-      "title_pattern": "ordinal",
-      "palette": "candle orange"
-    },
-    {
-      "id": "teesrighanti",
-      "premise_object": "doorbell",
-      "rule_giver": "दादी",
-      "setting": "front door",
-      "twist_type": "rule-giver was the ghost",
-      "hook_pattern": "don't open on the 3rd",
-      "title_pattern": "ordinal",
-      "palette": "rainy teal"
-    },
-    {
-      "id": "khaalijhoola",
-      "premise_object": "swing",
-      "rule_giver": "बाबा",
-      "setting": "courtyard",
-      "twist_type": "even the ghost is hiding",
-      "hook_pattern": "the swing moves by itself",
-      "title_pattern": "object",
-      "palette": "?"
-    },
-    {
-      "id": "chauthimanzil",
-      "premise_object": "floor/lift",
-      "rule_giver": "गार्ड",
-      "setting": "building",
-      "twist_type": "wrong floor after all",
-      "hook_pattern": "missing lift button",
-      "title_pattern": "ordinal",
-      "palette": "steel grey / warm yellow"
-    },
-    {
-      "id": "tedhitasveer",
-      "premise_object": "photo frame",
-      "rule_giver": "दादी",
-      "setting": "home wall",
-      "twist_type": "दादी locked in the photo",
-      "hook_pattern": "photo is always crooked",
-      "title_pattern": "object",
-      "palette": "?"
-    },
-    {
-      "id": "jagaanamat",
-      "premise_object": "sleeper under a white sheet",
-      "rule_giver": "TT (ticket checker)",
-      "setting": "night train",
-      "twist_type": "time loop",
-      "hook_pattern": "someone is asleep in my seat",
-      "title_pattern": "command",
-      "palette": "sickly green + white"
-    },
-    {
-      "id": "kuenkiawaaz",
-      "premise_object": "echo / voice in a well",
-      "rule_giver": "little brother",
-      "setting": "village well and field",
-      "twist_type": "viewer pulled in (the narrator's voice is the stolen one)",
-      "hook_pattern": "I asked, it answered",
-      "title_pattern": "object + sound",
-      "palette": "mustard day / violet night"
-    },
-    {
-      "id": "farsh",
-      "premise_object": "wet floor reflection",
-      "rule_giver": "hotel manager",
-      "setting": "old hotel corridor",
-      "twist_type": "answering her proves he sees her",
-      "hook_pattern": "don't look into the floor",
-      "title_pattern": "command",
-      "palette": "amber/teal, 3D"
-    },
-    {
-      "id": "lalkamra",
-      "premise_object": "sealed red room, height marks",
-      "rule_giver": "none (daughter knows)",
-      "setting": "new rented house",
-      "twist_type": "someone we trust is not who we think",
-      "hook_pattern": "child's impossible question",
-      "title_pattern": "object",
-      "palette": "blue then blood red"
-    },
-    {
-      "id": "khuligaadi",
-      "premise_object": "empty car",
-      "rule_giver": "stranger on the back seat",
-      "setting": "forest highway",
-      "twist_type": "the danger was inside all along",
-      "hook_pattern": "empty car, engine running",
-      "title_pattern": "object",
-      "palette": "night blue, tail-light red"
-    },
-    {
-      "id": "peeliparchi",
-      "premise_object": "sticky notes",
-      "rule_giver": "internet stranger",
-      "setting": "flat",
-      "twist_type": "he wrote them himself (true post)",
-      "hook_pattern": "I live alone, who writes these",
-      "title_pattern": "object",
-      "palette": "grey + yellow"
-    },
-    {
-      "id": "shaadiphoto",
-      "premise_object": "group chat photos",
-      "rule_giver": "none",
-      "setting": "wedding / phone",
-      "twist_type": "double is in the room",
-      "hook_pattern": "I'm in a photo taken after I left",
-      "title_pattern": "object",
-      "palette": "magenta, chat screen"
-    },
-    {
-      "id": "khaalibistar",
-      "premise_object": "heart monitor of an empty bed",
-      "rule_giver": "senior sister (a note on the monitor)",
-      "setting": "hospital ward, night shift",
-      "twist_type": "narrator was the ghost (he is the coma patient in that bed)",
-      "hook_pattern": "empty bed, heartbeat on the monitor",
-      "title_pattern": "object",
-      "palette": "cold teal + monitor green"
-    },
-    {
-      "id": "angithi",
-      "premise_object": "brazier (angithi) that must burn all night",
-      "rule_giver": "old homestay owner",
-      "setting": "snowy hill-station homestay",
-      "twist_type": "rule protects the ghost, not us (now it follows him home)",
-      "hook_pattern": "someone else was warming their hands",
-      "title_pattern": "object",
-      "palette": "ember orange -> snow blue"
-    }
+  {
+   "date": "2026-12-13",
+   "series": "dowhill",
+   "part": 1,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "metricool_post_id": 461912680,
+   "note": "Stand-in images (variants of death_road.png); Figma limit blocked the generated images; moved to 2026-12-13 for the Lucknow experiment Actually posted 2026-12-12 22:00 as Metricool post 463328957.",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dg2vQDZOoHl/",
+    "youtube": "https://www.youtube.com/shorts/vStW6eY3Ok0"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "series": "lucknow",
+   "part": 1,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "metricool_post_id": 461915585,
+   "note": "Experiment: Aman's script, 99.5 s, art drawn with tools/lucknow_art.py. Compare its views/comments with the real-story episodes. YouTube posted but custom thumbnail failed (channel not verified).",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/DgyBH5aBJYm/",
+    "youtube": "https://www.youtube.com/shorts/NILe8sMtIpY"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "series": "lucknow",
+   "part": 2,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "metricool_post_id": 461915608,
+   "note": "103.6 s Actually posted 2026-12-11 22:00 as Metricool post 463324246.",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dg0KkKEBKpO/",
+    "youtube": "https://www.youtube.com/shorts/vAY-GH8fyCE"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "series": "dowhill",
+   "part": 2,
+   "scheduled": [
+    "hi 02:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "via": "Metricool connector (scheduled task run 2026-12-10 evening)",
+   "networks": [
+    "instagram",
+    "youtube"
+   ],
+   "metricool_post_id": 462398241,
+   "note": "54.4 s. Figma still at its MCP limit: school_exterior, corridor, red_eyes drawn with tools/dowhill_art.py; headless_boy/boy_mist -> road_headless/road_boy_close. December free-plan count after this: 16/20. Actually posted 2026-12-14 22:00 as Metricool post 467072657.",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dg74zYPKxyI/",
+    "youtube": "https://www.youtube.com/shorts/lrBkmNAX6xI"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "series": "kuldhara",
+   "part": 2,
+   "scheduled": [
+    "hi 22:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "via": "Metricool connector (scheduled task run 2026-12-11 evening)",
+   "networks": [
+    "instagram",
+    "youtube"
+   ],
+   "metricool_post_id": 467072687,
+   "note": "54.9 s, existing 8 Kuldhara images reused, existing cover. December free-plan count after this: 18/20 (12-16 Dow Hill P3 fills it).",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dg-dtCLhpwc/",
+    "youtube": "https://www.youtube.com/shorts/PHf7jQmaQNc"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "series": "dowhill",
+   "part": 3,
+   "scheduled": [
+    "hi 22:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "via": "Metricool connector (scheduled task run 2026-12-12 evening)",
+   "networks": [
+    "instagram",
+    "youtube"
+   ],
+   "metricool_post_id": 467072716,
+   "note": "55.1 s. Figma reachable again: grey_lady, kurseong_hills, headless_boy, red_eyes, school_exterior fetched (woodcutter, boy_mist, corridor still pending, not needed). Dow Hill finished. December free-plan count after this: 20/20."
+  },
+  {
+   "date": "2026-12-13",
+   "type": "weekly_review",
+   "via": "scheduled task run 2026-12-13 evening",
+   "scheduled": [],
+   "note": "Nothing scheduled: December free-plan budget 20/20 (10 nights x 2 networks, 12-08..12-16, confirmed in Metricool). Kuldhara P3 pre-rendered for 2027-01-01 (56.9 s, ghost line added for the curse, cover ready).",
+   "metrics_7d_instagram_views": {
+    "bhangarh_p1": 265,
+    "bhangarh_p2": 809,
+    "bhangarh_p3": 125,
+    "lucknow_p1": 263,
+    "lucknow_p2": 268,
+    "dowhill_p1": 146
+   },
+   "metrics_note": "YouTube per-video metrics not yet available in Metricool (null).",
+   "takeaway": "Best: Bhangarh P2 (809 IG views, 25 likes, 3 shares) - royal Rajasthan fort + princess/tantrik legend. Lucknow (fictional, Aman's script) ~265 views per part with the best avg watch time (17.3 s P1) and most comments. Dow Hill P1 with stand-in images was weakest (146). Final parts drop (Bhangarh P3 125). Moved Brij Raj Bhawan (Kota palace, Rajasthan) to the top of the todo queue."
+  },
+  {
+   "date": "2026-12-14",
+   "type": "prepare_only",
+   "via": "scheduled task run 2026-12-14 evening",
+   "scheduled": [],
+   "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada standalone written + rendered (39.8 s) + cover; 6 scenes drawn with cairo, Figma boy_face (5:2) pending."
+  },
+  {
+   "date": "2026-12-15",
+   "type": "prepare_only",
+   "via": "scheduled task run 2026-12-15 evening",
+   "scheduled": [],
+   "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Shaniwar Wada re-rendered (39.8 s) + new cover with the Figma boy_face. Brij Raj Bhawan (Kota) script written, test voice render 36.6 s; its 3 Figma images are generated (6:2, 6:3, 6:4) but not downloaded."
+  },
+  {
+   "date": "2026-12-16",
+   "series": "annabellevsbrahm",
+   "part": 1,
+   "scheduled": [
+    "hi 00:00 IST Instagram Reel + YouTube Short, with cover"
+   ],
+   "networks": [
+    "instagram",
+    "youtube"
+   ],
+   "metricool_post_id": 469800708,
+   "note": "Extra post requested by Aman; 42.6 s. Check it actually publishes (free-plan limit). Published 00:00 on both (YouTube without custom cover: channel not verified).",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/Dg-rnUbgmDz/",
+    "youtube": "https://www.youtube.com/shorts/uIQQ4lktk4M"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "type": "prepare_only",
+   "series": "delhicantt",
+   "part": 1,
+   "via": "scheduled task run 2026-12-16 evening",
+   "scheduled": [],
+   "duration_s": 36.7,
+   "note": "Nothing scheduled: December free-plan budget 20/20 (first empty evening 12-17). Delhi Cantt written, rendered + cover. Chosen from rotation.plan (classic viral Delhi ghost story). 6 scenes composited from saved photoreal art (tools/delhicantt_art.py) because Figma get_screenshot hit its limit after 1 generate_image; node 7:2 pending. Dow Hill P3 (470552145) still PENDING for 22:00 tonight at 18:45; it would be #21, so check tomorrow whether it published."
+  },
+  {
+   "date": "2026-12-16",
+   "series": "chauthichappal",
+   "part": 1,
+   "via": "Meta Business Suite",
+   "published": {
+    "instagram": "https://www.instagram.com/reel/DhA5QW0hsnK/"
+   },
+   "time": "20:40 IST",
+   "duration_s": 66.6,
+   "note": "First drawn 'house rule' story."
+  },
+  {
+   "date": "2026-12-17",
+   "series": "jagaanamat",
+   "part": 1,
+   "via": "Metricool (scheduled task run 2026-12-17 evening)",
+   "scheduled": [
+    "2026-12-19 17:30 IST Instagram Reel, with cover"
+   ],
+   "metricool_post_id": 472853630,
+   "duration_s": 63.8,
+   "scores": {
+    "hook": 8,
+    "tension": 9,
+    "twist": 9,
+    "visuals": 8
+   },
+   "why": "Breaks the home/ordinal run: train setting, TT as rule-giver, no number in the title; a loop ending should drive replays.",
+   "note": "Pronunciation checked with a Hindi speech recogniser, not by ear."
+  },
+  {
+   "date": "2026-12-17",
+   "series": "kuenkiawaaz",
+   "part": 1,
+   "via": "Metricool (scheduled task run 2026-12-17 evening)",
+   "scheduled": [
+    "2026-12-20 17:30 IST Instagram Reel, with cover"
+   ],
+   "metricool_post_id": 472853704,
+   "duration_s": 64.0,
+   "scores": {
+    "hook": 9,
+    "tension": 8,
+    "twist": 9,
+    "visuals": 8
+   },
+   "why": "Sound-led format break; opens in daylight; the question 'whose voice is this?' is made for comments.",
+   "note": "The AI voice says कुएँ a little unclearly; 'कुएं' was the clearest spelling. The caption shows the word."
+  },
+  {
+   "date": "2026-12-18",
+   "series": "khaalibistar",
+   "part": 1,
+   "slot": "2026-12-23 17:30",
+   "via": "scheduled task run 2026-12-18 evening",
+   "scheduled": [],
+   "status": "needs Manan recording",
+   "duration_s_estimate": 64,
+   "scores": {
+    "hook": 8,
+    "tension": 8,
+    "twist": 8,
+    "visuals": 8
+   },
+   "why": "Next empty slot in rotation.plan. New setting (hospital), new rule-giver (a note from the senior sister), new twist (narrator is the coma patient); no number title; teal palette after the magenta wedding reel.",
+   "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.9 LUFS."
+  },
+  {
+   "date": "2026-12-18",
+   "series": "angithi",
+   "part": 1,
+   "slot": "2026-12-23 20:30",
+   "via": "scheduled task run 2026-12-18 evening",
+   "scheduled": [],
+   "status": "needs Manan recording",
+   "duration_s_estimate": 67,
+   "scores": {
+    "hook": 8,
+    "tension": 8,
+    "twist": 8,
+    "visuals": 8
+   },
+   "why": "Winter-timed hill-station story; different setting, rule-giver and twist (rule protected the ghost) from the hospital reel the same day; warm-to-cold palette.",
+   "note": "Sarvam blocked here (403), so no video was rendered. Stills checked with temporary voice-A timing (not saved). Mix test -13.6 LUFS."
+  }
+ ],
+ "publisher": "metricool",
+ "metricool_plan": "free",
+ "accounts": {
+  "youtube": "@andherafiles_tv (anujmishratest@gmail.com) — STOPPED 2026-12-16, do not post",
+  "instagram": "@andherafilestv"
+ },
+ "posts_per_day": "one video (Hindi) on Instagram only (YouTube stopped by Aman 2026-12-16)",
+ "metricool_brand_id": "8657287",
+ "notes": [
+  "2026-12-08: Kuldhara episodes.json + 8 images ready, Part 1 Hindi pre-rendered (56 s). Figma Starter-plan MCP call limit hit; 3 extra Kuldhara images (council, curse_stone, dry_well = Figma nodes 2:10, 2:11, 2:12) were generated but not downloaded, so Parts 2-3 reuse the 8 saved images.",
+  "2026-12-10: Figma still at its MCP limit. When Figma is blocked, scenes can be drawn locally with cairo (see tools/lucknow_art.py) instead of reusing images.",
+  "2026-12-10 evening: Free plan: December budget is 20 posts; 16 used after 2026-12-15, so 12-16 and 12-17 fill it. From 12-18 nothing fits until 1 Jan unless Aman upgrades or picks YouTube-only nights.",
+  "2026-12-11: Aman moved posting from 02:00 to 22:00 IST starting 11 Dec. Queued posts moved 4 h earlier (each to 22:00 the evening before); voice/caption promises changed to 'परसों रात दस/10 बजे'.",
+  "2026-12-11 evening: models/ is a tracked symlink to /home/claude/hs/models; create that folder and download the Kokoro files there. December free-plan count is 18/20 after 12-15 (8 published 12-08..12-11 02:00 + 5 nights at 22:00 from 12-11 to 12-15). 12-16 (Dow Hill P3) makes 20, so 12-17 (Kuldhara P3) does NOT fit, not even YouTube-only, unless Aman upgrades; next free night is 2027-01-01.",
+  "2026-12-12 evening: Dow Hill P3 scheduled for 12-16 (Dow Hill done; Shaniwar Wada replaces it in rotation, episodes.json not written yet). December budget now 20/20: Kuldhara P3 (promised for 12-17 by the P2 caption) cannot post until 2027-01-01 on the free plan.",
+  "2026-12-13 evening: December 20/20 confirmed in Metricool; nothing schedulable until 2027-01-01. Kuldhara P3 rendered and committed (renders/kuldhara_p3_hi.mp4). Kuldhara P2 (12-15) still promises Part 3 'परसों' (12-17) in voice and caption; that promise breaks unless Aman upgrades. Notified Aman once about the limit.",
+  "2026-12-14: Aman approved: hook text from frame 1, voice at 0.1 s, brighter images, 30-40 s standalone stories, no 'PART x/y' header. render.py/audio_fx.py/cover.py/PLAYBOOK updated. Character voices {f:…}/{m:…} added. Figma hit its limit after 3 images; face_off.png (node 4:5) still pending.",
+  "2026-12-14 evening: Metricool confirms 12-14..12-16 queued; December 20/20, so 12-17..12-31 stay empty on the free plan. Prepared Shaniwar Wada as one standalone video (39.8 s, hook-first) for 2027-01-03. Figma limit hit after 1 image (boy_face, node 5:2, not downloaded).",
+  "2026-12-15 evening: Figma get_screenshot allowed 1 call, then hit the Starter limit; generate_image still worked after that. Pending screenshots, in order: brijrajbhawan major_ghost 6:2, guard_asleep 6:3, siege 6:4, then annabellevsbrahm face_off 4:5 (optional, its render is ready). Fetch those first each evening and do not generate more until they are saved. Opening images: keep the face below ~45 % of the height, because the hook text covers the 25-43 % band.",
+  "2026-12-16 00:08: Annabelle vs Brahmarakshas published on IG + YouTube although the December count was already 20/20, so Metricool did not block this extra post. The '20/month' cap may not be enforced as assumed; re-check before treating 12-17..12-31 as blocked.",
+  "2026-12-16: Aman stopped YouTube (not reaching an audience). Instagram only from Dow Hill P3 (12-16 22:00, YouTube removed from that post). Budget now counts Instagram only: 11 IG posts in December so far (incl. 12-16 22:00), so 12-17..12-25 fit (20/network).",
+  "2026-12-16: Aman: changes are working (Kuldhara P2 passed 1,000 IG views) but ~50% still drop at 4-5 s. Added opening beats (cuts every 1.5 s until ~5 s), hook2 line at 3.2 s, no filler first sentence. Compare the 3-s skip rate and avg watch time of 12-16 onward against Kuldhara P2 (39.8 % / 15.2 s).",
+  "2026-12-16: Aman: use the Hindi AI voice (A) for reels, and pick the most talked-about / viral stories from the internet. Viral queue added to story_bank.json (Delhi Cantt woman in white, Bengaluru MG Road call centre, Sakleshpur headless shadow, Agrasen ki Baoli, Saffron BPO, Mukesh Mills, Morgan House, Ramoji). Daily task now searches for what is viral before each new story.",
+  "2026-12-16: Aman: tell stories like true horror and let viewers decide — no 'unverified' hedges or caption disclaimers; end with 'सच या वहम? कमेंट में बताओ'. AI label stays on posts.",
+  "2026-12-16: Aman scrapped Shaniwar Wada and Brij Raj Bhawan; viral stories run from 18 Dec (Delhi Cantt, MG Road call centre, Sakleshpur, ...). Their files stay in the repo, unused.",
+  "2026-12-16 (corrected): Metricool free plan = 20 published posts per calendar month for the WHOLE brand, and a post to 2 networks counts 2. December used exactly 20 (10 reels x Instagram+YouTube, 12-08..12-16 00:00 Annabelle). Earlier note saying 'December reopened for Instagram' was wrong. Dow Hill P3 (12-16 22:00) would be #21 and may be refused. Nothing more fits until 2027-01-01 unless Aman upgrades or posts by hand.",
+  "2026-12-16 evening: Figma fetch order for the next run: delhicantt window_face 7:2 first (skip 6:2-6:4, Brij Raj Bhawan is scrapped). Fetch before generating anything. tools/delhicantt_art.py has reusable helpers (cut-out + relight of grey_lady, car window, wing mirror, rear-view mirror) for road/car stories such as Sakleshpur.",
+  "2026-12-16 evening: Aman liked the flat-drawn 'one odd house rule' style (like scarybearhorror's reels, never the same story). First one: Chauthi Chappal, tonight 22:00; everything else moved one night later.",
+  "2026-12-16 19:57: Meta Business Suite works for @andherafilestv (free, no 20/month cap) but only through Aman's Chrome, and he must pick the video file himself. Use it when the Metricool budget is full. Chauthi Chappal goes out that way tonight, so it does NOT count towards or test the Metricool cap.",
+  "2026-12-16 20:10: Aman removed Delhi Cantonment; do not post it (files stay in the repo). He is considering two reels a day; not confirmed yet.",
+  "2026-12-16 20:17: Aman approved two reels a day (17:30 + 20:30) from 17 Dec and the new bio. Delhi Cantonment stays removed.",
+  "2026-12-16 23:15: Aman dropped the rest of Dow Hill and Kuldhara (no Part 3 of either: never post them). He wants reels like Chauthi Chappal, built on what works in viral reels. Decision: drawn 'house rule' stories in BOTH slots; real-place stories (MG Road, Sakleshpur) are paused unless he asks. The Metricool post of Dow Hill P3 (uuid -8254139199483392508) is a draft and must stay off.",
+  "2026-12-16 23:55: Aman wants these reels scheduled in Meta Business Suite, NOT Metricool. The six Metricool copies (metricool_draft_uuid in the plan) are drafts and must stay off. Metricool's planner itself shows '10 out of your 20 available posts' used in December, so the earlier '20/20' count was wrong (a post to two networks counts once).",
+  "2026-12-17 00:05 (replaces the 23:55 note): Aman chose Meta for Paanchvi Parchhai (17 Dec 17:30) and Metricool for the other five (17 Dec 20:30 to 19 Dec 20:30), two reels a day. All six are scheduled. In Metricool only the copies of Paanchvi Parchhai, Dow Hill P3 and Chauthi Chappal are drafts and must stay off. Metricool will show 15 of 20 used for December after these.",
+  "2026-12-17 18:40: Aman: don't let quality slip and don't get repetitive. PLAYBOOK 'Quality and variety gate' added (score >= 7 on hook/tension/twist/visuals or don't post; variety_log; no new ordinal/number titles until 2027-01-01; rotate rule-giver, setting, twist, format). Fill the '?' fields of variety_log from the episodes when next touched.",
+  "2026-12-17 18:40: Chauthi Manzil moved to 24 Dec 17:30 (Metricool 472806541) so ordinal titles don't run 4 days in a row; 19 Dec 17:30 is now 'to prepare' for a fresh, different reel.",
+  "2026-12-17 19:10: Metricool budget re-checked in getScheduledPosts: 10 posts published through it 8-16 Dec + 5 pending = 15, so the two new reels make 17 of 20. The stored task prompt still says '20/20 full'; that count was corrected on 2026-12-16 23:55. The slots 20 Dec 20:30 to 22 Dec 20:30 are 5 more reels, but only 3 fit: the last 2 need Meta Business Suite.",
+  "2026-12-17 22:35: Aman chose Manan as the narrator. Code is ready but Sarvam is not connected yet (needs his account + network secret). Reels scheduled 18-24 Dec still have voice A; re-voice the ones not yet out once he approves a real Manan sample.",
+  "2026-12-17 23:05: 18 Dec reels (Teesri Ghanti, Khaali Jhoola) re-voiced with Manan and swapped in Metricool. IMPORTANT: api.sarvam.ai and its key work ONLY in Claude's 'Default' cloud environment (sessions started at claude.ai/code), NOT in the environment of Aman's chats and of the nightly scheduled task. To voice a story: start a claude.ai/code session on this repo and run HS_VOICE=manan python3 tools/voice_only.py <id> (episodes.json needs 'hold'), push series/<id>/voice, then render anywhere with HS_SAVED=1. Still with voice A: 19, 20 and 24 Dec.",
+  "2026-12-18 00:20: farsh, lalkamra, khuligaadi, peeliparchi and shaadiphoto scheduled in Metricool at Aman's request (reels until Tue 22 Dec), all PENDING. The farsh video was sent to him at the same time.",
+  "2026-12-18 09:15: jagaanamat, tedhitasveer, kuenkiawaaz and chauthimanzil re-voiced with Manan (recorded in the Claude Code session, speech-to-text checked) and swapped into their Metricool posts (new ids, same uuids, covers, captions, times). Every scheduled reel now uses Manan.",
+  "2026-12-18 evening: khaalibistar (23 Dec 17:30) and angithi (23 Dec 20:30) written and drawn, covers made; both need a Manan recording (Sarvam blocked in the nightly task). Metricool: Teesri Ghanti published (https://www.instagram.com/reel/DhFtNHEsigN/); 18 Dec 20:30 to 22 Dec 20:30 and 24 Dec 17:30 all PENDING. 24 Dec 20:30 is 'to prepare'."
+ ],
+ "rotation": {
+  "rule": "ONE reel a day at 19:30 IST, Instagram only (Aman, 2026-12-19; replaces the two-a-day rule). Follow 'plan' first. Alternate formats (drawn / 3D / real-place), no look-alike back-to-back.",
+  "active": [],
+  "plan": [
+   {
+    "night": "2026-12-11 22:00",
+    "series": "lucknow",
+    "part": 2,
+    "status": "scheduled",
+    "metricool_post_id": 463324246
+   },
+   {
+    "night": "2026-12-12 22:00",
+    "series": "dowhill",
+    "part": 1,
+    "status": "scheduled",
+    "metricool_post_id": 463328957
+   },
+   {
+    "night": "2026-12-13 22:00",
+    "series": "kuldhara",
+    "part": 1,
+    "status": "scheduled",
+    "metricool_post_id": 465456375,
+    "note": "Aman's own voice (series/kuldhara/voice/p1_aman.mp3), 68.6 s"
+   },
+   {
+    "night": "2026-12-14 22:00",
+    "series": "dowhill",
+    "part": 2,
+    "status": "scheduled",
+    "metricool_post_id": 467072657,
+    "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
+   },
+   {
+    "night": "2026-12-15 22:00",
+    "series": "kuldhara",
+    "part": 2,
+    "status": "scheduled",
+    "metricool_post_id": 467072687,
+    "note": "Re-rendered 2026-12-14 with on-screen hook, brighter images, no PART label."
+   },
+   {
+    "night": "2026-12-16 00:00",
+    "series": "annabellevsbrahm",
+    "part": 1,
+    "status": "published",
+    "note": "Aman moved it to midnight (12 AM, 16 Dec). Metricool accepted it despite the 20/20 December count. 2027-01-02 is free again.",
+    "metricool_post_id": 469800708
+   },
+   {
+    "night": "2026-12-16 20:40",
+    "series": "chauthichappal",
+    "part": 1,
+    "status": "published",
+    "metricool_post_id": 471152046,
+    "metricool_uuid": "440413438665113877",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/renders/chauthichappal_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6caa9a4346a75fe8520186bc376c371de4bea048/covers/chauthichappal_p1_hi.jpg",
+    "caption": "घर में तीन लोग… दरवाज़े पर चार जोड़ी चप्पल 🩴\nचौथी को कभी मत छूना।\n\nआज रात अपने घर की चप्पलें गिनना… कितनी निकलीं? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #scarystories #horrorreels",
+    "note": "Original fiction, flat-drawn animated style test (66.6 s, made by tools/chappal_anim.py, not render.py). Aman asked for it tonight; would be #21 this month, so it may be refused. Scheduled in Meta Business Suite instead at 19:57; the Metricool copy (uuid 440413438665113877) is a draft and must stay off. Meta had no AI-label option: add it in the Instagram app after it posts. Moved to 20:40 in Meta at Aman's request.",
+    "via": "Meta Business Suite (Aman's Chrome), scheduled 16 Dec 22:00",
+    "instagram": "https://www.instagram.com/reel/DhA5QW0hsnK/"
+   },
+   {
+    "night": "2026-12-17 17:30",
+    "series": "paanchviparchhai",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "कमरे में 4 लोग थे… और दीवार पर 5 परछाइयाँ 🕯️\nजो परछाई हिले… वो हमारी नहीं है।\n\nमेरी दूसरी परछाई किसकी थी? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn 'house rule' story.",
+    "files_sent": "2026-12-16",
+    "sent_as": "1_paanchviparchhai.mp4",
+    "metricool_draft_uuid": "1380409119308860579",
+    "via": "Meta Business Suite (17 Dec 17:30)"
+   },
+   {
+    "night": "2026-12-17 20:30",
+    "series": "aainekichadar",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "उस रात मेरा अक्स… मुझसे पहले जाग गया 🪞\nनानी रोज़ आईने पर चादर क्यों डालती थीं?\n\nआपके कमरे में आईना बिस्तर के सामने है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn 'house rule' story.",
+    "files_sent": "2026-12-16",
+    "sent_as": "2_aainekichadar.mp4",
+    "via": "Metricool",
+    "metricool_post_id": 471630158,
+    "metricool_uuid": "-7717384700445046888"
+   },
+   {
+    "night": "2026-12-18 17:30",
+    "series": "teesrighanti",
+    "part": 1,
+    "status": "published",
+    "caption": "दो घंटी तक ठीक है… तीसरी पर दरवाज़ा मत खोलना 🔔\nदादी हमेशा यही कहती थीं।\n\nआप होते तो दरवाज़ा खोलते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn 'house rule' story.",
+    "files_sent": "2026-12-16",
+    "sent_as": "3_teesrighanti.mp4",
+    "via": "Metricool",
+    "metricool_post_id": 473231780,
+    "metricool_uuid": "-7403260782008385306",
+    "voice": "manan",
+    "old_video_url": null,
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/teesrighanti_p1_hi_manan.mp4",
+    "instagram": "https://www.instagram.com/reel/DhFtNHEsigN/"
+   },
+   {
+    "night": "2026-12-18 20:30",
+    "series": "khaalijhoola",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "जब तक झूला चल रहा है… डरने की कोई बात नहीं 🌙\nडरना उस रात, जब वो रुक जाए।\n\nअब झूले पर कौन बैठा है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn 'house rule' story.",
+    "files_sent": "2026-12-16",
+    "sent_as": "4_khaalijhoola.mp4",
+    "via": "Metricool",
+    "metricool_post_id": 473231811,
+    "metricool_uuid": "-506111295098762960",
+    "voice": "manan",
+    "old_video_url": null,
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/9795f412f1588312241c9b9c80a82cf894b86f04/renders/khaalijhoola_p1_hi_manan.mp4"
+   },
+   {
+    "night": "2026-12-19 19:30",
+    "series": "jagaanamat",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "रात की आख़िरी ट्रेन… और मेरी सीट पर कोई सो रहा था 🚆\nटीटी ने बस इतना कहा… उसे जगाना मत।\n\nआप होते तो चादर हटाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn story. Night train, TT gives the rule, time loop (last line = first line).",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/jagaanamat_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/jagaanamat_p1_hi.jpg",
+    "via": "Metricool",
+    "metricool_post_id": 475414153,
+    "metricool_uuid": "-7637225763824776219",
+    "files_sent": "2026-12-17",
+    "voice": "manan"
+   },
+   {
+    "night": "2026-12-20 19:30",
+    "series": "farsh",
+    "status": "scheduled",
+    "note": "फ़र्श में मत देखना: first 3D reel (tools/farsh_3d.py)",
+    "part": 1,
+    "voice": "manan",
+    "metricool_post_id": 475414156,
+    "metricool_uuid": "-6785742673450546631",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/208b5b4d8855431032feb1e69e8e60f4433a30f0/renders/farsh_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/208b5b4d8855431032feb1e69e8e60f4433a30f0/covers/farsh_p1_hi.jpg",
+    "caption": "होटल की पहली नाइट ड्यूटी… और एक ही नियम। गीले फ़र्श में मत देखना 🧹\nरात के दो बजे, मैंने देख लिया।\n\nआप होते तो नीचे देखते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+   },
+   {
+    "night": "2026-12-21 19:30",
+    "series": "lalkamra",
+    "status": "scheduled",
+    "note": "लाल कमरा: says '21 दिसंबर' in the picture, so it must go out on 21 Dec",
+    "part": 1,
+    "voice": "manan",
+    "metricool_post_id": 475414169,
+    "metricool_uuid": "-536405691191769636",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/lalkamra_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/lalkamra_p1_hi.jpg",
+    "caption": "नए घर की पहली रात… बेटी ने पूछा, मेरा लाल कमरा कहाँ है? 🚪\nउस घर में कोई लाल कमरा था ही नहीं।\n\nबेटी को पहले से कैसे पता था? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+   },
+   {
+    "night": "2026-12-22 19:30",
+    "series": "tedhitasveer",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "दादी कहती थीं… इस तस्वीर को कभी सीधा मत करना 🖼️\nदीवाली की सफ़ाई में, मैंने कर दिया।\n\nआप होते तो दोबारा सीधी करते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn 'house rule' story.",
+    "files_sent": "2026-12-16",
+    "sent_as": "6_tedhitasveer.mp4",
+    "via": "Metricool",
+    "metricool_post_id": 475414174,
+    "metricool_uuid": "1262032225438485219",
+    "voice": "manan",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/tedhitasveer_p1_hi.mp4"
+   },
+   {
+    "night": "2026-12-23 19:30",
+    "series": "khuligaadi",
+    "status": "scheduled",
+    "note": "खुली गाड़ी",
+    "part": 1,
+    "voice": "manan",
+    "metricool_post_id": 475414184,
+    "metricool_uuid": "-3030657681761025467",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/khuligaadi_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/khuligaadi_p1_hi.jpg",
+    "caption": "रात के एक बजे, जंगल का रास्ता… और बीच सड़क पर एक खाली गाड़ी 🚗\nइंजन चालू। दरवाज़ा खुला। अंदर कोई नहीं।\n\nआप होते तो गाड़ी रोकते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+   },
+   {
+    "night": "2026-12-24 19:30",
+    "series": "kuenkiawaaz",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "मैंने कुएं में पूछा… कोई है?\nऔर कुएं ने जवाब दे दिया 🕳️\n\nआख़िर तक सुनना… ये आवाज़ किसकी है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn story. Village well, little brother gives the rule, sound-led; the narrator's voice is the twist.",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/kuenkiawaaz_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/6c280808f028e25d4c03078c450ae3065a5dc78e/covers/kuenkiawaaz_p1_hi.jpg",
+    "via": "Metricool",
+    "metricool_post_id": 475414189,
+    "metricool_uuid": "859846522418054444",
+    "files_sent": "2026-12-17",
+    "voice": "manan"
+   },
+   {
+    "night": "2026-12-25 19:30",
+    "series": "peeliparchi",
+    "status": "scheduled",
+    "note": "पीली पर्ची: retelling of the 2015 carbon monoxide post-it post, ends with a geyser safety tip",
+    "part": 1,
+    "voice": "manan",
+    "metricool_post_id": 475414195,
+    "metricool_uuid": "-6613348782490040724",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/peeliparchi_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/peeliparchi_p1_hi.jpg",
+    "caption": "मैं अकेला रहता हूँ… तो मेरे घर में ये पर्चियाँ कौन लिख रहा है? 📝\nइंटरनेट पर छपी एक असली घटना से प्रेरित। जवाब भूत से भी डरावना है।\n\nआपके घर में गैस गीज़र है? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+   },
+   {
+    "night": "2026-12-26 19:30",
+    "series": "shaadiphoto",
+    "status": "scheduled",
+    "note": "शादी की फ़ोटो: phone/chat format",
+    "part": 1,
+    "voice": "manan",
+    "metricool_post_id": 475414202,
+    "metricool_uuid": "-3273096645176702434",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/renders/shaadiphoto_p1_hi.mp4",
+    "cover_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/4fa2bf0a6b56b9b023570a5ee0582338c6bda322/covers/shaadiphoto_p1_hi.jpg",
+    "caption": "मैं शादी से नौ बजे घर चला गया था… तो बारह बजे की फ़ोटो में मैं कैसे हूँ? 📸\nहर फ़ोटो में वो थोड़ा और पास आ रहा था।\n\nवो कौन था? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+   },
+   {
+    "night": "2026-12-27 19:30",
+    "series": "chauthimanzil",
+    "part": 1,
+    "status": "scheduled",
+    "caption": "हमारी लिफ़्ट में 4 का बटन ही नहीं है 🛗\nफिर उस रात लिफ़्ट… बीच में क्यों रुकी?\n\nआख़िर में वो किस मंज़िल पर है? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "note": "Original drawn 'house rule' story. Moved from 19 Dec to 24 Dec (variety: 4 ordinal titles in a row).",
+    "files_sent": "2026-12-16",
+    "sent_as": "5_chauthimanzil.mp4",
+    "via": "Metricool",
+    "metricool_post_id": 475414214,
+    "metricool_uuid": "993041046579200320",
+    "voice": "manan",
+    "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/chauthimanzil_p1_hi.mp4"
+   },
+   {
+    "night": "2026-12-28 19:30",
+    "series": "khaalibistar",
+    "part": 1,
+    "status": "needs Manan recording",
+    "voice": "manan",
+    "caption": "अस्पताल का कोने वाला बेड हमेशा ख़ाली रहता था… फिर भी उसका मॉनिटर रात भर बजता था 🩺\nपर्ची पर बस इतना लिखा था: इसे कभी बंद मत करना।\n\nआप होते तो स्विच दबाते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "cover": "covers/khaalibistar_p1_hi.jpg",
+    "note": "ख़ाली बिस्तर: original drawn story (hospital night shift, a note on the monitor of an empty bed). Script, drawing (tools/khaalibistar_anim.py) and cover ready; stills checked with temporary timing. Sarvam blocked in the nightly run: needs HS_VOICE=manan python3 tools/voice_only.py khaalibistar, then render with HS_SAVED=1."
+   },
+   {
+    "night": "2026-12-29 19:30",
+    "series": "angithi",
+    "part": 1,
+    "status": "needs Manan recording",
+    "voice": "manan",
+    "caption": "पहाड़ के होमस्टे में एक ही नियम था… रात भर अंगीठी बुझने मत देना 🔥\nउस रात आग बुझ गई। और अंधेरे में किसी के दाँत किटकिटाने लगे।\n\nआप होते तो उठकर लकड़ी डालते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+    "cover": "covers/angithi_p1_hi.jpg",
+    "note": "अंगीठी: original drawn story (snowy hill homestay, keep the brazier burning all night). Script, drawing (tools/angithi_anim.py) and cover ready; stills checked with temporary timing. Needs HS_VOICE=manan python3 tools/voice_only.py angithi, then render with HS_SAVED=1."
+   }
+  ],
+  "mode": "standalone",
+  "scrapped": [
+   "delhicantt",
+   "shaniwarwada",
+   "brijrajbhawan",
+   "dowhill (Part 3)",
+   "kuldhara (Part 3)"
+  ],
+  "paused": [
+   "mgroadcallcentre",
+   "sakleshpur"
   ]
+ },
+ "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
+ "voice": "manan (Sarvam Bulbul v4 Flash, manan_hi_conversational; chosen by Aman 2026-12-17)",
+ "limit_notified": "2026-12",
+ "networks": [
+  "instagram"
+ ],
+ "metricool_budget": {
+  "rule": "20 published posts per calendar month per brand; Metricool's own planner counts a post once even if it goes to two networks",
+  "2026-12": {
+   "used": 12,
+   "scheduled": 10,
+   "note": "By our count 22 of 20. Metricool accepted all of them. If it enforces the limit when publishing, the last two (22 Dec 20:30 and 24 Dec 17:30) are at risk: check them and use Meta Business Suite if they fail. Do not add more December posts in Metricool. 18 Dec evening: nothing added; Teesri Ghanti (18 Dec 17:30) published."
+  }
+ },
+ "variety_log": [
+  {
+   "id": "chauthichappal",
+   "premise_object": "slippers at the door",
+   "rule_giver": "family rule",
+   "setting": "home entrance",
+   "twist_type": "extra member in the house",
+   "hook_pattern": "count mismatch (3 people, 4 pairs)",
+   "title_pattern": "ordinal",
+   "palette": "lantern orange / teal night"
+  },
+  {
+   "id": "aainekichadar",
+   "premise_object": "mirror",
+   "rule_giver": "नानी",
+   "setting": "bedroom",
+   "twist_type": "reflection acts first",
+   "hook_pattern": "my reflection woke before me",
+   "title_pattern": "object",
+   "palette": "?"
+  },
+  {
+   "id": "paanchviparchhai",
+   "premise_object": "shadow",
+   "rule_giver": "नाना",
+   "setting": "room, candle",
+   "twist_type": "extra presence",
+   "hook_pattern": "count mismatch (4 people, 5 shadows)",
+   "title_pattern": "ordinal",
+   "palette": "candle orange"
+  },
+  {
+   "id": "teesrighanti",
+   "premise_object": "doorbell",
+   "rule_giver": "दादी",
+   "setting": "front door",
+   "twist_type": "rule-giver was the ghost",
+   "hook_pattern": "don't open on the 3rd",
+   "title_pattern": "ordinal",
+   "palette": "rainy teal"
+  },
+  {
+   "id": "khaalijhoola",
+   "premise_object": "swing",
+   "rule_giver": "बाबा",
+   "setting": "courtyard",
+   "twist_type": "even the ghost is hiding",
+   "hook_pattern": "the swing moves by itself",
+   "title_pattern": "object",
+   "palette": "?"
+  },
+  {
+   "id": "chauthimanzil",
+   "premise_object": "floor/lift",
+   "rule_giver": "गार्ड",
+   "setting": "building",
+   "twist_type": "wrong floor after all",
+   "hook_pattern": "missing lift button",
+   "title_pattern": "ordinal",
+   "palette": "steel grey / warm yellow"
+  },
+  {
+   "id": "tedhitasveer",
+   "premise_object": "photo frame",
+   "rule_giver": "दादी",
+   "setting": "home wall",
+   "twist_type": "दादी locked in the photo",
+   "hook_pattern": "photo is always crooked",
+   "title_pattern": "object",
+   "palette": "?"
+  },
+  {
+   "id": "jagaanamat",
+   "premise_object": "sleeper under a white sheet",
+   "rule_giver": "TT (ticket checker)",
+   "setting": "night train",
+   "twist_type": "time loop",
+   "hook_pattern": "someone is asleep in my seat",
+   "title_pattern": "command",
+   "palette": "sickly green + white"
+  },
+  {
+   "id": "kuenkiawaaz",
+   "premise_object": "echo / voice in a well",
+   "rule_giver": "little brother",
+   "setting": "village well and field",
+   "twist_type": "viewer pulled in (the narrator's voice is the stolen one)",
+   "hook_pattern": "I asked, it answered",
+   "title_pattern": "object + sound",
+   "palette": "mustard day / violet night"
+  },
+  {
+   "id": "farsh",
+   "premise_object": "wet floor reflection",
+   "rule_giver": "hotel manager",
+   "setting": "old hotel corridor",
+   "twist_type": "answering her proves he sees her",
+   "hook_pattern": "don't look into the floor",
+   "title_pattern": "command",
+   "palette": "amber/teal, 3D"
+  },
+  {
+   "id": "lalkamra",
+   "premise_object": "sealed red room, height marks",
+   "rule_giver": "none (daughter knows)",
+   "setting": "new rented house",
+   "twist_type": "someone we trust is not who we think",
+   "hook_pattern": "child's impossible question",
+   "title_pattern": "object",
+   "palette": "blue then blood red"
+  },
+  {
+   "id": "khuligaadi",
+   "premise_object": "empty car",
+   "rule_giver": "stranger on the back seat",
+   "setting": "forest highway",
+   "twist_type": "the danger was inside all along",
+   "hook_pattern": "empty car, engine running",
+   "title_pattern": "object",
+   "palette": "night blue, tail-light red"
+  },
+  {
+   "id": "peeliparchi",
+   "premise_object": "sticky notes",
+   "rule_giver": "internet stranger",
+   "setting": "flat",
+   "twist_type": "he wrote them himself (true post)",
+   "hook_pattern": "I live alone, who writes these",
+   "title_pattern": "object",
+   "palette": "grey + yellow"
+  },
+  {
+   "id": "shaadiphoto",
+   "premise_object": "group chat photos",
+   "rule_giver": "none",
+   "setting": "wedding / phone",
+   "twist_type": "double is in the room",
+   "hook_pattern": "I'm in a photo taken after I left",
+   "title_pattern": "object",
+   "palette": "magenta, chat screen"
+  },
+  {
+   "id": "khaalibistar",
+   "premise_object": "heart monitor of an empty bed",
+   "rule_giver": "senior sister (a note on the monitor)",
+   "setting": "hospital ward, night shift",
+   "twist_type": "narrator was the ghost (he is the coma patient in that bed)",
+   "hook_pattern": "empty bed, heartbeat on the monitor",
+   "title_pattern": "object",
+   "palette": "cold teal + monitor green"
+  },
+  {
+   "id": "angithi",
+   "premise_object": "brazier (angithi) that must burn all night",
+   "rule_giver": "old homestay owner",
+   "setting": "snowy hill-station homestay",
+   "twist_type": "rule protects the ghost, not us (now it follows him home)",
+   "hook_pattern": "someone else was warming their hands",
+   "title_pattern": "object",
+   "palette": "ember orange -> snow blue"
+  }
+ ]
 }

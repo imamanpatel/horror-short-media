@@ -140,11 +140,11 @@ other hook-first reels 47-65 % skip. Every reel so far held ONE still image for 
 - Caption footer: just hashtags (no disclaimer line); the AI label is set on the post.
 
 
-## Two reels a day (since 2026-12-17, Aman; replaces every older rule about one reel a day / 22:00)
-- Slots: 17:30 and 20:30 IST, Instagram only. Follow state.json rotation.plan ("night" holds the exact slot).
-- First 3 days compare styles: 17:30 = real-place story (render.py), 20:30 = original drawn "house rule" story (flat_kit).
-  After 3 days compare views, 3-s skip and average watch; if the drawn ones win, use them for both slots.
-- Quality first: if a reel is not good enough, leave the slot empty and say so. Two weak reels don't beat one strong one.
+## One reel a day at 19:30 IST (Aman, 2026-12-19; REPLACES "Two reels a day" and every 17:30 / 20:30 slot rule)
+- Slot: ONE reel daily at 19:30 IST, Instagram only. Follow state.json rotation.plan ("night" holds the exact slot). Anything elsewhere saying 17:30 or 20:30, or "two reels", is obsolete.
+- Why: views fell from about 2,800 to 1,400 across the last 5 reels (3-s skip rose 24% to 46%); two a day split a small audience. Fewer, stronger reels.
+- Every reel from now on: a countable, concrete hook in the first second (a number, an object, a rule), a share/tag trigger ("आज रात ये चेक करना / किसी दोस्त को टैग करो"), and no look-alike reel two days in a row (alternate drawn / 3D / real-place). Judge a reel on its 24-hour views.
+- Keep the plan covering the next 4 days. Quality first: if a reel is not good enough, leave the day empty and say so.
 
 ## Drawn "house rule" stories (original fiction, tools/flat_kit.py)
 Why: Instagram research on 2026-12-16 (top Hindi horror reels, 7M-17M views): family/home setting, one strange rule someone breaks,
