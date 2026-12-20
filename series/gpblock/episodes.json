@@ -23,15 +23,8 @@
  "images": {
   "house.png": "Figma 8:2",
   "four.png": "Figma 8:3",
-  "girl.png": "Figma 8:4 (pending: fetch with get_screenshot)"
+  "girl.png": "Figma 8:4 (fetched 2026-12-20)"
  },
- "images_pending_figma": [
-  {
-   "name": "girl.png",
-   "nodeId": "8:4",
-   "note": "generated 2026-12-19; screenshot hit the Figma Starter call limit. Until fetched, tools/gpblock_anim.py uses a stand-in."
-  }
- ],
  "hashtags_hi": "#horrorstory #meerut #hauntedplaces #bhootkikahani #hindihorror #darrawanikahani #horrorreels",
  "caption_hi": "मेरठ का वो बंद मकान… जिसकी खिड़की में रात को चार आदमी बैठे दिखते हैं 🕯️\nऔर फिर दरवाज़े से निकलती है लाल कपड़ों वाली लड़की।\n\nआप रात को उस गली से गुज़रते? हाँ या ना 👇\n\n#horrorstory #meerut #hauntedplaces #bhootkikahani #hindihorror #darrawanikahani #horrorreels",
  "parts": [
