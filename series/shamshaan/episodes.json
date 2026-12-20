@@ -1,0 +1,29 @@
+{
+ "series_id": "shamshaan",
+ "series_title_hi": "लौटते वक़्त मत गिनना",
+ "series_title_en": "Don't Count on the Way Back",
+ "total_parts": 1,
+ "format": "original fiction, flat-drawn animated reel",
+ "renderer": "tools/shamshaan_anim.py",
+ "voice": "manan",
+ "hold": {"hook": 0.3, "rule": 0.4, "why": 0.5, "walk": 0.3, "count": 0.5, "shadow": 0.5, "turn": 0.7, "end": 2.2},
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "शमशान से लौटते वक़्त किसी को मत गिनना 🔥 | Andhera Files",
+   "cover_hi": "बारह गए…\nतेरह लौटे",
+   "scenes": [
+    {"id": "hook", "hi": "बारह लोग शमशान गए थे… लौटते वक़्त गिनती में तेरह निकले।"},
+    {"id": "rule", "hi": "गेट पर चौकीदार ने रोका… {m:लौटते वक़्त किसी को मत गिनना।}"},
+    {"id": "why", "hi": "मैंने पूछा, क्यों? {m:जिसे गिन लो… वो साथ चल देता है।}"},
+    {"id": "walk", "hi": "हम चुपचाप लौट रहे थे। मैं सबसे पीछे था। मेरे आगे ग्यारह लोग होने चाहिए थे।"},
+    {"id": "count", "hi": "मुझसे रहा नहीं गया। मैंने गिना। एक, दो, तीन… ग्यारह… बारह।"},
+    {"id": "shadow", "hi": "सबसे आगे एक सफ़ेद कुर्ता था। लैंप के नीचे सबकी परछाईं थी… उसकी नहीं।"},
+    {"id": "turn", "hi": "वो रुका। बिना मुड़े बोला… {m:तुमने गिन लिया ना?}"},
+    {"id": "end", "hi": "उस रात घर में हम चार थे। मैंने गिना, चार। तभी पीछे से किसी ने गिनना शुरू किया… {m:एक… दो… तीन… चार… पाँच।}"}
+   ]
+  }
+ ],
+ "hashtags_hi": "#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+ "caption_hi": "बारह लोग शमशान गए थे… लौटते वक़्त गिनती में तेरह निकले 🔥\nचौकीदार ने कहा था, किसी को मत गिनना। मैंने गिन लिया।\n\nआज रात अपने घर के लोग गिनना… कितने निकले? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}

@@ -905,6 +905,16 @@
    "hook_pattern": "4 men, 1 candle, locked house",
    "title_pattern": "place",
    "palette": "night blue + candle orange, photo-real"
+  },
+  {
+   "id": "shamshaan",
+   "premise_object": "counting the people walking back",
+   "rule_giver": "cremation-ground watchman",
+   "setting": "cremation ground gate and road at dusk",
+   "twist_type": "the viewer is pulled in (the narrator's own home gets counted)",
+   "hook_pattern": "12 went, 13 came back",
+   "title_pattern": "command",
+   "palette": "dusk orange to night blue, pyre glow"
   }
  ],
  "analytics_2026-12-19": {
