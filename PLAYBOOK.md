@@ -248,3 +248,6 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
   overlays in image pixels (a window that goes dark or lights up, candle flicker), quick hook beats with white flashes, kit captions and end card. Voice it like a drawn reel:
   HS_VOICE=manan python3 tools/voice_only.py <id>, then HS_SAVED=1. It refuses to render while a picture is still only in Figma (images_pending_figma).
 - Every end card now has a share line under the comment ask (fs60, y 1620), e.g. "मेरठ वाले दोस्त को टैग करो".
+
+## PAUSE on new reels (Aman, 2026-12-20)
+- Do not make or prepare new reels until Wednesday 2026-12-23, when Aman and Claude plan fresh viral-type content. Leave every already-scheduled post as it is. The nightly task is disabled until then.

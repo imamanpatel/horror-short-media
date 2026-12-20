@@ -747,7 +747,8 @@
   "paused": [
    "mgroadcallcentre",
    "sakleshpur"
-  ]
+  ],
+  "pause": "2026-12-20 (Aman): NO new reels until Wednesday 2026-12-23, when fresh viral-type content is planned with Aman. Keep everything already scheduled. The nightly task is disabled; re-enable it only when Aman says so."
  },
  "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
  "voice": "manan (Sarvam Bulbul v4 Flash, manan_hi_conversational; chosen by Aman 2026-12-17)",
