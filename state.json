@@ -1135,5 +1135,14 @@
    "worst": "Dow Hill P2 (14 Dec): 272 views, 59.5 % skip, 7.3 s. Old format: slow real-place set-up, part 2 of a series, voice A, 22:00. Among new reels: Khaali Jhoola (18 Dec 20:30) 1,493 views, 45.7 % skip, 15.6 s: second reel of the day, slow swing opening, sixth drawn house-rule reel in a row.",
    "lessons": "One a day and a strong concrete hook bring skip back under 30 %. Sameness costs views (drawn house-rule reels fell 2,908 -> 1,493 in a row). Keep alternating formats; shares (not comments) are the signal that moves reach."
   }
- }
+ },
+ "experiments": [
+  {
+   "date": "2026-12-23",
+   "series": "bhedp1",
+   "what": "Bhoot vs Pishach vs Jinn vs Pret, Part 1 (Bhoot): folklore explainer, Hindi narration + English subtitles + English caption",
+   "status": "preview rendered with voice A (Sarvam blocked); needs Manan recording before posting; not scheduled",
+   "file": "renders/bhedp1_p1_hi.mp4"
+  }
+ ]
 }
