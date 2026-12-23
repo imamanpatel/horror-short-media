@@ -428,7 +428,8 @@
   "2026-12-18 evening: khaalibistar (23 Dec 17:30) and angithi (23 Dec 20:30) written and drawn, covers made; both need a Manan recording (Sarvam blocked in the nightly task). Metricool: Teesri Ghanti published (https://www.instagram.com/reel/DhFtNHEsigN/); 18 Dec 20:30 to 22 Dec 20:30 and 24 Dec 17:30 all PENDING. 24 Dec 20:30 is 'to prepare'.",
   "2026-12-19 evening: one reel a day at 19:30. Rendered khaalibistar and angithi from the saved Manan narration (both 'ready, waiting for Meta': December Metricool budget is full). New real-place reel gpblock for 29 Dec (needs Manan + girl.png from Figma); angithi moved to 30 Dec. Metricool: 19-27 Dec all PENDING. Figma MCP call limit reached after 3 images today.",
   "2026-12-20 16:03: shamshaan (Manan, 64.6 s) scheduled in Metricool for 20 Dec 19:30 (post id 476841417, uuid 8651997320430112765). At Aman's request the 8 older queued reels moved ONE DAY LATER: hotel floor 21 Dec, red room 22, tedhi tasveer 23, khuli gaadi 24, kuen ki awaaz 25, peeli parchi 26, shaadi photo 27, lift 28 Dec (all 19:30). The 28 Dec Meta slot planned for khaalibistar/angithi moves on by a day. December Metricool count is now 23 of 20 pending: check 26-28 Dec posts and hand them to Meta Business Suite if refused.",
-  "2026-12-20 18:55 (nightly run): plan re-synced with getScheduledPosts (20-28 Dec all PENDING, ids 476841019-476841417). khaalibistar 29 Dec and angithi 31 Dec are 'ready, waiting for Meta' (hand them to Aman by 26 Dec); gpblock 30 Dec has its last picture now and needs only the Manan recording. lalkamra (22 Dec) shows '21 दिसंबर' in its drawing: flagged to Aman."
+  "2026-12-20 18:55 (nightly run): plan re-synced with getScheduledPosts (20-28 Dec all PENDING, ids 476841019-476841417). khaalibistar 29 Dec and angithi 31 Dec are 'ready, waiting for Meta' (hand them to Aman by 26 Dec); gpblock 30 Dec has its last picture now and needs only the Manan recording. lalkamra (22 Dec) shows '21 दिसंबर' in its drawing: flagged to Aman.",
+  "2026-12-24 lesson: drawn Devanagari house-rule reels (~27% skip, 27-33 s watch) beat both 23 Dec experiments: English/Hinglish folklore explainer (47% skip, 15 s) and half-Kling-3D Mele POV (54% skip, 7 s). Never mix 3D and drawn in one reel; keep Hindi Devanagari text and caption; one post a day."
  ],
  "rotation": {
   "rule": "ONE reel a day at 19:30 IST, Instagram only (Aman, 2026-12-19; replaces the two-a-day rule). Follow 'plan' first. Alternate formats (drawn / 3D / real-place), no look-alike back-to-back.",
@@ -762,7 +763,15 @@
     "voice": "manan",
     "note": "Mele Wali Raat P1, original POV story; part 2 follows the most-voted comment (1 choodi todo / 2 bhaag jao)",
     "metricool_post_id": 481899671,
-    "file": "renders/melap1_p1_hi.mp4"
+    "file": "renders/melap1_p1_hi.mp4",
+    "result_6h": "603 views, 54% 3-s skip, 7 s avg watch: worst so far. Part 2 dropped."
+   },
+   {
+    "night": "2026-12-24 19:30",
+    "series": "tedhitasveer",
+    "status": "scheduled",
+    "metricool_post_id": 483104464,
+    "voice": "manan"
    }
   ],
   "mode": "standalone",

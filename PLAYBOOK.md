@@ -251,3 +251,6 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 
 ## PAUSE on new reels (Aman, 2026-12-20)
 - Do not make or prepare new reels until Wednesday 2026-12-23, when Aman and Claude plan fresh viral-type content. Leave every already-scheduled post as it is. The nightly task is disabled until then.
+
+## Lesson from 23 Dec experiments (2026-12-24)
+- 2026-12-24 lesson: drawn Devanagari house-rule reels (~27% skip, 27-33 s watch) beat both 23 Dec experiments: English/Hinglish folklore explainer (47% skip, 15 s) and half-Kling-3D Mele POV (54% skip, 7 s). Never mix 3D and drawn in one reel; keep Hindi Devanagari text and caption; one post a day.
