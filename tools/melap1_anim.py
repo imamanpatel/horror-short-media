@@ -319,7 +319,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--times": print({i: round(START[i], 1) for i in IDS}, {i: len(CUE[i]) for i in IDS}, END, TOTAL); sys.exit()
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
-    if a[0] == "--cover": kit.cover(a[1], 1.2, [("KOI ZINDA", 330, 150, "&H00FFFFFF&"), ("NAHI THA", 490, 150, "&H002828E6&"), ("MELE WALI RAAT • PART 1", 1840, 90, "&H0030C8FF&")]); sys.exit()
+    if a[0] == "--cover": kit.cover(a[1], 3.6 - max(0., 5.0 - COLD), [("KOI ZINDA", 360, 150, "&H00FFFFFF&"), ("NAHI THA", 520, 150, "&H002828E6&"), ("MELE WALI RAAT • PART 1", 1600, 80, "&H0030C8FF&")]); sys.exit()   # Kling face at its widest smile; text inside the 3:4 grid crop
     captions_en()
     gh = [p for p in CUE["girl"] if p[3]][0]
     def dhol(d, bpm=150):
