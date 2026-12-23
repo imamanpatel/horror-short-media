@@ -15,6 +15,8 @@ DATA = json.load(open(os.path.join(kit.HERE, "series/melap1/episodes.json"), enc
 IDS, START, CUE, END, TOTAL = kit.setup("melap1", DATA["hold"])
 import direct
 IDS, START, CUE, END, TOTAL = direct.apply(kit, DATA)
+_gi = [j for j, p in enumerate(CUE["girl"]) if p[3]][0]
+IDS, START, CUE, END, TOTAL, COLD = direct.cold_open(kit, "girl", _gi)   # Aman 2026-12-23: scariest moment first
 WT = lambda sid, i, w, f=0.: direct.word_time(kit, sid, i, w, f)
 EN = {s["id"]: s["hinglish"] for s in DATA["parts"][0]["scenes"]}
 P = lambda s, i: CUE[s][min(i, len(CUE[s]) - 1)][1]
@@ -117,7 +119,7 @@ def field(c, t, rows=True, scroll=0.):
         for j in range(12):
             v = ((j / 12) + scroll) % 1; y = 1000 + 1000 * v * v
             c.move_to(-200, y); c.line_to(1300, y); stroke(c, "#232b18", 2 + 6 * v, .5)
-COLS = ("#ffd27a", "#ff6a5a", "#7ad1ff", "#a6ff7a", "#ff9ae0")
+COLS = ("#9dff8a", "#ff2a2a", "#c8ffb0", "#ff4a3a", "#6affc8")   # sickly green + blood red: a dead fair
 def wheel(c, x, y, r, t, lit=1.):
     c.save(); c.translate(x, y)
     c.move_to(-r * .55, r * 1.15); c.line_to(0, 0); c.line_to(r * .55, r * 1.15); stroke(c, "#2a1d18", 14)
@@ -134,7 +136,7 @@ def stall(c, x, y, k, col, lit=1.):
     c.save(); c.translate(x, y); c.scale(k, k)
     c.rectangle(-150, -260, 300, 260); fill(c, "#2a1a12")
     for i in range(6): c.rectangle(-170 + i * 57, -330, 57, 70); fill(c, col if i % 2 else "#f2e6cc", .9)
-    if lit: glow(c, 0, -200, 180, "#ffb040", .5 * lit); ell(c, 0, -230, 18, 24); fill(c, "#ffd27a", lit)
+    if lit: glow(c, 0, -200, 180, "#7aff8a", .45 * lit); ell(c, 0, -230, 18, 24); fill(c, "#c8ffb0", lit)
     for i in range(5): ell(c, -100 + i * 50, -40, 20, 14); fill(c, ("#ff9a3a", "#f4efe2", "#ffd27a", "#ff6a5a", "#a6ff7a")[i], .9)
     c.restore()
 def bulbs(c, x0, y0, x1, y1, sag, t, lit=1.):
@@ -143,14 +145,16 @@ def bulbs(c, x0, y0, x1, y1, sag, t, lit=1.):
         if lit: glow(c, x, y, 26, COLS[i % 5], .5 * lit); ell(c, x, y, 7, 7); fill(c, COLS[i % 5], lit * (.6 + .4 * math.sin(t * 5 + i)))
 def mela(c, t, lit=1., k=1., cx=540, cy=1000):
     c.save(); c.translate(cx, cy); c.scale(k, k); c.translate(-540, -1000)
-    glow(c, 540, 900, 900, "#ff9a3a", .18 * lit); wheel(c, 760, 640, 300, t, lit)
+    glow(c, 540, 900, 900, "#5aff7a", .14 * lit); wheel(c, 760, 640, 300, t, lit)
     bulbs(c, -40, 700, 520, 760, 120, t, lit); bulbs(c, 520, 760, 1120, 690, 120, t, lit)
     stall(c, 220, 1000, .8, "#c0302a", lit); stall(c, 900, 1000, .75, "#2a6ac0", lit)
     c.restore()
 def crowd(c, t, n, y, k, a=1., hover=0.):
     for i in range(n):
         x = (i * 173 + 60) % 1200 - 60; kk = k * (.85 + .3 * ((i * 37) % 10) / 10)
-        shade(c, x, y + 20 * math.sin(i) - hover * (14 + 6 * math.sin(t * 2 + i)), kk, "it", "#050403", .92 * a, lean=.05 * math.sin(t + i), t=t)
+        yy = y + 20 * math.sin(i) - hover * (14 + 6 * math.sin(t * 2 + i)); shade(c, x, yy, kk, "it", "#050403", .92 * a, lean=.05 * math.sin(t + i), t=t)
+        if a > .3 and (int(t * 3 + i * 7) % 11):
+            for d in (-42, 42): glow(c, x + d * kk, yy - 70 * kk, 26 * kk, "#ff2a1a", .9 * a); ell(c, x + d * kk, yy - 70 * kk, 9 * kk, 7 * kk); fill(c, "#ffb0a0", a)
 def legs2(c, x, y, k, t, sari, hover):
     c.save(); c.translate(x, y - hover); c.scale(k, k)
     if sari: poly(c, [(-90, -620), (90, -620), (120, -60), (-120, -60)]); fill(c, sari)
@@ -160,13 +164,43 @@ def legs2(c, x, y, k, t, sari, hover):
     c.restore()
 
 
+def fog(c, t, a=1., y0=900):
+    for j in range(6):
+        x = ((t * (20 + 8 * j) + j * 400) % 1800) - 400; ell(c, x, y0 + j * 160, 520, 70); fill(c, "#b8c8c0", .06 * a)
+
+
 # ------------------------------------------------------------------ scenes
+def creep(c, x, y, k, t, a=1.):
+    """Over a ghost bust's face: hollow black eyes with red pinpoints, a too-wide thin smile, wet hair strands over the face."""
+    c.save(); c.translate(x, y); c.scale(k, k)
+    for s_ in (-1, 1):
+        ell(c, s_ * 60, 16, 46, 40); fill(c, "#050404", a); glow(c, s_ * 60, 18, 26, "#ff2a1a", .9 * a); ell(c, s_ * 60, 18, 6, 6); fill(c, "#ffb0a0", a)
+        c.move_to(s_ * 60, 52); c.curve_to(s_ * 62, 90, s_ * 58, 110, s_ * 64, 140); stroke(c, "#1a0606", 5, .7 * a)   # dark streaks under the eyes
+    w = 1 + .05 * math.sin(t * 3)
+    c.move_to(-96 * w, 112); c.curve_to(-40, 150, 40, 150, 96 * w, 112); stroke(c, "#140404", 7, a)
+    for i in range(9): xx = -64 + i * 16; c.move_to(xx, 124 + 10 * math.sin(i)); c.line_to(xx, 138 + 6 * math.sin(i)); stroke(c, "#e8e2d0", 3, .8 * a)
+    for j in range(14):
+        hx = -150 + j * 23; c.move_to(hx, -150); c.curve_to(hx - 10, -40, hx + 12 * math.sin(t * 1.2 + j), 80, hx + 8 * math.sin(j * 1.7), 170 + 40 * (j % 3)); stroke(c, "#0a0706", 9, .85 * a)
+    c.restore()
+def s_cold(c, t):
+    """Flash-forward: the girl, ghost-pale, right in your face, the red bangle glowing on your wrist."""
+    cam(c, lerp(1.25, 1.4, prog(t, 0, COLD)), 540, 820); field(c, t, False); mela(c, t, .35, .8, 540, 1000); dark(c, .55)
+    glow(c, 540, 760, 520, "#9ec8ff", .18)
+    tilt = .12 * prog(t, 0, 1.2); c.save(); c.translate(540, 860); c.rotate(tilt); c.translate(-540, -860)
+    bust(c, "girl", 540, 860, 1.3, eyes=.6, look=0, mouth="flat", t=t, ghost=True); creep(c, 540, 860, 1.3, t); c.restore()
+    dark(c, .12, "#200000")
+    sh = 6 * math.sin(t * 20)   # your arm, shaking, the bangle on your wrist
+    arm(c, [(1250, 2200), (1000, 1850), (800 + sh, 1560)], "#2a4a6a", w=170, sw=110, f=.62); hand(c, 760 + sh, 1500, 1.25, rot=-1.0, skin="#8a5730", line="#5a3418")
+    bx, by = 830 + sh, 1590; glow(c, bx, by, 140, "#ff2a1a", .6); c.save(); c.translate(bx, by); c.rotate(-.7); c.scale(.45, 1); c.arc(0, 0, 95, 0, 2 * math.pi); c.restore(); stroke(c, "#e01f1f", 20)
+    if t > COLD - .25: dark(c, prog(t, COLD - .25, .25))
 def s_hook(c, t):
-    cam(c, lerp(1.15, 1.0, prog(t, 0, 3)), 540, 1000); field(c, t)
-    lit = prog(t, .35, .25) if t < 1.2 else 1.
-    if .35 < t < .6 and int(t * 30) % 2: lit = 0
+    h = START["hook"]; tt = t - h
+    cam(c, lerp(1.15, 1.0, prog(tt, 0, 3)), 540, 1000); field(c, t)
+    lit = prog(tt, .35, .25) if tt < 1.2 else 1.
+    if .35 < tt < .6 and int(tt * 30) % 2: lit = 0
     mela(c, t, lit, .9, 540, 1120); crowd(c, t, 9, 1560, .5, lit, 0.)
-    if lit: glow(c, 540, 1300, 500, "#ffb040", .12)
+    if lit: glow(c, 540, 1300, 500, "#5aff7a", .08)
+    fog(c, t, lit, 1000); dark(c, .2)
 def s_rule(c, t):
     a = S("rule"); cam(c, lerp(1.0, 1.08, prog(t, a, F("rule") - a)), 540, 1000); room(c, 1500)
     rr(c, 620, 520, 340, 420, 10); fill(c, "#05060f"); c.save(); c.rectangle(620, 520, 340, 420); c.clip(); c.translate(790, 760); c.scale(.3, .3); c.translate(-540, -1000); field(c, t, False); mela(c, t, 1.); c.restore()
@@ -183,7 +217,7 @@ def s_mela(c, t):
     a = S("mela"); u = prog(t, a, F("mela") - a); cam(c, lerp(1.1, 1.0, u), 540 + 60 * math.sin(t * .4), 1000)
     field(c, t, False); mela(c, t, 1., 1.15, 540, 1000)
     for i in range(10): diya(c, 80 + i * 105, 1420 + 20 * (i % 2), .6, t)
-    crowd(c, t, 14, 1640, .62, 1., 0.); dark(c, .08)
+    crowd(c, t, 14, 1640, .62, 1., 0.); fog(c, t, 1., 1100); dark(c, .22)
 def s_feet(c, t):
     a = S("feet"); u = prog(t, a, F("feet") - a); cam(c, lerp(1.0, 1.12, u), 540, 1400)
     grad(c, -300, 1500, [(0, "#24160e"), (1, "#3a2414")]); glow(c, 540, 900, 900, "#ff9a3a", .25); grad(c, 1500, 2300, [(0, "#2a2016"), (1, "#0c0906")])
@@ -197,7 +231,8 @@ def s_girl(c, t):
     u = prog(t, a, F("girl") - a); cam(c, lerp(1.0, 1.15, u), 540, 1000)
     field(c, t, False); mela(c, t, 1. - .7 * prog(t, sp, .4), .8, 540, 1000); dark(c, .3 + .3 * prog(t, sp, .4))
     ghost = t > sp - .1
-    bust(c, "girl", 360, 760, .95, eyes=.7 if ghost else 1., look=.6, mouth="talk" if talking("girl", t) else "flat", t=t, ghost=ghost)
+    bust(c, "girl", 360, 760, .95, eyes=.7 if ghost else 1., look=.6, mouth="talk" if talking("girl", t) and not ghost else "flat", t=t, ghost=ghost)
+    if ghost: creep(c, 360, 760, .95, t, prog(t, sp - .1, .25))
     if ghost: glow(c, 360, 700, 300, "#9ec8ff", .15)
     wx, wy = 600, 1500   # your wrist: your arm comes in from the bottom right
     arm(c, [(1200, 2150), (900, 1750), (wx + 60, wy + 30)], "#2a4a6a", w=170, sw=110, f=.62)
@@ -222,7 +257,7 @@ def s_choice(c, t):
 def s_card(c, t): cam(c, 1., 540, 900); field(c, t, False); mela(c, t, .6 + .4 * (math.sin(t * 9) > -.6), .9, 540, 1000); dark(c, .6)
 
 
-kit.SCENES = [(0. if i == "hook" else START[i], globals()["s_" + i]) for i in IDS] + [(END, s_card)]
+kit.SCENES = [(0., s_cold)] + [(START[i], globals()["s_" + i]) for i in IDS] + [(END, s_card)]
 
 
 # ------------------------------------------------------------------ English subtitles
@@ -236,7 +271,9 @@ def captions_en():
     L.insert(i, "Style: EnG,Hind,84,&H00F0C890,&H000000FF,&H00000000,&H96000000,1,1,0,0,100,100,0,0,1,7,3,5,60,60,0,1")
     def ev(a, b, st, tx, lay=1): L.append(f"Dialogue: {lay},{kit._at(a)},{kit._at(b)},{st},,0,0,0,,{tx}")
     ev(0, END, "Head", "ANDHERA FILES  •  MELE WALI RAAT  •  PART 1", 0)
-    ev(0, 2.6, "Hook", r"{\pos(540,330)\fs120\fad(0,200)}RAAT 12 BAJE KA MELA", 3)
+    ev(0, COLD + .2, "Hook", r"{\pos(540,300)\fs96}IS MELE MEIN\NKOI ZINDA NAHI THA", 3)
+    ev(.15, COLD, "EnG", r'{\pos(540,1640)}"Ab aap bhi… hamesha yahin rahoge."')
+    ev(START["hook"], START["hook"] + 2.2, "Hook", r"{\pos(540,330)\fs110\fad(0,200)}RAAT 12 BAJE…", 3)
     YEL = r"{\c&H0030C8FF&}"
     for sid in IDS:
         a, b = S(sid), F(sid); chunks = EN[sid]
@@ -272,17 +309,17 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--times": print({i: round(START[i], 1) for i in IDS}, {i: len(CUE[i]) for i in IDS}, END, TOTAL); sys.exit()
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
-    if a[0] == "--cover": kit.cover(a[1], 2.5, [("RAAT 12 BAJE", 330, 150, "&H00FFFFFF&"), ("KA MELA", 490, 150, "&H0030C8FF&"), ("PART 1", 1840, 120, "&H002828E6&")]); sys.exit()
+    if a[0] == "--cover": kit.cover(a[1], 1.2, [("KOI ZINDA", 330, 150, "&H00FFFFFF&"), ("NAHI THA", 490, 150, "&H002828E6&"), ("MELE WALI RAAT • PART 1", 1840, 90, "&H0030C8FF&")]); sys.exit()
     captions_en()
     gh = [p for p in CUE["girl"] if p[3]][0]
     def dhol(d, bpm=150):
         x = T(d); out = np.zeros_like(x); beat = 60 / bpm
         for j in range(int(d / beat)):
             s0 = j * beat; e = np.exp(-np.clip(x - s0, 0, None) / (.12 if j % 2 else .07)) * (x >= s0)
-            out += np.sin(2 * np.pi * (70 if j % 2 else 140) * (x - s0)) * e * (1. if j % 4 == 0 else .6)
-        return out * .6
-    ev = [(0, wind(TOTAL), .25), (.35, boom(1.8, 40), .8), (.35, dhol(max(.5, S("rule") - .3)), .5),
-          (S("rule"), dhol(F("rule") - S("rule") + .5, 150), .12), (S("go"), dhol(F("mela") - S("go") + .5, 160), .55), (S("mela"), leaves(3), .3),
+            out += np.sin(2 * np.pi * (48 if j % 2 else 92) * (x - s0)) * e * (1. if j % 4 == 0 else .55)
+        return np.tanh(out * 2.2) * .45
+    ev = [(0, wind(TOTAL), .25), (0, drone(COLD + .6), .9), (0, boom(2.2, 32), 1.0), (START["hook"] + .35, boom(1.8, 40), .8), (START["hook"] + .35, dhol(max(.5, S("rule") - START["hook"] - .3), 96), .5),
+          (S("rule"), dhol(F("rule") - S("rule") + .5, 96), .12), (S("go"), dhol(F("mela") - S("go") + .5, 104), .55), (S("mela"), leaves(3), .3),
           (WT("feet", 0, "नीचे"), boom(2.4, 34), .9), (WT("feet", 0, "नीचे") + .6, sting(), .8),
           (WT("girl", 0, "चूड़ी"), sting(), .4), (gh[1] - .4, drone(gh[2] - gh[1] + 2.5), .8),
           (S("choice"), heart(), .8), (S("choice") + .6, heart(), .8), (P("choice", 1), boom(1.4, 46), .5), (P("choice", 2), boom(1.4, 46), .5), (END, boom(2., 38), .6)]

@@ -132,3 +132,20 @@ def word_time(kit, sid, i, word, frac_in_word=0.):
     """Approximate time of a word inside phrase i of scene sid (by its position in the text)."""
     text, a, b, _ = kit.CUE[sid][i]; f0, f1 = _place(text, word)
     return a + (b - a) * (f0 + (f1 - f0) * frac_in_word)
+
+
+def cold_open(kit, sid, i, gap=.5, pad=.25):
+    """Flash-forward: put phrase i of scene sid (e.g. the scariest line) at the very start, then the reel from the top.
+    Shifts every time by the teaser length and rewrites CACHE/voice.wav. Returns (IDS, START, CUE, END, TOTAL, D)."""
+    v, sr = sf.read(f"{kit.CACHE}/voice.wav", dtype="float32")
+    text, a, b, gh = kit.CUE[sid][i]
+    clip = v[max(0, int((a - .05) * sr)):int((b + pad) * sr)]
+    lead = np.zeros(int(.15 * sr), v.dtype)
+    teaser = np.concatenate([lead, clip, np.zeros(int(gap * sr), v.dtype)])
+    D = len(teaser) / sr
+    sf.write(f"{kit.CACHE}/voice.wav", np.concatenate([teaser, v]), sr)
+    kit.START = {k: x + D for k, x in kit.START.items()}
+    kit.CUE = {k: [(tx, x0 + D, x1 + D, g) for tx, x0, x1, g in v_] for k, v_ in kit.CUE.items()}
+    kit.END += D; kit.TOTAL += D
+    kit.COLD = (text, .15, .15 + (b + pad - a + .05), gh)
+    return kit.IDS, kit.START, kit.CUE, kit.END, kit.TOTAL, D
