@@ -170,6 +170,25 @@ def fog(c, t, a=1., y0=900):
 
 
 # ------------------------------------------------------------------ scenes
+class Clip:
+    """An AI-generated video shot (Kling) painted full-frame under the overlays. Frames are read in order, so rendering stays light."""
+    def __init__(s, path): s.cap = cv2.VideoCapture(path); s.n = int(s.cap.get(cv2.CAP_PROP_FRAME_COUNT)); s.fps = s.cap.get(cv2.CAP_PROP_FPS); s.last = -9; s.img = None
+    def get(s, i):
+        i = max(0, min(s.n - 1, i))
+        if i != s.last:
+            if i != s.last + 1: s.cap.set(cv2.CAP_PROP_POS_FRAMES, i)
+            ok, f = s.cap.read()
+            if ok: s.img = cv2.cvtColor(cv2.resize(f, (1080, 1920), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2BGRA)
+            s.last = i
+        return s.img
+    def paint(s, c, tt, a=1.):
+        im = s.get(int(tt * s.fps))
+        if im is None: return
+        sf_ = cairo.ImageSurface.create_for_data(memoryview(im).cast("B"), cairo.FORMAT_ARGB32, 1080, 1920, 1080 * 4)
+        c.save(); c.identity_matrix(); c.set_source_surface(sf_, 0, 0); c.paint_with_alpha(a); c.restore()
+import cv2, cairocffi as cairo
+KDIR = os.path.join(kit.HERE, "series/melap1/kling")
+K_GIRL, K_FEET = Clip(os.path.join(KDIR, "girl.mp4")), Clip(os.path.join(KDIR, "feet.mp4"))
 def creep(c, x, y, k, t, a=1.):
     """Over a ghost bust's face: hollow black eyes with red pinpoints, a too-wide thin smile, wet hair strands over the face."""
     c.save(); c.translate(x, y); c.scale(k, k)
@@ -183,16 +202,9 @@ def creep(c, x, y, k, t, a=1.):
         hx = -150 + j * 23; c.move_to(hx, -150); c.curve_to(hx - 10, -40, hx + 12 * math.sin(t * 1.2 + j), 80, hx + 8 * math.sin(j * 1.7), 170 + 40 * (j % 3)); stroke(c, "#0a0706", 9, .85 * a)
     c.restore()
 def s_cold(c, t):
-    """Flash-forward: the girl, ghost-pale, right in your face, the red bangle glowing on your wrist."""
-    cam(c, lerp(1.25, 1.4, prog(t, 0, COLD)), 540, 820); field(c, t, False); mela(c, t, .35, .8, 540, 1000); dark(c, .55)
-    glow(c, 540, 760, 520, "#9ec8ff", .18)
-    tilt = .12 * prog(t, 0, 1.2); c.save(); c.translate(540, 860); c.rotate(tilt); c.translate(-540, -860)
-    bust(c, "girl", 540, 860, 1.3, eyes=.6, look=0, mouth="flat", t=t, ghost=True); creep(c, 540, 860, 1.3, t); c.restore()
-    dark(c, .12, "#200000")
-    sh = 6 * math.sin(t * 20)   # your arm, shaking, the bangle on your wrist
-    arm(c, [(1250, 2200), (1000, 1850), (800 + sh, 1560)], "#2a4a6a", w=170, sw=110, f=.62); hand(c, 760 + sh, 1500, 1.25, rot=-1.0, skin="#8a5730", line="#5a3418")
-    bx, by = 830 + sh, 1590; glow(c, bx, by, 140, "#ff2a1a", .6); c.save(); c.translate(bx, by); c.rotate(-.7); c.scale(.45, 1); c.arc(0, 0, 95, 0, 2 * math.pi); c.restore(); stroke(c, "#e01f1f", 20)
-    if t > COLD - .25: dark(c, prog(t, COLD - .25, .25))
+    """Flash-forward (Kling clip): the ghost girl smiles too wide and pushes the red bangle at you."""
+    K_GIRL.paint(c, t + max(0., 5.0 - COLD))
+    if t > COLD - .2: dark(c, prog(t, COLD - .2, .2))
 def s_hook(c, t):
     h = START["hook"]; tt = t - h
     cam(c, lerp(1.15, 1.0, prog(tt, 0, 3)), 540, 1000); field(c, t)
@@ -213,19 +225,16 @@ def s_go(c, t):
     cam(c, lerp(1.0, 1.25, u), 540, 1000 + bob); field(c, t, True, scroll=t * .6)
     mela(c, t, 1., lerp(.45, .75, u), 540, 1010); crowd(c, t, 6, 1080, .22, .9)
     for side in (-1, 1): hand(c, 540 + side * 330 + 20 * math.sin(t * 7 + side), 1780 + 30 * math.sin(t * 7 + side * 1.5), 1.5, rot=side * .25, flip=side)
+KF0 = None
 def s_mela(c, t):
+    if t >= KF0: return K_FEET.paint(c, t - KF0)
     a = S("mela"); u = prog(t, a, F("mela") - a); cam(c, lerp(1.1, 1.0, u), 540 + 60 * math.sin(t * .4), 1000)
     field(c, t, False); mela(c, t, 1., 1.15, 540, 1000)
     for i in range(10): diya(c, 80 + i * 105, 1420 + 20 * (i % 2), .6, t)
     crowd(c, t, 14, 1640, .62, 1., 0.); fog(c, t, 1., 1100); dark(c, .22)
 def s_feet(c, t):
-    a = S("feet"); u = prog(t, a, F("feet") - a); cam(c, lerp(1.0, 1.12, u), 540, 1400)
-    grad(c, -300, 1500, [(0, "#24160e"), (1, "#3a2414")]); glow(c, 540, 900, 900, "#ff9a3a", .25); grad(c, 1500, 2300, [(0, "#2a2016"), (1, "#0c0906")])
-    hv = 150 * prog(t, WT("feet", 0, "नीचे"), 1.0)
-    for i, (x, sari) in enumerate(((150, "#c0302a"), (400, None), (660, "#2a6ac0"), (930, None))):
-        legs2(c, x, 1520, .85, t, sari, hv * (1 + .2 * math.sin(t * 2 + i)))
-        if hv < 10: ell(c, x + 20, 1530, 120, 18); fill(c, "#000000", .4)
-    if hv > 20: num(c, "ZAMEEN SE UPAR", 540, 700, 90, "#ff3a3a", prog(t, WT("feet", 0, "नीचे") + .6, .3), 1.)
+    K_FEET.paint(c, t - KF0)
+    if t > WT("feet", 0, "नीचे") + .8: num(c, "ZAMEEN SE UPAR", 540, 560, 90, "#ff3a3a", prog(t, WT("feet", 0, "नीचे") + .8, .3), 1.)
 def s_girl(c, t):
     a = S("girl"); gh = [p for p in CUE["girl"] if p[3]]; sp = gh[0][1] if gh else F("girl")
     u = prog(t, a, F("girl") - a); cam(c, lerp(1.0, 1.15, u), 540, 1000)
@@ -257,6 +266,7 @@ def s_choice(c, t):
 def s_card(c, t): cam(c, 1., 540, 900); field(c, t, False); mela(c, t, .6 + .4 * (math.sin(t * 9) > -.6), .9, 540, 1000); dark(c, .6)
 
 
+KF0 = WT("feet", 0, "नीचे") - 2.4
 kit.SCENES = [(0., s_cold)] + [(START[i], globals()["s_" + i]) for i in IDS] + [(END, s_card)]
 
 
