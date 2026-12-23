@@ -748,8 +748,11 @@
     "night": "2026-12-23 19:30",
     "series": "bhedp2",
     "part": 2,
-    "status": "needs Manan recording",
-    "voice": "manan"
+    "status": "scheduled",
+    "voice": "manan",
+    "metricool_post_id": 481775048,
+    "file": "renders/bhedp2_p2_hi.mp4",
+    "note": "rendered HS_TEMPO_SCALE=1.15 HS_PAUSE_SCALE=0.5, 76 s"
    }
   ],
   "mode": "standalone",
