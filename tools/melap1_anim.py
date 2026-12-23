@@ -10,6 +10,7 @@ from cast import *
 from scipy.signal import butter, sosfilt
 
 CAST["bhoot"] = ("#b9c4c0", "#6f7d78", "#0b0d0d", "#eef0ea", "#c7cbc2")
+kit.VOICE_FX, kit.VOICE_TAG = (lambda x, pitch, default: x), "plain1"   # Aman 2026-12-23: plain Manan, no effects on any line
 DATA = json.load(open(os.path.join(kit.HERE, "series/melap1/episodes.json"), encoding="utf-8"))
 IDS, START, CUE, END, TOTAL = kit.setup("melap1", DATA["hold"])
 import direct
