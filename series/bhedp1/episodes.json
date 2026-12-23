@@ -6,30 +6,268 @@
  "format": "folklore explainer, flat-drawn animated reel, Hindi narration + English subtitles (experiment, Aman 2026-12-23)",
  "renderer": "tools/bhedp1_anim.py",
  "voice": "manan",
- "hold": {"hook": 0.4, "what": 0.3, "stuck": 0.4, "feet": 0.5, "shadow": 0.5, "voice": 0.6, "where": 0.4, "end": 2.0},
+ "hold": {
+  "hook": 0.4,
+  "what": 0.3,
+  "stuck": 0.4,
+  "feet": 0.5,
+  "shadow": 0.5,
+  "voice": 0.6,
+  "where": 0.4,
+  "end": 2.0
+ },
  "parts": [
   {
    "part": 1,
    "title_hi": "भूत, पिशाच, जिन्न, प्रेत | पार्ट १: भूत",
    "scenes": [
-    {"id": "hook", "hi": "भूत, पिशाच, जिन्न और प्रेत… ज़्यादातर लोग इन्हें एक ही समझते हैं। पर ये चारों बिल्कुल अलग हैं।",
-     "en": ["Bhoot, Pishach, Jinn, Pret…", "most people think they're the same.", "They are NOT."]},
-    {"id": "what", "hi": "पहला… भूत। मान्यता है, भूत उस इंसान की आत्मा है, जिसकी मौत अचानक हुई… और कोई इच्छा अधूरी रह गई।",
-     "en": ["Part 1… the BHOOT.", "It's the soul of a person", "who died suddenly…", "with a wish left unfinished."]},
-    {"id": "stuck", "hi": "इसलिए वो आगे नहीं जा पाता। उसी जगह भटकता रहता है… जहाँ उसकी मौत हुई थी।",
-     "en": ["So it can't move on.", "It keeps wandering…", "the place where it died."]},
-    {"id": "feet", "hi": "भूत की तीन निशानियाँ। पहली… उसके पैर उल्टे होते हैं।",
-     "en": ["3 signs of a bhoot.", "One…", "its feet face BACKWARDS."]},
-    {"id": "shadow", "hi": "दूसरी… रोशनी में सबकी परछाईं बनती है। उसकी नहीं बनती।",
-     "en": ["Two…", "in the light, everyone casts a SHADOW.", "It doesn't."]},
-    {"id": "voice", "hi": "तीसरी… उसकी आवाज़ नाक से निकलती है। {m:मेरे साथ चलोगे?}",
-     "en": ["Three…", "it speaks through its NOSE.", "\"Will you walk with me?\""]},
-    {"id": "where", "hi": "भूत पीपल और इमली के पेड़ों पर रहते हैं। और कहते हैं… लोहा और पानी पास हो, तो भूत पास नहीं आता।",
-     "en": ["Bhoots live in peepal and tamarind trees.", "And they say…", "keep IRON and WATER close…", "and a bhoot won't come near."]},
-    {"id": "end", "hi": "अगले पार्ट में… प्रेत। जो हमेशा भूखा रहता है। फ़ॉलो कर लो, वरना वो छूट जाएगा।",
-     "en": ["Next part… the PRET.", "The one that is always hungry.", "Follow, or you'll miss it."]}
+    {
+     "id": "hook",
+     "hi": "भूत, पिशाच, जिन्न और प्रेत… ज़्यादातर लोग इन्हें एक ही समझते हैं। पर ये चारों बिल्कुल अलग हैं।",
+     "en": [
+      "Bhoot, Pishach, Jinn, Pret…",
+      "most people think they're the same.",
+      "They are NOT."
+     ]
+    },
+    {
+     "id": "what",
+     "hi": "पहला… भूत। मान्यता है, भूत उस इंसान की आत्मा है, जिसकी मौत अचानक हुई… और कोई इच्छा अधूरी रह गई।",
+     "en": [
+      "Part 1… the BHOOT.",
+      "It's the soul of a person",
+      "who died suddenly…",
+      "with a wish left unfinished."
+     ]
+    },
+    {
+     "id": "stuck",
+     "hi": "इसलिए वो आगे नहीं जा पाता। उसी जगह भटकता रहता है… जहाँ उसकी मौत हुई थी।",
+     "en": [
+      "So it can't move on.",
+      "It keeps wandering…",
+      "the place where it died."
+     ]
+    },
+    {
+     "id": "feet",
+     "hi": "भूत की तीन निशानियाँ। पहली… उसके पैर उल्टे होते हैं।",
+     "en": [
+      "3 signs of a bhoot.",
+      "One…",
+      "its feet face BACKWARDS."
+     ]
+    },
+    {
+     "id": "shadow",
+     "hi": "दूसरी… रोशनी में सबकी परछाईं बनती है। उसकी नहीं बनती।",
+     "en": [
+      "Two…",
+      "in the light, everyone casts a SHADOW.",
+      "It doesn't."
+     ]
+    },
+    {
+     "id": "voice",
+     "hi": "तीसरी… उसकी आवाज़ नाक से निकलती है। {m:मेरे साथ चलोगे?}",
+     "en": [
+      "Three…",
+      "it speaks through its NOSE.",
+      "\"Will you walk with me?\""
+     ]
+    },
+    {
+     "id": "where",
+     "hi": "भूत पीपल और इमली के पेड़ों पर रहते हैं। और कहते हैं… लोहा और पानी पास हो, तो भूत पास नहीं आता।",
+     "en": [
+      "Bhoots live in peepal and tamarind trees.",
+      "And they say…",
+      "keep IRON and WATER close…",
+      "and a bhoot won't come near."
+     ]
+    },
+    {
+     "id": "end",
+     "hi": "अगले पार्ट में… प्रेत। जो हमेशा भूखा रहता है। फ़ॉलो कर लो, वरना वो छूट जाएगा।",
+     "en": [
+      "Next part… the PRET.",
+      "The one that is always hungry.",
+      "Follow, or you'll miss it."
+     ]
+    }
    ]
   }
  ],
- "caption_en": "Bhoot, Pishach, Jinn, Pret… they are NOT the same 👻\nPart 1: the Bhoot. A soul that died suddenly, with a wish left unfinished. Backward feet, no shadow, a nasal voice.\n\nHave you ever seen a peepal tree at night? Tell us 👇\nPart 2 (Pret) next. Follow so you don't miss it.\n\n#bhoot #indianfolklore #horrorstory #indianghost #scarystories #hindihorror #horrorreels"
+ "caption_en": "Bhoot, Pishach, Jinn, Pret… they are NOT the same 👻\nPart 1: the Bhoot. A soul that died suddenly, with a wish left unfinished. Backward feet, no shadow, a nasal voice.\n\nHave you ever seen a peepal tree at night? Tell us 👇\nPart 2 (Pret) next. Follow so you don't miss it.\n\n#bhoot #indianfolklore #horrorstory #indianghost #scarystories #hindihorror #horrorreels",
+ "direction": {
+  "note": "Aman's slow-burn direction, 2026-12-23: normal dark narrator, darker as it goes, deepest voice only for the bhoot (line 12).",
+  "base": {
+   "pitch": -2.5,
+   "tempo": 0.93,
+   "reverb": 0.12
+  },
+  "lines": [
+   {
+    "tempo": 0.9,
+    "reverb": 0.18,
+    "spans": [
+     {
+      "from": 0,
+      "to": 0.55,
+      "echo": 0.25
+     }
+    ]
+   },
+   {
+    "pre": 0.5,
+    "pitch": -3,
+    "spans": [
+     {
+      "word": "अलग",
+      "gain": 3
+     }
+    ]
+   },
+   {
+    "tempo": 0.86,
+    "pitch": -3.5,
+    "spans": [
+     {
+      "word": "भूत",
+      "gain": 3,
+      "echo": 0.5
+     }
+    ]
+   },
+   {
+    "fade": 6,
+    "spans": [
+     {
+      "word": "अधूरी रह गई",
+      "whisper": 0.6
+     }
+    ]
+   },
+   {
+    "whisper": 0.75,
+    "tempo": 0.88,
+    "gain": 2,
+    "spans": [
+     {
+      "word": "नहीं जा पाता",
+      "echo": 0.35
+     }
+    ]
+   },
+   {
+    "tempo": 0.85,
+    "spans": [
+     {
+      "word": "भटकता रहता है",
+      "echo": 0.85
+     }
+    ],
+    "post": 0.8
+   },
+   {
+    "pitch": -3,
+    "tempo": 0.9,
+    "post": 1.6
+   },
+   {
+    "spans": [
+     {
+      "word": "उल्टे",
+      "gain": 4
+     }
+    ]
+   },
+   {
+    "whisper": 0.35,
+    "tempo": 0.9,
+    "spans": [
+     {
+      "word": "परछाईं",
+      "gain": 3
+     }
+    ]
+   },
+   {
+    "pre": 0.5,
+    "whisper": 0.9,
+    "gain": 3,
+    "spans": [
+     {
+      "word": "नहीं बनती",
+      "echo": 0.6
+     }
+    ],
+    "post": 0.5
+   },
+   {
+    "tempo": 0.92,
+    "nasal": 0.25,
+    "dist": 0.08,
+    "spans": [
+     {
+      "word": "नाक",
+      "gain": 3,
+      "echo": 0.2
+     }
+    ]
+   },
+   {
+    "pitch": -4,
+    "tempo": 0.84,
+    "nasal": 0.7,
+    "dist": 0.45,
+    "reverb": 0.38,
+    "echo": 0.55,
+    "double": 0.6,
+    "gain": 2,
+    "pre": 0.3,
+    "post": 0.6
+   },
+   {
+    "whisper": 0.3,
+    "tempo": 0.9
+   },
+   {
+    "tempo": 0.9,
+    "spans": [
+     {
+      "word": "लोहा",
+      "gain": 2
+     },
+     {
+      "word": "पानी",
+      "gain": 2
+     }
+    ]
+   },
+   {
+    "tempo": 0.88,
+    "pitch": -3.5,
+    "spans": [
+     {
+      "word": "प्रेत",
+      "whisper": 0.85,
+      "gain": 3,
+      "echo": 0.8
+     }
+    ],
+    "post": 1.0
+   },
+   {
+    "whisper": 0.8,
+    "pitch": -3.5,
+    "tempo": 0.88,
+    "gain": 2
+   },
+   {
+    "tempo": 1.0,
+    "pitch": -2
+   }
+  ]
+ }
 }

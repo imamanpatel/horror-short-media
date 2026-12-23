@@ -24,6 +24,9 @@ kit.VOICE_FX, kit.VOICE_TAG = nasal, "nasal1"
 
 DATA = json.load(open(os.path.join(kit.HERE, "series/bhedp1/episodes.json"), encoding="utf-8"))
 IDS, START, CUE, END, TOTAL = kit.setup("bhedp1", DATA["hold"])
+import direct
+IDS, START, CUE, END, TOTAL = direct.apply(kit, DATA)
+WT = lambda sid, i, w, f=0.: direct.word_time(kit, sid, i, w, f)
 EN = {s["id"]: s["en"] for s in DATA["parts"][0]["scenes"]}
 P = lambda s, i: CUE[s][min(i, len(CUE[s]) - 1)][1]
 def S(s): return CUE[s][0][1]
@@ -149,10 +152,10 @@ def s_feet(c, t):
         cam(c, 1.0, 540, 960); grad(c, -300, 2300, [(0, "#06070e"), (1, "#0d0f1c")]); title(c, "3", 820, 520, "#ffd24d", 1., pop(t, a, .3))
         title(c, "SIGNS", 1140, 150, "#ffffff", 1., pop(t, a + .3, .3)); return
     b = P("feet", 1); u = prog(t, b, 4); cam(c, lerp(1.0, 1.06, u), 540, 1300); night(c, t, .5); earth(c, 1450)
-    glow(c, 540, 1300, 700, "#cfe6ff", .12); legs(c, 560, 1640, 1.7, back_feet=t > kit.q("feet", 1, .4), t=t, walk=.6)
+    glow(c, 540, 1300, 700, "#cfe6ff", .12); legs(c, 560, 1640, 1.7, back_feet=t > WT("feet", 1, "उल्टे"), t=t, walk=.6)
     num(c, "1", 230, 560, 300, "#ffd24d", 1., pop(t, b, .3))
-    if t > kit.q("feet", 1, .4):
-        k = prog(t, kit.q("feet", 1, .4), .3); arrow(c, 240, 1000, -1, "#9ad1ff", k); arrow(c, 860, 1480, 1, "#ff3a3a", k)
+    if t > WT("feet", 1, "उल्टे"):
+        k = prog(t, WT("feet", 1, "उल्टे"), .3); arrow(c, 240, 1000, -1, "#9ad1ff", k); arrow(c, 860, 1480, 1, "#ff3a3a", k)
         num(c, "WALKS", 240, 900, 70, "#9ad1ff", k); num(c, "TOES", 860, 1390, 70, "#ff3a3a", k)
 def s_shadow(c, t):
     a = S("shadow"); u = prog(t, a, F("shadow") - a); cam(c, lerp(1.0, 1.06, u), 540, 1200)
@@ -177,12 +180,12 @@ def s_where(c, t):
     a = S("where"); b = P("where", 1)
     if t < b - .05:
         cam(c, lerp(1.0, 1.15, prog(t, a, b - a)), 540, 1000); night(c, t); earth(c, 1450); peepal(c, 540, 1450, 1.15, t, eyes=prog(t, a + 1.2, .6)); dark(c, .18); return
-    cam(c, 1.0, 540, 960); night(c, t, .4); earth(c, 1450); peepal(c, 540, 1450, 1.15, t, eyes=1 - prog(t, kit.q("where", 1, .4), .8)); dark(c, .45)
-    ki = pop(t, kit.q("where", 1, .4), .3); kw = pop(t, kit.q("where", 1, .55), .3)
+    cam(c, 1.0, 540, 960); night(c, t, .4); earth(c, 1450); peepal(c, 540, 1450, 1.15, t, eyes=1 - prog(t, WT("where", 1, "लोहा"), .8)); dark(c, .45)
+    ki = pop(t, WT("where", 1, "लोहा"), .3); kw = pop(t, WT("where", 1, "पानी"), .3)
     if ki:  # iron: a horseshoe
-        c.save(); c.translate(300, 1500); c.scale(ki, ki); c.arc(0, 0, 120, math.pi * .1, math.pi * .9 + math.pi); c.set_line_cap(1); stroke(c, "#9aa3ad", 50); c.restore(); num(c, "IRON", 300, 1720, 80, "#d5dde6", 1., ki)
+        c.save(); c.translate(300, 1250); c.scale(ki, ki); c.arc(0, 0, 120, math.pi * .1, math.pi * .9 + math.pi); c.set_line_cap(1); stroke(c, "#9aa3ad", 50); c.restore(); num(c, "IRON", 300, 1470, 80, "#d5dde6", 1., ki)
     if kw:  # water: a lota
-        c.save(); c.translate(780, 1500); c.scale(kw, kw); ell(c, 0, 20, 140, 120); fill(c, "#c98a2a"); rr(c, -60, -150, 120, 70, 10); fill(c, "#b57b22"); ell(c, 0, -150, 90, 20); fill(c, "#3a7bd5"); c.restore(); num(c, "WATER", 780, 1720, 80, "#9ad1ff", 1., kw)
+        c.save(); c.translate(780, 1250); c.scale(kw, kw); ell(c, 0, 20, 140, 120); fill(c, "#c98a2a"); rr(c, -60, -150, 120, 70, 10); fill(c, "#b57b22"); ell(c, 0, -150, 90, 20); fill(c, "#3a7bd5"); c.restore(); num(c, "WATER", 780, 1470, 80, "#9ad1ff", 1., kw)
 def s_end(c, t):
     a = S("end"); u = prog(t, a, F("end") - a); cam(c, lerp(1.0, 1.15, u), 540, 1000)
     grad(c, -300, 2300, [(0, "#0b0905"), (1, "#020201")]); glow(c, 540, 1050, 700, "#d8cf7a", .12)
@@ -201,6 +204,7 @@ kit.SCENES = [(0. if i == "hook" else START[i], globals()["s_" + i]) for i in ID
 
 # ------------------------------------------------------------------ English subtitles
 HOT = {"NOT.", "BHOOT.", "BACKWARDS.", "SHADOW.", "NOSE.", "IRON", "WATER", "PRET.", "hungry.", "Follow,", "3", "unfinished.", "suddenly…"}
+SPLIT = {"hook": [2, 1], "what": [1, 3], "stuck": [1, 2], "feet": [1, 2], "shadow": [2, 1], "voice": [2], "where": [1, 3], "end": [1, 1, 1]}
 def captions_en():
     L = kit.ass_head()
     L = [x for x in L if not x.startswith("Style: Cap")] + []
@@ -215,12 +219,13 @@ def captions_en():
         a, b = S(sid), F(sid); chunks = EN[sid]
         gh = [p for p in CUE[sid] if p[3]]
         if gh: b = gh[0][1]; chunks = [x for x in chunks if not x.startswith('"')]
-        w = [max(len(x), 8) for x in chunks]; ct = a
-        for ci, (ch, wt) in enumerate(zip(chunks, w)):
-            if gh and ch.startswith('"'): s0, s1, st = gh[0][1], gh[0][2] + .3, "EnG"
-            else: s0 = ct; s1 = ct + (b - a) * wt / sum(w) + (.3 if ci == len(chunks) - 1 else 0); st = "En"
-            body = " ".join(YEL + x + r"{\c&H00FFFFFF&}" if x in HOT and st == "En" else x for x in ch.split())
-            ev(s0, s1, st, r"{\pos(540,1640)\fscx110\fscy110\t(0,90,\fscx100\fscy100)}" + body); ct += (b - a) * wt / sum(w)
+        ph = [p for p in CUE[sid] if not p[3]]; k = 0   # each subtitle chunk belongs to one spoken phrase (SPLIT)
+        for (_, x0, x1, _), n in zip(ph, SPLIT[sid]):
+            part = chunks[k:k + n]; k += n; w = [max(len(x), 8) for x in part]; u = x0
+            for ci, (ch, wt) in enumerate(zip(part, w)):
+                d = (x1 - x0) * wt / sum(w)
+                body = " ".join(YEL + x + r"{\c&H00FFFFFF&}" if x in HOT else x for x in ch.split())
+                ev(u, u + d + (.3 if ci == len(part) - 1 else 0), "En", r"{\pos(540,1640)\fscx110\fscy110\t(0,90,\fscx100\fscy100)}" + body); u += d
         for x in EN[sid]:
             if gh and x.startswith('"'): ev(gh[0][1], gh[0][2] + .3, "EnG", r"{\pos(540,1640)}" + x)
     for tx, st, y, dl, col in (("PART 2: PRET", "Card", 520, .2, r"\c&H0070D8D8&"), ("Follow so you don't miss it", "Card", 640, .45, r"\fs64"),
@@ -231,13 +236,29 @@ def captions_en():
 
 def wind(d): x = T(d); return band(noise(x), 300, 1400) * (.4 + .3 * np.sin(2 * np.pi * .23 * x) + .2 * np.sin(2 * np.pi * .61 * x)) * .5
 def leaves(d): x = T(d); return band(noise(x), 2500, 8000) * (.3 + .3 * np.sin(2 * np.pi * .4 * x) ** 2) * .5
+def heart(): x = T(.5); b = lambda d: np.sin(2 * np.pi * 52 * (x - d)) * np.exp(-np.clip(x - d, 0, None) / .07) * (x >= d); return 1.6 * b(0) + 1.0 * b(.16)
+def rwhoosh(d=1.1): x = T(d); return band(noise(x), 400, 6000) * (x / d) ** 3 * 1.2
+def rise(d=2.6): x = T(d); f = 180 + 420 * (x / d) ** 2; return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + band(noise(x), 2000, 7000) * .25) * (x / d) ** 1.5
+def clink(): x = T(1.2); return sum(np.sin(2 * np.pi * f * x) * np.exp(-x / dd) for f, dd in ((2210, .35), (3390, .22), (5120, .12), (1480, .5))) * .4
+def drip(): x = T(.35); return np.sin(2 * np.pi * np.cumsum(1700 * np.exp(-x / .03) + 650) / SR) * np.exp(-x / .06) * .8
+def insects(d): x = T(d); return np.sin(2 * np.pi * 4600 * x) * (np.sin(2 * np.pi * 28 * x) > .3) * (np.sin(2 * np.pi * .9 * x) > -.2) * .07 + np.sin(2 * np.pi * 3900 * x) * (np.sin(2 * np.pi * 23 * x + 1) > .5) * (np.sin(2 * np.pi * .6 * x + 2) > 0) * .05
+def creak(d=1.4): x = T(d); f = 70 + 25 * np.sin(2 * np.pi * .7 * x) + 6 * noise(x).cumsum() / np.sqrt(len(x)); s = ((np.cumsum(f) / SR) % 1 - .5) * 2; return band(s, 250, 1800) * np.sin(np.pi * x / d) ** 2 * .6
+def rumble(d): x = T(d); return (band(noise(x), 30, 160) * (.6 + .4 * np.sin(2 * np.pi * 1.3 * x) * np.sin(2 * np.pi * .37 * x)) + np.sin(2 * np.pi * 62 * x + 3 * np.sin(2 * np.pi * 4 * x)) * .25) * np.sin(np.pi * x / d)
+def drone(d): x = T(d); return (np.sin(2 * np.pi * 41 * x) + np.sin(2 * np.pi * 46.5 * x) + .4 * band(noise(x), 60, 300)) * np.sin(np.pi * x / d) ** .5 * .45
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--times": print({i: round(START[i], 1) for i in IDS}, {i: len(CUE[i]) for i in IDS}, END, TOTAL); sys.exit()
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
     if a[0] == "--cover": kit.cover(a[1], 3.4, [("BHOOT vs PRET", 480, 150, "&H00FFFFFF&"), ("vs PISHACH vs JINN", 640, 110, "&H002828E6&"), ("PART 1: BHOOT", 1760, 110, "&H0030C8FF&")]); sys.exit()
     captions_en()
-    ev = [(0, boom(1.6, 42), .6), (0, wind(TOTAL), .35), (P("hook", 2), sting(), .6), (START["what"], boom(1.8, 40), .6), (START["feet"], boom(1.6, 44), .6),
-          (kit.q("feet", 1, .4), sting(), .7), (P("shadow", 2) - .2, sting(), .7), (START["voice"], boom(2, 38), .7), (START["where"], leaves(F("where") - START["where"]), .5),
-          (START["end"], boom(2.4, 36), .9), (END, boom(2., 38), .7)]
-    kit.mix(ev, START["voice"], hushes=(START["voice"] + 1.5, START["end"]), seed=33); sys.exit(kit.render(a[0]))
+    ULTE = WT("feet", 1, "उल्टे"); PRET = WT("end", 0, "प्रेत")
+    ev = [(0, wind(TOTAL), .3), (0, boom(1.6, 42), .45), (WT("hook", 1, "अलग"), boom(2.2, 36), .9),
+          (WT("what", 0, "भूत"), boom(2.4, 34), 1.0), (WT("what", 0, "भूत"), sting(), .35), (WT("what", 1, "अधूरी"), wind(4), .4),
+          (F("feet") if False else CUE["feet"][0][2] + .25, heart(), .9), (CUE["feet"][0][2] + .85, heart(), .9), (CUE["feet"][0][2] + 1.45, heart(), 1.0),
+          (ULTE - 1.1, rwhoosh(), .8), (ULTE, sting(), .9), (WT("shadow", 0, "रोशनी"), rise(2.4), .7), (CUE["shadow"][1][2] + .1, boom(2.5, 30), .5),
+          (CUE["voice"][1][1] - .4, drone(CUE["voice"][1][2] - CUE["voice"][1][1] + 2.5), .8),
+          (START["where"], insects(F("where") - START["where"] + 1), 1.), (START["where"] + .3, leaves(F("where") - START["where"]), .4), (START["where"] + 1.2, creak(), .7),
+          (WT("where", 1, "लोहा"), clink(), .8), (WT("where", 1, "पानी"), drip(), .8), (WT("where", 1, "पानी") + .45, drip(), .5), (WT("where", 1, "लोहा") - .5, rumble(3), .5),
+          (PRET, boom(3.0, 32), 1.1), (PRET, sting(), .5), (CUE["end"][1][1] - .2, rumble(CUE["end"][1][2] - CUE["end"][1][1] + .6), .9),
+          (CUE["end"][2][1], rise(CUE["end"][2][2] - CUE["end"][2][1]), .5), (CUE["end"][2][2] + .05, sting(), 1.0), (END, boom(2., 38), .6)]
+    kit.mix(ev, START["voice"], hushes=(CUE["shadow"][1][1], CUE["voice"][1][1], PRET), seed=33); sys.exit(kit.render(a[0]))
