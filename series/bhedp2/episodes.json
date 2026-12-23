@@ -1,0 +1,304 @@
+{
+ "series_id": "bhedp2",
+ "series_title_hi": "भूत, पिशाच, जिन्न, प्रेत",
+ "series_title_en": "Bhoot vs Pishach vs Jinn vs Pret",
+ "total_parts": 4,
+ "format": "folklore explainer part 2 (Pret), flat-drawn, Hindi narration (Manan) + Hinglish subtitles",
+ "renderer": "tools/bhedp2_anim.py",
+ "voice": "manan",
+ "subtitles": "hinglish",
+ "hold": {
+  "hook": 0.4,
+  "what": 0.3,
+  "why": 0.4,
+  "look": 0.6,
+  "home": 0.4,
+  "vs": 0.4,
+  "remedy": 0.4,
+  "end": 2.0
+ },
+ "split": {
+  "hook": [
+   2,
+   1
+  ],
+  "what": [
+   2,
+   2
+  ],
+  "why": [
+   2,
+   1
+  ],
+  "look": [
+   2
+  ],
+  "home": [
+   2,
+   1
+  ],
+  "vs": [
+   1,
+   2
+  ],
+  "remedy": [
+   2
+  ],
+  "end": [
+   1,
+   1,
+   1
+  ]
+ },
+ "parts": [
+  {
+   "part": 2,
+   "title_hi": "भूत, पिशाच, जिन्न, प्रेत | पार्ट २: प्रेत",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "एक आत्मा… जिसे हर पल भूख लगती है, पर वो एक दाना भी नहीं खा सकती। ये है… प्रेत।",
+     "hinglish": [
+      "Ek aatma… jise har pal bhookh lagti hai,",
+      "par wo ek daana bhi nahi kha sakti.",
+      "Ye hai… pret."
+     ]
+    },
+    {
+     "id": "what",
+     "hi": "गरुड़ पुराण के अनुसार, मौत के बाद हर आत्मा कुछ दिन प्रेत रहती है। दस दिन के पिंडदान से उसका नया शरीर बनता है… और वो आगे बढ़ जाती है।",
+     "hinglish": [
+      "Garud Puran ke anusaar,",
+      "maut ke baad har aatma kuch din pret rehti hai.",
+      "10 din ke pinddaan se uska naya shareer banta hai…",
+      "aur wo aage badh jaati hai."
+     ]
+    },
+    {
+     "id": "why",
+     "hi": "पर जिसका श्राद्ध और पिंडदान ना हो… वो प्रेत ही रह जाता है। भूखा, प्यासा… हवा के साथ भटकता हुआ।",
+     "hinglish": [
+      "Par jiska shraddh aur pinddaan na ho…",
+      "wo pret hi reh jaata hai.",
+      "Bhookha, pyaasa… hawa ke saath bhatakta hua."
+     ]
+    },
+    {
+     "id": "look",
+     "hi": "उसका पेट घड़े जैसा बड़ा होता है… और गला सुई जितना पतला। {m:बहुत भूख लगी है… कुछ खाने को दो।}",
+     "hinglish": [
+      "Uska pet ghade jaisa bada hota hai…",
+      "aur gala sui jitna patla.",
+      "\"Bahut bhookh lagi hai… kuch khaane ko do.\""
+     ]
+    },
+    {
+     "id": "home",
+     "hi": "मान्यता है, प्रेत अपने ही घर के आसपास मंडराता रहता है। इंतज़ार करता है… कि कोई उसे याद करे।",
+     "hinglish": [
+      "Maanyata hai, pret apne hi ghar ke aaspaas",
+      "mandraata rehta hai.",
+      "Intezaar karta hai… ki koi use yaad kare."
+     ]
+    },
+    {
+     "id": "vs",
+     "hi": "भूत भटकता है अधूरी इच्छा की वजह से। प्रेत भटकता है… अधूरे क्रियाकर्म और भूख की वजह से।",
+     "hinglish": [
+      "Bhoot bhatakta hai adhoori ichchha ki wajah se.",
+      "Pret bhatakta hai…",
+      "adhoore kriyakarm aur bhookh ki wajah se."
+     ]
+    },
+    {
+     "id": "remedy",
+     "hi": "इसीलिए पितृ पक्ष में श्राद्ध किया जाता है… ताकि कोई अपना प्रेत ना बना रहे।",
+     "hinglish": [
+      "Isiliye pitru paksh mein shraddh kiya jaata hai…",
+      "taaki koi apna pret na bana rahe."
+     ]
+    },
+    {
+     "id": "end",
+     "hi": "अगले पार्ट में… पिशाच। जो आत्मा नहीं है… और इंसानों को खाता है। फ़ॉलो कर लो, वरना वो छूट जाएगा।",
+     "hinglish": [
+      "Agle part mein… pishach.",
+      "Jo aatma nahi hai… aur insaanon ko khaata hai.",
+      "Follow kar lo, warna wo chhoot jaayega."
+     ]
+    }
+   ]
+  }
+ ],
+ "caption_en": "Bhoot and Pret are NOT the same 👻\nPart 2: the Pret. A soul that is always hungry, but can't eat a single grain. Belly like a pot, throat thin as a needle.\n\nDoes your family do shraddh in Pitru Paksh? Tell us 👇\nFollow for Part 3: the Pishach.\n\n#pret #indianfolklore #garudapuran #horrorstory #indianghost #hindihorror #horrorreels",
+ "direction": {
+  "note": "Same slow-burn style as part 1 (Aman 2026-12-23). Deepest voice only for the pret's line.",
+  "base": {
+   "pitch": -2.5,
+   "tempo": 0.93,
+   "reverb": 0.12
+  },
+  "lines": [
+   {
+    "tempo": 0.9,
+    "reverb": 0.18,
+    "spans": [
+     {
+      "word": "भूख",
+      "gain": 2
+     },
+     {
+      "word": "एक दाना भी नहीं",
+      "whisper": 0.5
+     }
+    ]
+   },
+   {
+    "pre": 0.5,
+    "tempo": 0.86,
+    "pitch": -3.5,
+    "spans": [
+     {
+      "word": "प्रेत",
+      "gain": 3,
+      "echo": 0.6
+     }
+    ],
+    "post": 0.4
+   },
+   {
+    "tempo": 0.92
+   },
+   {
+    "fade": 4,
+    "spans": [
+     {
+      "word": "आगे बढ़ जाती है",
+      "whisper": 0.4
+     }
+    ]
+   },
+   {
+    "pitch": -3,
+    "spans": [
+     {
+      "word": "प्रेत ही रह जाता है",
+      "gain": 2,
+      "echo": 0.4
+     }
+    ]
+   },
+   {
+    "whisper": 0.75,
+    "tempo": 0.88,
+    "gain": 2,
+    "spans": [
+     {
+      "word": "भटकता हुआ",
+      "echo": 0.8
+     }
+    ],
+    "post": 0.6
+   },
+   {
+    "tempo": 0.9,
+    "spans": [
+     {
+      "word": "घड़े",
+      "gain": 3
+     },
+     {
+      "word": "सुई",
+      "gain": 3,
+      "whisper": 0.4
+     }
+    ]
+   },
+   {
+    "pitch": -4,
+    "tempo": 0.84,
+    "whisper": 0.35,
+    "nasal": 0.3,
+    "dist": 0.35,
+    "reverb": 0.38,
+    "echo": 0.5,
+    "double": 0.6,
+    "gain": 3,
+    "pre": 0.4,
+    "post": 0.6
+   },
+   {
+    "whisper": 0.3,
+    "tempo": 0.9
+   },
+   {
+    "pre": 0.3,
+    "whisper": 0.85,
+    "gain": 3,
+    "spans": [
+     {
+      "word": "याद करे",
+      "echo": 0.6
+     }
+    ],
+    "post": 0.4
+   },
+   {
+    "spans": [
+     {
+      "word": "अधूरी इच्छा",
+      "gain": 2
+     }
+    ]
+   },
+   {
+    "pitch": -3,
+    "spans": [
+     {
+      "word": "भूख",
+      "gain": 3,
+      "echo": 0.5
+     }
+    ]
+   },
+   {
+    "tempo": 0.92,
+    "spans": [
+     {
+      "word": "प्रेत ना बना रहे",
+      "whisper": 0.4
+     }
+    ]
+   },
+   {
+    "tempo": 0.88,
+    "pitch": -3.5,
+    "spans": [
+     {
+      "word": "पिशाच",
+      "whisper": 0.85,
+      "gain": 3,
+      "echo": 0.8
+     }
+    ],
+    "post": 0.8
+   },
+   {
+    "whisper": 0.7,
+    "pitch": -3.5,
+    "tempo": 0.88,
+    "gain": 2,
+    "spans": [
+     {
+      "word": "इंसानों को खाता है",
+      "gain": 2
+     }
+    ]
+   },
+   {
+    "tempo": 1.0,
+    "pitch": -2
+   }
+  ]
+ }
+}

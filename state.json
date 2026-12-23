@@ -615,7 +615,7 @@
     "night": "2026-12-23 19:30",
     "series": "tedhitasveer",
     "part": 1,
-    "status": "scheduled",
+    "status": "unscheduled (Metricool draft) - Aman scrapped the queue 2026-12-23 for the Bhoot/Pret/Pishach/Jinn series",
     "caption": "दादी कहती थीं… इस तस्वीर को कभी सीधा मत करना 🖼️\nदीवाली की सफ़ाई में, मैंने कर दिया।\n\nआप होते तो दोबारा सीधी करते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "Original drawn 'house rule' story.",
     "files_sent": "2026-12-16",
@@ -630,7 +630,7 @@
    {
     "night": "2026-12-24 19:30",
     "series": "khuligaadi",
-    "status": "scheduled",
+    "status": "unscheduled (Metricool draft) - Aman scrapped the queue 2026-12-23 for the Bhoot/Pret/Pishach/Jinn series",
     "note": "खुली गाड़ी",
     "part": 1,
     "voice": "manan",
@@ -645,7 +645,7 @@
     "night": "2026-12-25 19:30",
     "series": "kuenkiawaaz",
     "part": 1,
-    "status": "scheduled",
+    "status": "unscheduled (Metricool draft) - Aman scrapped the queue 2026-12-23 for the Bhoot/Pret/Pishach/Jinn series",
     "caption": "मैंने कुएं में पूछा… कोई है?\nऔर कुएं ने जवाब दे दिया 🕳️\n\nआख़िर तक सुनना… ये आवाज़ किसकी है? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "Original drawn story. Village well, little brother gives the rule, sound-led; the narrator's voice is the twist.",
     "video_url": "https://raw.githubusercontent.com/imamanpatel/horror-short-media/879f4e69b18f04095de3007b1d8cdd60da2850b7/renders/kuenkiawaaz_p1_hi.mp4",
@@ -660,7 +660,7 @@
    {
     "night": "2026-12-26 19:30",
     "series": "peeliparchi",
-    "status": "scheduled",
+    "status": "unscheduled (Metricool draft) - Aman scrapped the queue 2026-12-23 for the Bhoot/Pret/Pishach/Jinn series",
     "note": "पीली पर्ची: retelling of the 2015 carbon monoxide post-it post, ends with a geyser safety tip December Metricool post #21/#22: at risk of refusal; check on the day before.",
     "part": 1,
     "voice": "manan",
@@ -674,7 +674,7 @@
    {
     "night": "2026-12-27 19:30",
     "series": "shaadiphoto",
-    "status": "scheduled",
+    "status": "unscheduled (Metricool draft) - Aman scrapped the queue 2026-12-23 for the Bhoot/Pret/Pishach/Jinn series",
     "note": "शादी की फ़ोटो: phone/chat format December Metricool post #21/#22: at risk of refusal; check on the day before.",
     "part": 1,
     "voice": "manan",
@@ -689,7 +689,7 @@
     "night": "2026-12-28 19:30",
     "series": "chauthimanzil",
     "part": 1,
-    "status": "scheduled",
+    "status": "unscheduled (Metricool draft) - Aman scrapped the queue 2026-12-23 for the Bhoot/Pret/Pishach/Jinn series",
     "caption": "हमारी लिफ़्ट में 4 का बटन ही नहीं है 🛗\nफिर उस रात लिफ़्ट… बीच में क्यों रुकी?\n\nआख़िर में वो किस मंज़िल पर है? कमेंट करो 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "Original drawn 'house rule' story. Moved from 19 Dec to 24 Dec (variety: 4 ordinal titles in a row). Moved to 28 Dec by Aman (20 Dec). Metricool post #23 of December: at risk of refusal.",
     "files_sent": "2026-12-16",
@@ -734,6 +734,22 @@
     "duration_s": 77.9,
     "caption": "पहाड़ के होमस्टे में एक ही नियम था… रात भर अंगीठी बुझने मत देना 🔥\nउस रात आग बुझ गई। और अंधेरे में किसी के दाँत किटकिटाने लगे।\n\nआप होते तो उठकर लकड़ी डालते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
     "note": "अंगीठी: drawn, snowy homestay. Rendered 19 Dec with saved Manan narration; end card now has 'पहाड़ जाने वाले दोस्त को टैग करो'. 77.9 s, longer than the 70 s target (the recording is fixed); moved from 29 to 30 Dec so a real-place reel sits between two drawn ones."
+   },
+   {
+    "night": "2026-12-23 11:00",
+    "series": "bhedp1",
+    "part": 1,
+    "status": "scheduled",
+    "metricool_post_id": 481765598,
+    "voice": "manan",
+    "file": "renders/bhedp1_p1_hi_tight.mp4"
+   },
+   {
+    "night": "2026-12-23 19:30",
+    "series": "bhedp2",
+    "part": 2,
+    "status": "needs Manan recording",
+    "voice": "manan"
    }
   ],
   "mode": "standalone",
@@ -748,7 +764,7 @@
    "mgroadcallcentre",
    "sakleshpur"
   ],
-  "pause": "2026-12-20 (Aman): NO new reels until Wednesday 2026-12-23, when fresh viral-type content is planned with Aman. Keep everything already scheduled. The nightly task is disabled; re-enable it only when Aman says so."
+  "pause": "Lifted 2026-12-23: Aman is running the 4-part folklore series (Bhoot, Pret, Pishach, Jinn) by hand. Never announce the next part's posting time; just 'follow for part N'."
  },
  "covers": "cover.py makes covers/<id>_p<part>_hi.jpg; pass it as videoThumbnailUrl",
  "voice": "manan (Sarvam Bulbul v4 Flash, manan_hi_conversational; chosen by Aman 2026-12-17)",
