@@ -206,7 +206,7 @@ def s_girl(c, t):
     bang = prog(t, WT("girl", 0, "चूड़ी"), .9)
     bx, by = lerp(380, wx + 70, bang), lerp(1300, wy + 30, bang)
     glow(c, bx, by, 120, "#ff2a1a", .5 * max(bang, .3)); c.save(); c.translate(bx, by); c.rotate(-.7); c.scale(.45, 1); c.arc(0, 0, 95, 0, 2 * math.pi); c.restore(); stroke(c, "#e01f1f", 20)
-    if bang >= 1: num(c, "LAAL CHOODI", 760, 380, 80, "#ff4a3a", prog(t, WT("girl", 0, "चूड़ी") + .9, .3), 1.)
+    if bang >= 1: num(c, "LAAL CHOODI", 540, 380, 80, "#ff4a3a", prog(t, WT("girl", 0, "चूड़ी") + .9, .3), 1.)
 def s_choice(c, t):
     cam(c, 1., 540, 960); grad(c, -300, 2300, [(0, "#0c0606"), (1, "#020101")])
     c.rectangle(538, 360, 4, 1100); fill(c, "#ffffff", .2)
