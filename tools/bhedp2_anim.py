@@ -159,8 +159,8 @@ def s_what(c, t):
     cam(c, 1.0, 540, 1000); grad(c, -300, 2300, [(0, "#0a0814"), (1, "#030208")])
     n = min(10, int((t - b) / ((F("what") - b) * .7 / 10)) + 1)
     for i in range(10): diya(c, 130 + (i % 5) * 205, 1500 + (i // 5) * 170, .8, t, 1. if i < n else 0.)
-    k = n / 10; c.save(); c.push_group(); ghost_fig(c, 540, 1250, .62, t, 1.); c.pop_group_to_source(); c.paint_with_alpha(.15 + .8 * k); c.restore()
-    num(c, str(n), 540, 420, 260, "#ffd24d", 1., 1.); num(c, "DIN", 540, 600, 110, "#ffffff", 1., 1.)
+    k = n / 10; c.save(); c.push_group(); ghost_fig(c, 540, 1350, .6, t, 1.); c.pop_group_to_source(); c.paint_with_alpha(.15 + .8 * k); c.restore()
+    num(c, str(n), 540, 330, 220, "#ffd24d", 1., 1.); num(c, "DIN", 540, 480, 100, "#ffffff", 1., 1.)
 def s_why(c, t):
     b = P("why", 1); u = prog(t, S("why"), F("why") - S("why")); cam(c, lerp(1.0, 1.1, u), 540, 1100); night(c, t, .6); earth(c, 1350)
     ell(c, 760, 1620, 150, 40); fill(c, "#3d6b2a"); ell(c, 760, 1612, 120, 28); fill(c, "#2f5520")   # an empty leaf plate: no pind
@@ -189,8 +189,8 @@ def s_vs(c, t):
     b = P("vs", 1); cam(c, 1., 540, 960); grad(c, -300, 2300, [(0, "#06070e"), (1, "#020204")])
     c.rectangle(538, 300, 4, 1300); fill(c, "#ffffff", .25)
     ka = prog(t, S("vs"), .4); kb = prog(t, b, .4)
-    ghost_fig(c, 270, 1180, .5, t, ka); num(c, "BHOOT", 270, 420, 110, "#ffffff", ka, 1.); num(c, "ADHOORI", 270, 1560, 64, "#9ad1ff", ka, 1.); num(c, "ICHCHHA", 270, 1640, 64, "#9ad1ff", ka, 1.)
-    if kb: pret(c, 810, 1300, .5, t, kb); num(c, "PRET", 810, 420, 110, "#d8cf7a", kb, 1.); num(c, "ADHOORA", 810, 1560, 64, "#ffd24d", kb, 1.); num(c, "KRIYAKARM", 810, 1640, 64, "#ffd24d", kb, 1.); num(c, "+ BHOOKH", 810, 1720, 64, "#ff6a5a", prog(t, WT("vs", 1, "भूख"), .3), 1.)
+    ghost_fig(c, 270, 1120, .45, t, ka); num(c, "BHOOT", 270, 420, 110, "#ffffff", ka, 1.); num(c, "ADHOORI", 270, 1250, 64, "#9ad1ff", ka, 1.); num(c, "ICHCHHA", 270, 1330, 64, "#9ad1ff", ka, 1.)
+    if kb: pret(c, 810, 1120, .42, t, kb); num(c, "PRET", 810, 420, 110, "#d8cf7a", kb, 1.); num(c, "ADHOORA", 810, 1250, 64, "#ffd24d", kb, 1.); num(c, "KRIYAKARM", 810, 1330, 64, "#ffd24d", kb, 1.); num(c, "+ BHOOKH", 810, 1410, 64, "#ff6a5a", prog(t, WT("vs", 1, "भूख"), .3), 1.)
 def s_remedy(c, t):
     a = S("remedy"); u = prog(t, a, F("remedy") - a); cam(c, lerp(1.0, 1.08, u), 540, 1100); grad(c, -300, 2300, [(0, "#1a1208"), (1, "#070502")]); glow(c, 540, 1300, 700, "#ffb040", .22)
     ell(c, 540, 1500, 260, 70); fill(c, "#3d6b2a"); ell(c, 540, 1490, 230, 56); fill(c, "#2f5520")
@@ -220,7 +220,7 @@ def captions_en():
     L.insert(i, "Style: EnG,Hind,84,&H00F0C890,&H000000FF,&H00000000,&H96000000,1,1,0,0,100,100,0,0,1,7,3,5,60,60,0,1")
     def ev(a, b, st, tx, lay=1): L.append(f"Dialogue: {lay},{kit._at(a)},{kit._at(b)},{st},,0,0,0,,{tx}")
     ev(0, END, "Head", "ANDHERA FILES  •  BHOOT vs PISHACH vs JINN vs PRET", 0)
-    ev(0, 2.6, "Hook", r"{\pos(540,330)\fs120\fad(0,200)}EK HI CHEEZ?", 3)
+    ev(0, 2.6, "Hook", r"{\pos(540,330)\fs120\fad(0,200)}HAMESHA BHOOKHA", 3)
     YEL = r"{\c&H0030C8FF&}"
     for sid in IDS:
         a, b = S(sid), F(sid); chunks = EN[sid]
