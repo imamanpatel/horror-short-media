@@ -96,7 +96,7 @@ def apply(kit, data):
     d = data.get("direction")
     if not d: return kit.IDS, kit.START, kit.CUE, kit.END, kit.TOTAL
     raw, sr = sf.read(f"{kit.CACHE}/raw.wav", dtype="float32"); assert sr == SR
-    key = hashlib.sha1((json.dumps(d, ensure_ascii=False, sort_keys=True) + str(len(raw)) + "v1").encode()).hexdigest()[:12]
+    key = hashlib.sha1((json.dumps(d, ensure_ascii=False, sort_keys=True) + str(len(raw)) + os.environ.get("HS_TEMPO_SCALE", "1") + os.environ.get("HS_PAUSE_SCALE", "1") + "v1").encode()).hexdigest()[:12]
     cache = f"{kit.CACHE}/direct_{key}.json"
     if os.path.exists(cache) and os.path.exists(f"{kit.CACHE}/voice_{key}.wav"):
         r = json.load(open(cache, encoding="utf-8"))
@@ -107,6 +107,7 @@ def apply(kit, data):
         t, prev_b, cue, start = phrases[0][2][1], phrases[0][2][1], {s: [] for s in kit.IDS}, {}
         for k, ((sid, i, (text, a, b, gh)), p0) in enumerate(zip(phrases, lines)):
             p = dict(d.get("base", {})); p.update(p0)
+            p["tempo"] = p.get("tempo", 1.) * float(os.environ.get("HS_TEMPO_SCALE", 1)); p["post"] = p.get("post", 0) * float(os.environ.get("HS_PAUSE_SCALE", 1)); p["pre"] = p.get("pre", 0) * float(os.environ.get("HS_PAUSE_SCALE", 1))
             if k: t += a - prev_b  # the original pause (with holds) before this phrase
             t += p.get("pre", 0)
             y, n = line(raw[int(a * SR):int(b * SR)], text, p)
