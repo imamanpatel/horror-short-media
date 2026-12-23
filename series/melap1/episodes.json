@@ -109,5 +109,45 @@
   }
  ],
  "caption": "Raat 12 baje… khaali khet mein mela 🎡\nNani ne mana kiya tha. Par dhol ki aawaaz kheench le gayi…\n\nAap kya karoge? 1 ya 2 comment karo 👇 Sabse zyada vote waala raasta Part 2 mein.\nFollow karo, Part 2 miss mat karna.\n\n#horrorstory #bhootkikahani #hindihorror #povhorror #darawanikahani #horrorreels #melewaliraat",
- "voice_note": "Aman 2026-12-23: plain Manan, no filters or effects on any line (no direction, no ghost-line processing)."
+ "voice_note": "Aman 2026-12-23: Manan with whisper and slowing only where needed. NO pitch change, NO echo, NO reverb.",
+ "direction": {
+  "note": "Aman 2026-12-23: Manan with whisper and slowing only where needed. NO pitch change, NO echo, NO reverb.",
+  "base": {},
+  "lines": [
+   {
+    "tempo": 0.95
+   },
+   {
+    "spans": [
+     {
+      "word": "मत जाना",
+      "whisper": 0.6
+     }
+    ]
+   },
+   {},
+   {},
+   {
+    "tempo": 0.93,
+    "spans": [
+     {
+      "word": "नहीं थे",
+      "whisper": 0.65
+     }
+    ],
+    "post": 0.3
+   },
+   {},
+   {
+    "tempo": 0.9,
+    "whisper": 0.55,
+    "pre": 0.3,
+    "post": 0.4
+   },
+   {},
+   {},
+   {},
+   {}
+  ]
+ }
 }
