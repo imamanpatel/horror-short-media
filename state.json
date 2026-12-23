@@ -748,19 +748,21 @@
     "night": "2026-12-23 19:30",
     "series": "bhedp2",
     "part": 2,
-    "status": "scheduled",
+    "status": "draft in Metricool (Aman 2026-12-23: held, Mele took the 19:30 slot)",
     "voice": "manan",
-    "metricool_post_id": 481775048,
+    "metricool_post_id": 481899646,
     "file": "renders/bhedp2_p2_hi.mp4",
     "note": "rendered HS_TEMPO_SCALE=1.15 HS_PAUSE_SCALE=0.5, 76 s"
    },
    {
-    "night": "tbd",
+    "night": "2026-12-23 19:30",
     "series": "melap1",
     "part": 1,
-    "status": "needs Manan recording",
+    "status": "scheduled",
     "voice": "manan",
-    "note": "Mele Wali Raat P1, original POV story; part 2 follows the most-voted comment (1 choodi todo / 2 bhaag jao)"
+    "note": "Mele Wali Raat P1, original POV story; part 2 follows the most-voted comment (1 choodi todo / 2 bhaag jao)",
+    "metricool_post_id": 481899671,
+    "file": "renders/melap1_p1_hi.mp4"
    }
   ],
   "mode": "standalone",
