@@ -1,0 +1,198 @@
+{
+ "series_id": "melap1",
+ "title_hinglish": "Mele Wali Raat",
+ "format": "original POV village horror (inspired by the POV-episode format Aman liked, NOT a copy of any page's story), 2 parts ~40 s, Manan + Hinglish subs, viewer vote decides part 2",
+ "renderer": "tools/melap1_anim.py",
+ "voice": "manan",
+ "subtitles": "hinglish",
+ "hold": {
+  "hook": 0.3,
+  "rule": 0.3,
+  "go": 0.3,
+  "mela": 0.3,
+  "feet": 0.5,
+  "girl": 0.5,
+  "choice": 1.5
+ },
+ "split": {
+  "hook": [
+   2
+  ],
+  "rule": [
+   2
+  ],
+  "go": [
+   2
+  ],
+  "mela": [
+   2
+  ],
+  "feet": [
+   2
+  ],
+  "girl": [
+   2
+  ],
+  "choice": [
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "मेले वाली रात | पार्ट १",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "आधी रात… खाली खेत में अचानक मेला लग गया।",
+     "hinglish": [
+      "Aadhi raat…",
+      "khaali khet mein achaanak mela lag gaya."
+     ]
+    },
+    {
+     "id": "rule",
+     "hi": "नानी ने कहा था… रात को खेतों की तरफ़ मत जाना।",
+     "hinglish": [
+      "Nani ne kaha tha…",
+      "raat ko kheton ki taraf mat jaana."
+     ]
+    },
+    {
+     "id": "go",
+     "hi": "पर ढोल की आवाज़… आपको खींच ले गई।",
+     "hinglish": [
+      "Par dhol ki aawaaz…",
+      "aapko kheench le gayi."
+     ]
+    },
+    {
+     "id": "mela",
+     "hi": "झूले, दिये, मिठाई… और सैकड़ों लोग।",
+     "hinglish": [
+      "Jhoole, diye, mithai…",
+      "aur saikdon log."
+     ]
+    },
+    {
+     "id": "feet",
+     "hi": "फिर आपने नीचे देखा… किसी के पैर ज़मीन पर नहीं थे।",
+     "hinglish": [
+      "Phir aapne neeche dekha…",
+      "kisi ke pair zameen par nahi the."
+     ]
+    },
+    {
+     "id": "girl",
+     "hi": "एक छोटी लड़की ने आपका हाथ पकड़ा… और लाल चूड़ी पहना दी। {f:अब आप भी… हमेशा यहीं रहोगे।}",
+     "hinglish": [
+      "Ek chhoti ladki ne aapka haath pakda…",
+      "aur laal choodi pehna di.",
+      "\"Ab aap bhi… hamesha yahin rahoge.\""
+     ]
+    },
+    {
+     "id": "choice",
+     "hi": "आप क्या करोगे? एक… चूड़ी तोड़ दोगे। दो… भाग जाओगे। कमेंट करो… सबसे ज़्यादा वोट वाला रास्ता, अगले पार्ट में।",
+     "hinglish": [
+      "Aap kya karoge?",
+      "1… choodi tod doge.",
+      "2… bhaag jaoge.",
+      "Comment karo…",
+      "sabse zyada vote waala raasta, agle part mein."
+     ]
+    }
+   ]
+  }
+ ],
+ "caption": "Raat 12 baje… khaali khet mein mela 🎡\nNani ne mana kiya tha. Par dhol ki aawaaz kheench le gayi…\n\nAap kya karoge? 1 ya 2 comment karo 👇 Sabse zyada vote waala raasta Part 2 mein.\nFollow karo, Part 2 miss mat karna.\n\n#horrorstory #bhootkikahani #hindihorror #povhorror #darawanikahani #horrorreels #melewaliraat",
+ "direction": {
+  "note": "Lighter than the folklore series: POV storytelling, darkness builds; the girl's line is the creepiest.",
+  "base": {
+   "pitch": -2,
+   "tempo": 0.97,
+   "reverb": 0.1
+  },
+  "lines": [
+   {
+    "tempo": 0.92,
+    "spans": [
+     {
+      "word": "मेला लग गया",
+      "gain": 3,
+      "echo": 0.35
+     }
+    ]
+   },
+   {
+    "spans": [
+     {
+      "word": "मत जाना",
+      "whisper": 0.6,
+      "gain": 2
+     }
+    ]
+   },
+   {
+    "spans": [
+     {
+      "word": "खींच ले गई",
+      "echo": 0.4
+     }
+    ]
+   },
+   {
+    "tempo": 1.0
+   },
+   {
+    "pitch": -3,
+    "tempo": 0.92,
+    "spans": [
+     {
+      "word": "नहीं थे",
+      "whisper": 0.7,
+      "gain": 3,
+      "echo": 0.6
+     }
+    ],
+    "post": 0.3
+   },
+   {
+    "spans": [
+     {
+      "word": "लाल चूड़ी",
+      "gain": 2
+     }
+    ]
+   },
+   {
+    "pitch": -1,
+    "tempo": 0.88,
+    "whisper": 0.45,
+    "reverb": 0.35,
+    "echo": 0.45,
+    "double": 0.5,
+    "gain": 3,
+    "pre": 0.3,
+    "post": 0.5
+   },
+   {
+    "pitch": -1,
+    "tempo": 1.0
+   },
+   {
+    "tempo": 1.0
+   },
+   {
+    "tempo": 1.0
+   },
+   {
+    "tempo": 1.05,
+    "pitch": -1
+   }
+  ]
+ }
+}

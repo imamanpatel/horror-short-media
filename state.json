@@ -753,6 +753,14 @@
     "metricool_post_id": 481775048,
     "file": "renders/bhedp2_p2_hi.mp4",
     "note": "rendered HS_TEMPO_SCALE=1.15 HS_PAUSE_SCALE=0.5, 76 s"
+   },
+   {
+    "night": "tbd",
+    "series": "melap1",
+    "part": 1,
+    "status": "needs Manan recording",
+    "voice": "manan",
+    "note": "Mele Wali Raat P1, original POV story; part 2 follows the most-voted comment (1 choodi todo / 2 bhaag jao)"
    }
   ],
   "mode": "standalone",
