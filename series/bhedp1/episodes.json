@@ -28,6 +28,11 @@
       "Bhoot, Pishach, Jinn, Pret…",
       "most people think they're the same.",
       "They are NOT."
+     ],
+     "hinglish": [
+      "Bhoot, Pishach, Jinn aur Pret…",
+      "zyaadatar log inhe ek hi samajhte hain.",
+      "Par ye chaaron bilkul alag hain."
      ]
     },
     {
@@ -38,6 +43,12 @@
       "It's the soul of a person",
       "who died suddenly…",
       "with a wish left unfinished."
+     ],
+     "hinglish": [
+      "Pehla… bhoot.",
+      "Maanyata hai, bhoot us insaan ki aatma hai",
+      "jiski maut achaanak hui…",
+      "aur koi ichchha adhoori reh gayi."
      ]
     },
     {
@@ -47,6 +58,11 @@
       "So it can't move on.",
       "It keeps wandering…",
       "the place where it died."
+     ],
+     "hinglish": [
+      "Isliye wo aage nahi ja paata.",
+      "Usi jagah bhatakta rehta hai…",
+      "jahaan uski maut hui thi."
      ]
     },
     {
@@ -56,6 +72,11 @@
       "3 signs of a bhoot.",
       "One…",
       "its feet face BACKWARDS."
+     ],
+     "hinglish": [
+      "Bhoot ki 3 nishaaniyan.",
+      "Pehli…",
+      "uske pair ulte hote hain."
      ]
     },
     {
@@ -65,6 +86,11 @@
       "Two…",
       "in the light, everyone casts a SHADOW.",
       "It doesn't."
+     ],
+     "hinglish": [
+      "Doosri…",
+      "roshni mein sabki parchhaain banti hai.",
+      "Uski nahi banti."
      ]
     },
     {
@@ -74,6 +100,11 @@
       "Three…",
       "it speaks through its NOSE.",
       "\"Will you walk with me?\""
+     ],
+     "hinglish": [
+      "Teesri…",
+      "uski aawaaz naak se nikalti hai.",
+      "\"Mere saath chaloge?\""
      ]
     },
     {
@@ -84,6 +115,12 @@
       "And they say…",
       "keep IRON and WATER close…",
       "and a bhoot won't come near."
+     ],
+     "hinglish": [
+      "Bhoot peepal aur imli ke pedon par rehte hain.",
+      "Aur kehte hain…",
+      "loha aur paani paas ho,",
+      "to bhoot paas nahi aata."
      ]
     },
     {
@@ -93,6 +130,11 @@
       "Next part… the PRET.",
       "The one that is always hungry.",
       "Follow, or you'll miss it."
+     ],
+     "hinglish": [
+      "Agle part mein… pret.",
+      "Jo hamesha bhookha rehta hai.",
+      "Follow kar lo, warna wo chhoot jaayega."
      ]
     }
    ]
@@ -269,5 +311,6 @@
     "pitch": -2
    }
   ]
- }
+ },
+ "subtitles": "hinglish"
 }

@@ -1141,7 +1141,7 @@
    "date": "2026-12-23",
    "series": "bhedp1",
    "what": "Bhoot vs Pishach vs Jinn vs Pret, Part 1 (Bhoot): folklore explainer, Hindi narration + English subtitles + English caption",
-   "status": "preview rendered with voice A (Sarvam blocked); needs Manan recording before posting; not scheduled",
+   "status": "Hinglish subtitles + Aman line-by-line voice direction done; waiting for Manan recording (series/bhedp1/voice). Then: HS_SAVED=1 python3 tools/bhedp1_anim.py renders/bhedp1_p1_hi.mp4",
    "file": "renders/bhedp1_p1_hi.mp4"
   }
  ]

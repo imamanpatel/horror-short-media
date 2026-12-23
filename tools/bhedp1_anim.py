@@ -27,7 +27,7 @@ IDS, START, CUE, END, TOTAL = kit.setup("bhedp1", DATA["hold"])
 import direct
 IDS, START, CUE, END, TOTAL = direct.apply(kit, DATA)
 WT = lambda sid, i, w, f=0.: direct.word_time(kit, sid, i, w, f)
-EN = {s["id"]: s["en"] for s in DATA["parts"][0]["scenes"]}
+EN = {s["id"]: s.get("hinglish", s["en"]) for s in DATA["parts"][0]["scenes"]}  # Aman 2026-12-23: Hinglish subtitles
 P = lambda s, i: CUE[s][min(i, len(CUE[s]) - 1)][1]
 def S(s): return CUE[s][0][1]
 def F(s): return CUE[s][-1][2]
@@ -150,13 +150,13 @@ def s_feet(c, t):
     a = S("feet")
     if t < P("feet", 1) - .05:
         cam(c, 1.0, 540, 960); grad(c, -300, 2300, [(0, "#06070e"), (1, "#0d0f1c")]); title(c, "3", 820, 520, "#ffd24d", 1., pop(t, a, .3))
-        title(c, "SIGNS", 1140, 150, "#ffffff", 1., pop(t, a + .3, .3)); return
+        title(c, "NISHAANIYAN", 1140, 120, "#ffffff", 1., pop(t, a + .3, .3)); return
     b = P("feet", 1); u = prog(t, b, 4); cam(c, lerp(1.0, 1.06, u), 540, 1300); night(c, t, .5); earth(c, 1450)
     glow(c, 540, 1300, 700, "#cfe6ff", .12); legs(c, 560, 1640, 1.7, back_feet=t > WT("feet", 1, "उल्टे"), t=t, walk=.6)
     num(c, "1", 230, 560, 300, "#ffd24d", 1., pop(t, b, .3))
     if t > WT("feet", 1, "उल्टे"):
         k = prog(t, WT("feet", 1, "उल्टे"), .3); arrow(c, 240, 1000, -1, "#9ad1ff", k); arrow(c, 860, 1480, 1, "#ff3a3a", k)
-        num(c, "WALKS", 240, 900, 70, "#9ad1ff", k); num(c, "TOES", 860, 1390, 70, "#ff3a3a", k)
+        num(c, "CHALTA", 240, 900, 70, "#9ad1ff", k); num(c, "PANJE", 860, 1390, 70, "#ff3a3a", k)
 def s_shadow(c, t):
     a = S("shadow"); u = prog(t, a, F("shadow") - a); cam(c, lerp(1.0, 1.06, u), 540, 1200)
     grad(c, -300, 1100, [(0, "#05060f"), (1, "#141a30")]); grad(c, 1100, 2300, [(0, "#2a2420"), (1, "#0c0a08")]); lamp(c, 540, 1180, 1.0, t)
@@ -166,7 +166,7 @@ def s_shadow(c, t):
         back(c, x, y - 610, .45, who)
     num(c, "2", 540, 620, 300, "#ffd24d", 1., pop(t, a, .3))
     if t > P("shadow", 2) - .2:
-        k = pop(t, P("shadow", 2) - .2, .3); glow(c, 880, 1400, 300, "#ff2a1a", .25 * min(k, 1)); num(c, "NO SHADOW", 720, 1820, 80, "#ff3a3a", 1., k)
+        k = pop(t, P("shadow", 2) - .2, .3); glow(c, 880, 1400, 300, "#ff2a1a", .25 * min(k, 1)); num(c, "PARCHHAAIN NAHI", 640, 1820, 76, "#ff3a3a", 1., k)
 def s_voice(c, t):
     a = S("voice"); speak = P("voice", 2) if len(CUE["voice"]) > 2 else CUE["voice"][-1][1]
     cam(c, lerp(1.0, 1.25, prog(t, a, F("voice") - a)), 540, 860); grad(c, -300, 2300, [(0, "#05070f"), (1, "#0a0d18")]); glow(c, 540, 860, 700, "#9ec8ff", .14)
@@ -183,9 +183,9 @@ def s_where(c, t):
     cam(c, 1.0, 540, 960); night(c, t, .4); earth(c, 1450); peepal(c, 540, 1450, 1.15, t, eyes=1 - prog(t, WT("where", 1, "लोहा"), .8)); dark(c, .45)
     ki = pop(t, WT("where", 1, "लोहा"), .3); kw = pop(t, WT("where", 1, "पानी"), .3)
     if ki:  # iron: a horseshoe
-        c.save(); c.translate(300, 1250); c.scale(ki, ki); c.arc(0, 0, 120, math.pi * .1, math.pi * .9 + math.pi); c.set_line_cap(1); stroke(c, "#9aa3ad", 50); c.restore(); num(c, "IRON", 300, 1470, 80, "#d5dde6", 1., ki)
+        c.save(); c.translate(300, 1250); c.scale(ki, ki); c.arc(0, 0, 120, math.pi * .1, math.pi * .9 + math.pi); c.set_line_cap(1); stroke(c, "#9aa3ad", 50); c.restore(); num(c, "LOHA", 300, 1470, 80, "#d5dde6", 1., ki)
     if kw:  # water: a lota
-        c.save(); c.translate(780, 1250); c.scale(kw, kw); ell(c, 0, 20, 140, 120); fill(c, "#c98a2a"); rr(c, -60, -150, 120, 70, 10); fill(c, "#b57b22"); ell(c, 0, -150, 90, 20); fill(c, "#3a7bd5"); c.restore(); num(c, "WATER", 780, 1470, 80, "#9ad1ff", 1., kw)
+        c.save(); c.translate(780, 1250); c.scale(kw, kw); ell(c, 0, 20, 140, 120); fill(c, "#c98a2a"); rr(c, -60, -150, 120, 70, 10); fill(c, "#b57b22"); ell(c, 0, -150, 90, 20); fill(c, "#3a7bd5"); c.restore(); num(c, "PAANI", 780, 1470, 80, "#9ad1ff", 1., kw)
 def s_end(c, t):
     a = S("end"); u = prog(t, a, F("end") - a); cam(c, lerp(1.0, 1.15, u), 540, 1000)
     grad(c, -300, 2300, [(0, "#0b0905"), (1, "#020201")]); glow(c, 540, 1050, 700, "#d8cf7a", .12)
@@ -203,7 +203,7 @@ kit.SCENES = [(0. if i == "hook" else START[i], globals()["s_" + i]) for i in ID
 
 
 # ------------------------------------------------------------------ English subtitles
-HOT = {"NOT.", "BHOOT.", "BACKWARDS.", "SHADOW.", "NOSE.", "IRON", "WATER", "PRET.", "hungry.", "Follow,", "3", "unfinished.", "suddenly…"}
+HOT = {"alag", "bhoot.", "adhoori", "maut", "achaanak", "ulte", "parchhaain", "naak", "loha", "paani", "pret.", "bhookha", "Follow", "3"}
 SPLIT = {"hook": [2, 1], "what": [1, 3], "stuck": [1, 2], "feet": [1, 2], "shadow": [2, 1], "voice": [2], "where": [1, 3], "end": [1, 1, 1]}
 def captions_en():
     L = kit.ass_head()
@@ -213,7 +213,7 @@ def captions_en():
     L.insert(i, "Style: EnG,Hind,84,&H00F0C890,&H000000FF,&H00000000,&H96000000,1,1,0,0,100,100,0,0,1,7,3,5,60,60,0,1")
     def ev(a, b, st, tx, lay=1): L.append(f"Dialogue: {lay},{kit._at(a)},{kit._at(b)},{st},,0,0,0,,{tx}")
     ev(0, END, "Head", "ANDHERA FILES  •  BHOOT vs PISHACH vs JINN vs PRET", 0)
-    ev(0, 2.6, "Hook", r"{\pos(540,330)\fs120\fad(0,200)}SAME THING?", 3)
+    ev(0, 2.6, "Hook", r"{\pos(540,330)\fs120\fad(0,200)}EK HI CHEEZ?", 3)
     YEL = r"{\c&H0030C8FF&}"
     for sid in IDS:
         a, b = S(sid), F(sid); chunks = EN[sid]
@@ -224,12 +224,12 @@ def captions_en():
             part = chunks[k:k + n]; k += n; w = [max(len(x), 8) for x in part]; u = x0
             for ci, (ch, wt) in enumerate(zip(part, w)):
                 d = (x1 - x0) * wt / sum(w)
-                body = " ".join(YEL + x + r"{\c&H00FFFFFF&}" if x in HOT else x for x in ch.split())
+                body = " ".join(YEL + x + r"{\c&H00FFFFFF&}" if x.strip("…,.") in HOT or x in HOT else x for x in ch.split())
                 ev(u, u + d + (.3 if ci == len(part) - 1 else 0), "En", r"{\pos(540,1640)\fscx110\fscy110\t(0,90,\fscx100\fscy100)}" + body); u += d
         for x in EN[sid]:
             if gh and x.startswith('"'): ev(gh[0][1], gh[0][2] + .3, "EnG", r"{\pos(540,1640)}" + x)
-    for tx, st, y, dl, col in (("PART 2: PRET", "Card", 520, .2, r"\c&H0070D8D8&"), ("Follow so you don't miss it", "Card", 640, .45, r"\fs64"),
-                               ("Tag a friend who walks", "Card", 1500, .9, r"\fs64"), ("past a peepal tree at night", "Card", 1590, .9, r"\fs64")):
+    for tx, st, y, dl, col in (("PART 2: PRET", "Card", 520, .2, r"\c&H0070D8D8&"), ("Follow karo, miss mat karna", "Card", 640, .45, r"\fs64"),
+                               ("Us dost ko tag karo jo raat ko", "Card", 1500, .9, r"\fs64"), ("peepal ke paas se guzarta hai", "Card", 1590, .9, r"\fs64")):
         ev(END + dl, TOTAL, st, r"{\pos(540,%d)\fad(200,0)%s}%s" % (y, col, tx))
     open(f"{kit.CACHE}/subs.ass", "w", encoding="utf-8").write("\n".join(L) + "\n")
 
