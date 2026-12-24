@@ -103,7 +103,8 @@ SHOTS = [("hook1", 0., 2.62, hook1), ("hook2", 2.62, 4.75, pov(.05, 1)), ("hook3
          ("msg1", 20.2, 22.85, msg1), ("msg2", 22.85, 27.1, pov(.06, 3, .8)), ("msg3", 27.1, 29.25, msg3), ("maa1", 29.25, 33.2, maa1), ("maa2", 33.2, 36., maa2), ("twist1", 36., 38.0, twist1), ("photo", 38.0, 41.7, photo), ("twist2", 41.7, 46.7, pov(-.04, 4, 1.4)), ("crack", 46.7, 47.95, crack), ("cta", 48.6, 56.25, lambda: crack(True)), ("selfieC", 12.45, 16.3, selfieC)]
 def prep(name, spp, scale=1.):
     n, a, b, bd = next(s for s in SHOTS if s[0] == name); reset(); bd.t0 = a; w, h = (480, 1040) if name == "selfieC" else (W, H_); setup(int(w * scale), int(h * scale), spp); return a, b, bd, bd()
-if __name__ == "__main__":     # stills: python3 shots.py out.jpg scale spp name@t name@t ...
+if __name__ == "__main__":     # stills
+    if os.environ.get("SHOTMOD"): __import__(os.environ["SHOTMOD"]); SHOTS[:] = sys.modules["shots"].SHOTS
     import cv2; out, sc, spp = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]); ims, cur = [], None
     for a in sys.argv[4:]:
         n, t = a.split("@"); 

@@ -14,11 +14,11 @@ assert len(phr) == len(clips), (len(phr), len(clips))
 def load(p):
     if p.startswith("fake:"):  # placeholder: silence-free tone of an estimated length, for layout tests
         n = int(float(p[5:]) * SR); return (np.sin(np.arange(n) / SR * 2 * np.pi * 180) * .1).astype(np.float32)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "/tmp/_el.wav"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-af", "atempo=" + os.environ.get("EL_TEMPO", "1"), "-ac", "1", "-ar", str(SR), "/tmp/_el.wav"], check=True)
     x = sf.read("/tmp/_el.wav", dtype="float32")[0]
     e = np.convolve(np.abs(x), np.ones(240) / 240, "same"); on = np.where(e > 10 ** (-42 / 20))[0]
     x = x[max(0, on[0] - int(.04 * SR)):on[-1] + int(.08 * SR)]
-    e = np.convolve(np.abs(x), np.ones(480) / 480, "same") > 10 ** (-40 / 20); keep, i, MAXG = [], 0, int(.42 * SR)
+    e = np.convolve(np.abs(x), np.ones(480) / 480, "same") > 10 ** (-40 / 20); keep, i, MAXG = [], 0, int(float(os.environ.get("EL_MAXG", ".42")) * SR)
     while i < len(x):  # shorten long silences inside a take to MAXG
         j = i
         while j < len(x) and e[j] == e[i]: j += 1
@@ -28,12 +28,13 @@ def load(p):
 out, t, start, cue = [np.zeros(int(.1 * SR), np.float32)], .1, {}, {s: [] for s in ids}
 for k, ((s, text, gh), p) in enumerate(zip(phr, clips)):
     first = not cue[s]
-    if gh: out.append(np.zeros(int(.2 * SR), np.float32)); t += .2
+    g0 = .2 * float(os.environ.get("EL_GAP", "1"))
+    if gh: out.append(np.zeros(int(g0 * SR), np.float32)); t += g0
     if first: start[s] = t
     x = load(p); cue[s].append([text, t, t + len(x) / SR, gh]); out.append(x); t += len(x) / SR
-    gap = PAUSE.get(text.strip()[-1], .28)
+    gap = PAUSE.get(text.strip()[-1], .28) * float(os.environ.get("EL_GAP", "1"))
     last = k + 1 == len(phr) or phr[k + 1][0] != s
-    if last: gap += .25 + hold.get(s, 0)
+    if last: gap += .25 * float(os.environ.get("EL_GAP", "1")) + hold.get(s, 0)
     out.append(np.zeros(int(gap * SR), np.float32)); t += gap
 end = t; total = end + CARD
 out.append(np.zeros(int((CARD + .1) * SR), np.float32))

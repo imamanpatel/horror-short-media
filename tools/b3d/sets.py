@@ -69,6 +69,11 @@ def doorset():
     leg = mat("leg", srgb("#6d7078"), rough=.6, sss=.1); sar = mat("legsar", srgb("#5a0f18"), rough=.8, sheen=.3); R["feet"] = ft = empty((0, 0, 0))
     for sx in (-1, 1):
         x = sx * .95; hand([((x, 2.9, .30), (x + sx * .12, 1.65, .20), .30, .26, .1), ((x, 2.9, .35), (x, 3.0, 3.), .30, .42, .2)] + [((x + sx * .12 + (i - 2) * .115, 1.72, .17), (x + sx * .16 + (i - 2) * .13, 1.40 + .05 * abs(i - 2 + sx), .11), .085, .07, .05) for i in range(5)], leg, .035, ft)
+    nm_ = mat("toenail", srgb("#b9a39a"), rough=.25, coat=.6); sil = mat("silver", srgb("#c9c9cf"), rough=.18, metal=1.)
+    for sx in (-1, 1):
+        x = sx * .95
+        for i in range(5): nail(ft, Vector((x + sx * .16 + (i - 2) * .13, 1.43 + .05 * abs(i - 2 + sx), .19)), (0, -1, -.1), (0, 0, 1), nm_, .045)
+        for k in range(18): a_ = k / 18 * 2 * math.pi; v_, f_, _, _ = uvsphere(.07, 10, 8); o = meshobj(v_, f_, sil, None, ft); o.location = (x + .40 * math.cos(a_), 2.9 + .36 * math.sin(a_), .62 + .05 * math.sin(a_ * 3))
     P = np.empty((90, 20, 3)); a = np.linspace(0, 2 * math.pi, 90); 
     for j in range(20): rr = 1. + .06 * np.sin(a * 14 + j * .3) + .06 * (19 - j) / 19; P[:, j] = np.stack([2.0 * np.cos(a) * rr, 3.0 + 1.1 * np.sin(a) * rr, np.full(90, .75 + j * .9)], 1)
     sheet(P, sar, ft); return R

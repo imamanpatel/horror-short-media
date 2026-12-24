@@ -1,10 +1,11 @@
 """Render shots to PNG frames at 15 fps, resumable: python3 render3d.py <outdir> [shot ...]. Phone shots also get a screen matte and the screen's corners."""
-import sys, json; from shots import *
+import sys, json, os; from shots import *
+if os.environ.get('SHOTMOD'): __import__(os.environ['SHOTMOD'])
 from bpy_extras.object_utils import world_to_camera_view as wcv
 FPS, SPP, SC = 15, 4, 1.125   # phone shots at half rate: only the slow drift is 3D
 def main(out, names):
     for n in names:
-        FPS_ = FPS / 2 if n in ('hook2', 'selfie2', 'msg2', 'twist2') else FPS; a, b = next((s[1], s[2]) for s in SHOTS if s[0] == n); d = f"{out}/{n}"; os.makedirs(d, exist_ok=True); N = math.ceil((b - a) * FPS_ - 1e-6) + 1; todo = [i for i in range(N) if not os.path.exists(f"{d}/{i:04d}.png")]
+        FPS_ = FPS / 2 if n in ('hook2', 'selfie2', 'msg2', 'twist2', 'pov', 'pov2') else FPS; a, b = next((s[1], s[2]) for s in SHOTS if s[0] == n); d = f"{out}/{n}"; os.makedirs(d, exist_ok=True); N = math.ceil((b - a) * FPS_ - 1e-6) + 1; todo = [i for i in range(N) if not os.path.exists(f"{d}/{i:04d}.png")]
         if n == "cta": todo = [i for i in todo if i < 30]    # a two-second loop is enough under the end text
         if not todo: continue
         _, _, bd, an = prep(n, SPP, SC); s = bpy.context.scene; pov_ = getattr(bd, "pov", False); cor = json.load(open(d + "/corners.json")) if os.path.exists(d + "/corners.json") else {}; t0 = time.time()
