@@ -141,6 +141,8 @@ def s_card(c, t): cam(c, 1., 540, 900); grad(c, -300, 2300, [(0, "#020203"), (1,
 kit.SCENES = [(0. if i == "hook" else START[i], globals()["s_" + i]) for i in IDS] + [(END, s_card)]
 
 
+import audio_fx
+def knock(): x = T(.5); return audio_fx.reverb((np.sin(2 * np.pi * 120 * x) * np.exp(-x / .05) + .6 * band(noise(x), 200, 1400) * np.exp(-x / .018)) * 1.5, .8, .3, .2)
 def breath(d=2.4): x = T(d); return band(noise(x), 300, 2400) * (np.sin(np.pi * ((x % 1.2) / 1.2)) ** 3) * .7
 def buzz(): x = T(.9); return np.sin(2 * np.pi * 180 * x) * (np.sin(2 * np.pi * 9 * x) > 0) * np.exp(-x / .6) * .5
 if __name__ == "__main__":
