@@ -149,7 +149,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--times": print({i: round(START[i], 1) for i in IDS}, {i: [(p[0][:20], round(p[1], 1), p[3]) for p in CUE[i]] for i in IDS}, END, TOTAL); sys.exit()
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
-    if a[0] == "--cover": kit.cover(a[1], 1.2, [("अपने ही नंबर से", 330, 120, "&H00FFFFFF&"), ("वॉइस नोट?", 480, 150, "&H002828E6&")]); sys.exit()
+    if a[0] == "--cover": kit.cover(a[1], 1.2, [("अपने ही नंबर से", 190, 120, "&H00FFFFFF&"), ("वॉइस नोट?", 350, 150, "&H002828E6&")]); sys.exit()
     kit.captions([("अपने ही नंबर से", 190), ("वॉइस नोट?", 340)], {"दो", "अपने", "नंबर", "मौत", "तेरह", "अपना", "काँप", "तीन", "दस्तक", "खाली", "आवाज़", "अपने", "आप"},
         [("पार्ट 2 चाहिए?", "Hook", 330, .15, ""), ("कमेंट करो", "Card", 480, .35, ""), ("VOICE NOTE", "Card", 590, .35, r"\c&H00EBBD53&"), ("फ़ॉलो करो", "Card", 1510, .9, r"\c&H0030C8FF&")], hook_end=2.6)
     k0 = WT("knock", 0, "दस्तक", .1); g_end = GH("end")[0] if GH("end") else (None, F("end"), F("end"), 1)
