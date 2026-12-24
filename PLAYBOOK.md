@@ -261,3 +261,9 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 - Instagram library audio via Metricool audioConfiguration returns 403 for this account (catalog not available) - don't retry it.
 - Aman's editing rule: dialogue in 0-3 s, cuts every 2-3 s, twist by ~35 s, silence + cliffhanger, 85-95 words.
 - Scheduled: Voice Note P1 (72 s Niraj) 24 Dec 19:30 (Tedhi Tasveer back to draft); Voice Note P2 25 Dec 19:30.
+
+## 3D reels with Blender (2026-12-24)
+- Aman asked for 9/10 animation, "not flat images". Voice Note Part 2 is remade fully in 3D: tools/b3d (sdf.c + lib.py characters, sets.py sets, shots.py shots, render3d.py resumable render at 15 fps), then tools/voicenote2_3d.py paints phone screens, interpolates to 30 fps, grades, subtitles, sound.
+- `pip install bpy` works in the cloud workspace; Cycles on 2 cores needs about 8 s a frame at 648x1152 (about 90 minutes a reel). Portrait of Maa: python3 tools/b3d/maa_photo.py first.
+- Run: render3d.py <frames>, then HS_SAVED=1 HS_SCORE_VOL=0 python3 tools/voicenote2_3d.py <frames> out.mp4. Backed-up shots (jpg) are in series/voicenote2/shots3d.
+- The flat Part 2 is what is scheduled for 25 Dec 19:30 until Aman approves the 3D one.
