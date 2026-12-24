@@ -1,0 +1,87 @@
+{
+ "series_id": "voicenote_en",
+ "series_title_hi": "VOICE NOTE",
+ "lang": "en",
+ "format": "English version of voicenote (Aman 2026-12-24 experiment): Kokoro English narrator, English subtitles and on-screen text",
+ "renderer": "tools/voicenote_en_anim.py",
+ "voice": "kokoro am_onyx (narrator), am_michael (Abhishek)",
+ "hold": {
+  "hook": 0.4,
+  "setup": 0.3,
+  "twist": 0.5,
+  "knock": 0.5,
+  "cctv": 0.4,
+  "end": 1.6,
+  "cta": 0.8
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title": "Voice Note",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "If at two in the morning, you get a voice note… from your own number… never play it. Because it might hold the sound of your own death."
+    },
+    {
+     "id": "setup",
+     "hi": "Abhishek, from Lucknow… at two thirteen at night, a voice note arrived on his WhatsApp. The sender's number… was his own."
+    },
+    {
+     "id": "twist",
+     "hi": "He pressed play… it was Abhishek's own voice, shaking badly. {m:Abhishek… don't open the door, even if you hear my voice outside.}"
+    },
+    {
+     "id": "knock",
+     "hi": "Then… three knocks on the door. {m:Bro, open the door… it's me, Abhishek.}"
+    },
+    {
+     "id": "cctv",
+     "hi": "With trembling hands, Abhishek opened the CCTV… the corridor was empty. But from behind the door… his voice was still calling."
+    },
+    {
+     "id": "end",
+     "hi": "Then another voice note arrived… and it played by itself. {m:Thank god you didn't open the door… now, don't look behind you.}"
+    },
+    {
+     "id": "cta",
+     "hi": "Want part two? Comment… voice note."
+    }
+   ]
+  }
+ ],
+ "caption": "2:13 AM… a voice note from your OWN number 📱\nIt was his own voice… begging him not to open the door.\n\nWant part 2? Comment: VOICE NOTE 👇\n\n#horrorstory #scarystories #horrortok #creepy #horrorreels #indianhorror",
+ "direction": {
+  "note": "Plain Manan. Only story effects: the voice notes sound like a phone speaker, the knock line is muffled behind the door. No pitch change, no echo.",
+  "base": {},
+  "lines": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {
+    "lowpass": 900,
+    "gain": 2
+   },
+   {},
+   {},
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {}
+  ]
+ }
+}
