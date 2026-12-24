@@ -254,3 +254,10 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 
 ## Lesson from 23 Dec experiments (2026-12-24)
 - 2026-12-24 lesson: drawn Devanagari house-rule reels (~27% skip, 27-33 s watch) beat both 23 Dec experiments: English/Hinglish folklore explainer (47% skip, 15 s) and half-Kling-3D Mele POV (54% skip, 7 s). Never mix 3D and drawn in one reel; keep Hindi Devanagari text and caption; one post a day.
+
+## ElevenLabs voices + Voice Note series (2026-12-24)
+- Voices now come from ElevenLabs (Eleven v4, Aman's free account, his Chrome): Niraj = narrator, Shivank S = Abhishek / ghost lines, Anushri = Maa. One take per phrase, Version 1 downloaded, then `tools/el_sync.py <series> clip1.mp3 ...` (phrase order) builds series/<id>/voice/{raw,voice}.wav + timing.json; render with HS_SAVED=1 HS_SCORE_VOL=0.
+- The synthetic background score is off (HS_SCORE_VOL=0): Aman said it killed the creepiness. Voice + SFX only.
+- Instagram library audio via Metricool audioConfiguration returns 403 for this account (catalog not available) - don't retry it.
+- Aman's editing rule: dialogue in 0-3 s, cuts every 2-3 s, twist by ~35 s, silence + cliffhanger, 85-95 words.
+- Scheduled: Voice Note P1 (72 s Niraj) 24 Dec 19:30 (Tedhi Tasveer back to draft); Voice Note P2 25 Dec 19:30.
