@@ -207,7 +207,7 @@ def mix(events, cliff, hushes=(), seed=14):
     for h in hushes: g *= 1 - .85 * np.clip((tt - (h - 1.4)) / .9, 0, 1) * (tt < h + .2)
     sf.write(f"{CACHE}/mus.wav", mus * g[:, None], SR)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{CACHE}/voice.wav", "-i", f"{CACHE}/mus.wav", "-i", f"{CACHE}/fx.wav", "-filter_complex",
-        "[0:a]aformat=channel_layouts=stereo:sample_rates=48000,apad,asplit=2[v][key];[1:a]aresample=48000,volume=0.5[m];[m][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md];"
+        "[0:a]aformat=channel_layouts=stereo:sample_rates=48000,apad,asplit=2[v][key];[1:a]aresample=48000,volume=" + os.environ.get("HS_SCORE_VOL", "0.5") + "[m];[m][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md];"
         "[2:a]aformat=channel_layouts=stereo:sample_rates=48000,volume=0.75[f];[md][f][v]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9,alimiter=limit=0.95[a]",
         "-map", "[a]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.2f}", f"{CACHE}/mix.m4a"], check=True)
 

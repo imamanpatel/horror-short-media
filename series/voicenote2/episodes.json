@@ -1,0 +1,93 @@
+{
+ "series_id": "voicenote2",
+ "series_title_hi": "वॉइस नोट",
+ "format": "flat",
+ "renderer": "tools/voicenote2_anim.py",
+ "voice": "elevenlabs: Niraj (narrator), Shivank S (Abhishek), female voice (Maa)",
+ "hold": {
+  "hook": 0.2,
+  "selfie": 0.25,
+  "msg": 0.25,
+  "maa": 0.35,
+  "twist": 1.4,
+  "cta": 0.5
+ },
+ "parts": [
+  {
+   "part": 2,
+   "title_hi": "वॉइस नोट 2",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "अभिषेक के फ़ोन पर मैसेज आया… {m:पीछे मुड़कर मत देखना।} तभी… किसी ने उसके कान में कहा… {m:अब तो देख ले।}"
+    },
+    {
+     "id": "selfie",
+     "hi": "उसने सेल्फ़ी कैमरा ऑन किया… स्क्रीन पर उसके पीछे एक और अभिषेक खड़ा था। वो पीछे मुड़ा… लेकिन वहाँ कोई नहीं था।"
+    },
+    {
+     "id": "msg",
+     "hi": "तभी अनजान नंबर से मैसेज आया… {m:मैं असली अभिषेक हूँ। जो तुम्हारे पीछे है… वो मैं नहीं हूँ।}"
+    },
+    {
+     "id": "maa",
+     "hi": "और दरवाज़े पर… उसकी माँ की आवाज़ आई। {f:बेटा… दरवाज़ा खोल।}"
+    },
+    {
+     "id": "twist",
+     "hi": "अभिषेक काँप गया… क्योंकि उसकी माँ को मरे हुए तीन साल हो चुके थे। तभी फ़ोन पर मैसेज आया… {m:माँ को अंदर मत आने देना।}"
+    },
+    {
+     "id": "cta",
+     "hi": "पार्ट थ्री चाहिए? कमेंट करो… माँ।"
+    }
+   ]
+  }
+ ],
+ "caption": "पीछे खड़ा था एक और अभिषेक… और दरवाज़े पर माँ की आवाज़, जिन्हें गए तीन साल हो चुके हैं 🚪\nआप होते तो दरवाज़ा खोलते? 👇\n\nपार्ट 3 चाहिए? कमेंट करो: माँ\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+ "direction": {
+  "note": "ElevenLabs voices as recorded. Story effects only: messages from the real Abhishek sound like a phone speaker; Maa is heard through the closed door.",
+  "base": {},
+  "lines": [
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {},
+   {},
+   {},
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {
+    "lowpass": 900,
+    "gain": 2
+   },
+   {},
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {}
+  ]
+ }
+}
