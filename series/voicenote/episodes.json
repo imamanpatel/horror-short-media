@@ -1,0 +1,86 @@
+{
+ "series_id": "voicenote",
+ "series_title_hi": "वॉइस नोट",
+ "format": "original drawn story from Aman's script (2026-12-24), Devanagari, Manan, ~50 s",
+ "renderer": "tools/voicenote_anim.py",
+ "voice": "manan",
+ "hold": {
+  "hook": 0.4,
+  "setup": 0.3,
+  "twist": 0.5,
+  "knock": 0.5,
+  "cctv": 0.4,
+  "end": 1.6,
+  "cta": 0.8
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_hi": "वॉइस नोट",
+   "scenes": [
+    {
+     "id": "hook",
+     "hi": "अगर रात के दो बजे… आपके अपने ही नंबर से वॉइस नोट आए… तो उसे कभी मत सुनना। क्योंकि उसमें… आपकी मौत की आवाज़ हो सकती है।"
+    },
+    {
+     "id": "setup",
+     "hi": "लखनऊ का अभिषेक… रात दो बजकर तेरह मिनट पर, उसके व्हाट्सऐप पर एक वॉइस नोट आया। भेजने वाला नंबर… उसका अपना था।"
+    },
+    {
+     "id": "twist",
+     "hi": "उसने प्ले किया… आवाज़ अभिषेक की ही थी, पर बुरी तरह काँप रही थी। {m:अभिषेक… दरवाज़ा मत खोलना, चाहे बाहर से मेरी ही आवाज़ क्यों ना आए।}"
+    },
+    {
+     "id": "knock",
+     "hi": "तभी… दरवाज़े पर तीन बार दस्तक हुई। {m:भाई, दरवाज़ा खोल… मैं अभिषेक हूँ।}"
+    },
+    {
+     "id": "cctv",
+     "hi": "अभिषेक ने काँपते हाथों से सीसीटीवी खोला… कॉरिडोर बिल्कुल खाली था। पर दरवाज़े के बाहर से… अब भी उसकी आवाज़ आ रही थी।"
+    },
+    {
+     "id": "end",
+     "hi": "तभी एक और वॉइस नोट आया… जो अपने आप प्ले हो गया। {m:शुक्र है, तुमने दरवाज़ा नहीं खोला… अब पीछे मुड़कर मत देखना।}"
+    },
+    {
+     "id": "cta",
+     "hi": "पार्ट टू चाहिए? कमेंट करो… वॉइस नोट।"
+    }
+   ]
+  }
+ ],
+ "caption": "रात 2:13 बजे… अपने ही नंबर से वॉइस नोट आया 📱\nआवाज़ भी अपनी थी… और वो कह रहा था, दरवाज़ा मत खोलना।\n\nपार्ट 2 चाहिए? कमेंट करो: VOICE NOTE 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels",
+ "direction": {
+  "note": "Plain Manan. Only story effects: the voice notes sound like a phone speaker, the knock line is muffled behind the door. No pitch change, no echo.",
+  "base": {},
+  "lines": [
+   {},
+   {},
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {
+    "lowpass": 900,
+    "gain": 2
+   },
+   {},
+   {},
+   {},
+   {},
+   {},
+   {
+    "band": [
+     300,
+     3400
+    ]
+   },
+   {},
+   {}
+  ]
+ }
+}

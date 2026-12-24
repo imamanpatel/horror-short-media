@@ -4,7 +4,7 @@ episodes.json may hold "direction": {"base": {...}, "lines": [{...}, ...]} - one
 (the phrases are the narration cues: one per sentence ending in । ? !). Keys (all optional; a line inherits "base"):
   pitch (semitones), tempo (1 = as recorded, .9 = slower), formant ("shifted"|"preserved"),
   reverb (wet 0-1), echo (0-1, a slow repeating echo), whisper (0-1: mix of a breathy whispered copy), nasal (0-1),
-  dist (0-1 soft distortion), gain (dB), fade (dB lost by the end of the line), pre / post (extra silence in s),
+  dist (0-1 soft distortion), band ([lo, hi] Hz: phone speaker), lowpass (Hz: through a door), gain (dB), fade (dB lost by the end of the line), pre / post (extra silence in s),
   double (0-1: a whispered copy of the same words, slightly late and wide, under the line),
   spans: [{"word": "अलग" | "from": .5, "to": 1, "gain": dB, "echo": 0-1, "whisper": 0-1}] - effects on part of a line.
 Times of scenes and phrases are rebuilt from the new lengths, so pictures and subtitles follow the slower delivery.
@@ -68,6 +68,10 @@ def line(x, text, p):
     if tempo != 1 or pitch:
         x = _ff(x, f"rubberband=tempo={tempo}:pitch={2 ** (pitch / 12):.4f}:formant={p.get('formant', 'shifted')}")
     n = len(x); y = x.copy()
+    if p.get("band"):  # e.g. [300, 3400] = a phone speaker / voice note
+        lo, hi = p["band"]; y = (sosfilt(butter(4, [lo, hi], "band", fs=SR, output="sos"), y) * 1.6).astype(np.float32); y = _dist(y, .15)
+    if p.get("lowpass"):  # e.g. 900 = heard through a closed door
+        y = (sosfilt(butter(4, p["lowpass"], "low", fs=SR, output="sos"), y) * 1.3).astype(np.float32)
     if p.get("nasal"): y = _nasal(y, p["nasal"])
     if p.get("whisper"): y = (y * (1 - p["whisper"]) + _whisper(x) * p["whisper"] * 1.3).astype(np.float32)
     y = _dist(y, p.get("dist", 0))
