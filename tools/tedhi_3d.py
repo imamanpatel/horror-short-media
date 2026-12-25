@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "b3d
 g = lambda k, i, e=1, d=0.: G_[k][i][e] if i < len(G_[k]) else P_[k] + d * (Q_[k] - P_[k])      # the same times as tools/b3d/shots_tt.py
 T_FIX, T_FIVE, T_JERK, T_SLAM = g(5, 0, 1, .5) + .55, g(9, 0, 1, .5), P_[10] + .55 * (g(10, 1, 0, .6) - P_[10]), g(10, 1, 1, .7) + .55
 N5 = [g(11, 0, 1, .3), g(11, 1, 1, .5), g(11, 2, 1, .7), g(11, 3, 1, .85)]; KN = [g(13, 0, 1, .6) + .05 + .26 * i for i in range(3)] + [Q_[14] + .12 + .2 * i for i in range(3)]; CT = [P_[11]] + N5 + [P_[12]]
-SH = [("hook", 0., P_[1]), ("four", P_[1], P_[2]), ("door0", P_[2], P_[3]), ("dadi1", P_[3], P_[5]), ("fix", P_[5], P_[6]), ("day1", P_[6], P_[7]), ("day2", P_[7], P_[8]), ("day3", P_[8], P_[9]), ("five", P_[9], P_[10]), ("tilt", P_[10], P_[11])] + [("count%d" % i, CT[i], CT[i + 1]) for i in range(5)] + [("chair", P_[12], P_[13]), ("knock", P_[13], P_[14]), ("last", P_[14], ENDT), ("black", ENDT, 99.)]
+SH = [("hook", 0., P_[1]), ("four", P_[1], P_[2]), ("door0", P_[2], P_[3]), ("dadi1", P_[3], P_[5]), ("fix", P_[5], P_[6]), ("day1", P_[6], P_[7]), ("day2", P_[7], P_[8]), ("day3", P_[8], P_[9]), ("five", P_[9], P_[10]), ("tilt", P_[10], P_[11])] + [("count%d" % n_, CT[i], CT[i + 1]) for i, n_ in enumerate((0, 2, 1, 3, 4))] + [("chair", P_[12], P_[13]), ("knock", P_[13], P_[14]), ("last", P_[14], ENDT), ("black", ENDT, 99.)]
 POV = set()
 rate = lambda n: 30 if os.path.isdir(f"{FR}30/{n}") else 15     # fast moves are rendered at a true 30 fps (R3D_FPS=30, <framesdir>30): interpolation ghosts there
 dr = lambda n: f"{FR}30/{n}" if rate(n) == 30 else f"{FR}/{n}"
