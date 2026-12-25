@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Aakhri Insaan, 3D version: smooths the Blender frames to 30 fps, grades, adds subtitles and sound.
-frames: SHOTMOD=shots_ai tools/b3d/render3d.py. usage: HS_SAVED=1 HS_SCORE_VOL=0 python3 tools/aakhri_3d.py <framesdir> <out.mp4> | <framesdir> --stills out.jpg t ... | <framesdir> --cover out.jpg"""
+frames: SHOTMOD=shots_ai tools/b3d/render3d.py. usage: HS_SAVED=1 HS_SCORE_VOL=0 AI_PART=0|1|2 (whole story, part 1, part 2) python3 tools/aakhri_3d.py <framesdir> <out.mp4> | <framesdir> --stills out.jpg t ... | <framesdir> --cover out.jpg"""
 import sys, os, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, functools
@@ -17,9 +17,13 @@ PH = [c for s_ in IDS for c in CUE[s_]]; PP = [c[1] for c in PH]; QQ = [c[2] for
 src_ = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voicenote2_anim.py"), encoding="utf-8").read()
 exec("def breath" + src_.split("def breath")[1].split('if __name__')[0])
 FR = sys.argv[1]; W, H = 1080, 1920; FPS = 30
-BLINK, GLOW, BREAK, ENDT = 19.4, 37.0, 45.6, 50.0      # the same times as tools/b3d/shots_ai.py
-SH = [("wide", 0., 3.6), ("plates", 3.6, 5.4), ("boyplate", 5.4, 7.0), ("boyq", 7.0, 9.4), ("maaw", 9.4, 12.6), ("boyw", 12.6, 13.6), ("maac", 13.6, 17.8), ("tired", 17.8, 20.0), ("stare", 20.0, 22.4), ("vil", 22.4, 25.4),
-      ("reveal", 25.4, 29.6), ("boyt", 29.6, 32.0), ("maal", 32.0, 35.6), ("maag", 35.6, 41.0), ("later", 41.0, 45.2), ("roti", 45.2, 47.6), ("scared", 47.6, ENDT), ("black", ENDT, 99.)]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "b3d")); import ai_time as AT, soundfile as sf_; P_, Q_, G_, N_ = AT.P, AT.Q, AT.G, AT.N
+PART = int(os.environ.get("AI_PART", "0")); T0, T1 = {0: (0., AT.END), 1: (0., Q_[7] + .55), 2: (P_[8] - .15, AT.END)}[PART]; ENDT = T1 - T0      # frame times below are story times; the reel starts at T0
+if PART:
+    keep = [k for k in range(13) if P_[k] >= T0 - .01 and Q_[k] <= T1]; kit.IDS = IDS = [IDS[k] for k in keep]; kit.CUE = CUE = {i: [(c[0], c[1] - T0, c[2] - T0, c[3]) for c in CUE[i]] for i in IDS}; kit.START = START = {i: START[i] - T0 for i in IDS}
+    old = kit.CACHE; kit.CACHE = f"{old}_p{PART}"; os.makedirs(kit.CACHE, exist_ok=True); x_v, sr_v = sf_.read(old + "/voice.wav"); sf_.write(kit.CACHE + "/voice.wav", np.concatenate([x_v[int(T0 * sr_v):int(T1 * sr_v)], np.zeros((int(3.1 * sr_v),) + x_v.shape[1:])]), sr_v); kit.END, kit.TOTAL = END, TOTAL = ENDT, ENDT + 3.
+SH = [(n, N_(a), N_(b)) for n, a, b in (("wide", 0., 3.6), ("plates", 3.6, 5.4), ("boyplate", 5.4, 7.0), ("boyq", 7.0, 9.4), ("maaw", 9.4, 12.6), ("boyw", 12.6, 13.6), ("maac", 13.6, 17.8), ("tired", 17.8, 20.0), ("stare", 20.0, 22.4), ("vil", 22.4, 25.4),
+      ("reveal", 25.4, 29.6), ("boyt", 29.6, 32.0), ("maal", 32.0, 35.6), ("maag", 35.6, 41.0), ("later", 41.0, 45.2), ("roti", 45.2, 47.6), ("scared", 47.6, 50.))] + [("after", N_(50.), 999.)]
 POV = set()
 rate = lambda n: 30 if os.path.isdir(f"{FR}30/{n}") else 15     # fast moves are rendered at a true 30 fps (R3D_FPS=30, <framesdir>30): interpolation ghosts there
 dr = lambda n: f"{FR}30/{n}" if rate(n) == 30 else f"{FR}/{n}"
@@ -53,10 +57,11 @@ def dust(t, amt):
     for a, b, c, d, e, f in DU:
         x = (a + .018 * t * (c - .5) + .012 * math.sin(t * .7 + d * 6)) % 1; y = (b - .012 * t * (.4 + d) + .01 * math.sin(t * .9 + e * 6)) % 1; v = int(150 * amt * (.3 + .7 * e) * (.6 + .4 * math.sin(t * 2 + f * 6))); cv2.circle(q, (int(x * W * 4), int(y * H * 4)), int((1.0 + 2.6 * f * f) * 16), (v, int(v * .95), int(v * .85)), -1, cv2.LINE_AA, 4)
     return cv2.resize(cv2.GaussianBlur(q, (0, 0), 1.0), (W, H))
-HIT = [(20.15, 8), (28.4, 12), (BREAK, 9), (47.8, 10)]
+HIT = [(N_(20.15), 8), (N_(28.4), 12), (N_(45.6), 9), (N_(47.8), 8)]
 def jitter(t, n): a = sum(v * math.exp(-(t - k) * 11) for k, v in HIT if k <= t < k + .5); r = np.random.default_rng(int(t * 30)); return a * r.normal(), a * r.normal()
 def frame(i):
-    t = i / FPS; n, a, b = next(s for s in SH if s[1] - 1e-6 <= t < s[2] - 1e-6)
+    if i / FPS >= ENDT: return np.zeros((H, W, 3), np.uint8)
+    t = i / FPS + T0; n, a, b = next(s for s in SH if s[1] - 1e-6 <= t < s[2] - 1e-6)
     if n == "black": return np.zeros((H, W, 3), np.uint8)
     im = cv2.resize(at(n, (t - a) * rate(n)), (W, H), interpolation=cv2.INTER_CUBIC)
     im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.6), -.45, 0)
@@ -64,7 +69,7 @@ def frame(i):
     if jx or jy: im = cv2.warpAffine(im, np.float32([[1.012, 0, jx - 6], [0, 1.012, jy - 11]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
     sm = cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = cv2.subtract(sm, (165, 165, 165, 0)); im = cv2.add(im, cv2.resize(cv2.convertScaleAbs(cv2.GaussianBlur(hi, (0, 0), 14), alpha=.9), (W, H)))   # bloom
     im = cv2.add(im, dust(t, .6 if n in ("wide", "later") else .4)); im = cv2.LUT(im, LUT); im = cv2.multiply(im, VIG, scale=1 / 255)
-    if t < .1: im = cv2.convertScaleAbs(im, alpha=.5 + 5 * t)
+    if t - T0 < .1: im = cv2.convertScaleAbs(im, alpha=.5 + 5 * (t - T0))
     r = np.random.default_rng(i); ox, oy = r.integers(0, 64, 2); g = i % 2; im = cv2.subtract(cv2.add(im, GP[g][oy:oy + H, ox:ox + W]), GN[g][oy:oy + H, ox:ox + W]); return im
 kit.frame = frame; kit.W, kit.H, kit.FPS = W, H, FPS
 def creak(): x = T(.9); f = 190 + 120 * x + 30 * np.sin(2 * np.pi * 7 * x); return band(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (.5 + .5 * np.sin(2 * np.pi * 23 * x)), 250, 2600) * np.sin(np.pi * np.clip(x / .9, 0, 1)) ** .6 * .55
@@ -76,10 +81,13 @@ def rock(): x = T(.7); return band(np.sign(np.sin(2 * np.pi * np.cumsum(95 + 40 
 if __name__ == "__main__":
     a = sys.argv[2:]
     if a[0] == "--stills": kit.stills(a[1], a[2:]); sys.exit()
-    if a[0] == "--cover": kit.cover(a[1], 40.2, [("पूरे गाँव में", 210, 112, "&H00FFFFFF&"), ("इंसान सिर्फ़ वो था", 360, 140, "&H002828E6&")]); sys.exit()
-    kit.PAUSES = {}
-    kit.captions([("पूरे गाँव में", 190), ("इंसान सिर्फ़ वो था", 330)], {"मांस", "रोटी", "पलक", "पिशाच", "इंसान", "घूर", "पीली", "दस", "आखिरी", "डर"},
-        [("PART 2 में खुलेगा", "Hook", 330, .1, ""), ("सबसे बड़ा राज़…", "Card", 480, .4, r"\c&H002828E6&"), ("उस रोटी में क्या था? कमेंट करो", "Card", 620, .8, ""), ("फ़ॉलो करो", "Card", 1610, 1.0, r"\c&H0030C8FF&")], hook_end=2.6)
-    ev = [(0, boom(1.6, 40), .6), (3.6, sting(), .3), (13.6, boom(1.4, 42), .4), (BLINK, tick(), .9), (20.15, sting(), .9), (20.15, boom(2., 34), .8), (28.4, sting(), 1.), (28.4, boom(2.2, 32), 1.), (33.8, breath(1.6), .6),
-          (GLOW, sting(), .7), (41.0, boom(1.8, 36), .7), (BREAK, scrape(), 1.1), (BREAK + .2, boom(2., 30), 1.), (47.8, sting(), 1.), (ENDT, boom(2.6, 30), 1.1)]
-    kit.mix(ev, 41.0, hushes=(20.1, 28.35, BREAK - .05, ENDT - .05), seed=73); sys.exit(kit.render(a[0]))
+    Y, R_ = r"\c&H0030C8FF&", r"\c&H002828E6&"; e_ = lambda o: N_(o) - T0
+    if a[0] == "--cover": kit.cover(a[1], (N_(29.3) if PART == 1 else N_(40.7)) - T0, {0: [("पूरे गाँव में", 210, 112, "&H00FFFFFF&"), ("वो अकेला इंसान था", 360, 140, "&H002828E6&")], 1: [("इस गाँव में", 210, 112, "&H00FFFFFF&"), ("पलक मत झपकाना", 360, 150, "&H002828E6&")], 2: [("माँ भी…", 210, 120, "&H00FFFFFF&"), ("इंसान नहीं थी", 360, 150, "&H002828E6&")]}[PART]); sys.exit()
+    kit.PAUSES = {(CUE[i][0][0], round(CUE[i][0][1], 2)): [(p - T0, q - T0) for p, q in G_[int(i[1:])]] for i in IDS}
+    hook = {0: [("इस गाँव में", 190), ("पलक मत झपकाना", 330)], 1: [("इस गाँव में", 190), ("पलक मत झपकाना", 330)], 2: [("पार्ट 2", 190), ("माँ का सच", 330)]}[PART]
+    card = [("आप होते तो पलक रोक पाते?", "Hook", 330, .1, ""), ("PART 2 में खुलेगा माँ का राज़", "Card", 480, .4, R_), ("फ़ॉलो करो", "Card", 1610, .8, Y)] if PART == 1 else [("अगले PART में खुलेगा" if PART == 2 else "PART 2 में खुलेगा", "Hook", 330, .1, ""), ("सबसे बड़ा राज़…", "Card", 480, .4, R_), ("उस रोटी में क्या था? कमेंट करो", "Card", 620, .8, ""), ("फ़ॉलो करो", "Card", 1610, 1.1, Y)]
+    kit.captions(hook, {"मांस", "रोटी", "पलक", "पिशाच", "इंसान", "घूर", "पीली", "डर", "अलग", "अकेला", "मुस्कान", "जिंदा", "मर"}, card, hook_end=2.6)
+    ev = [(0., boom(1.6, 40), .6), (3.6, bangles(), .5), (13.6, boom(1.4, 42), .5), (19.4, boom(1.2, 46), .7), (20.15, sting(), .9), (20.15, boom(2., 34), .8), (25.4, boom(1.4, 40), .4), (28.35, sting(), .9), (28.35, boom(2.2, 32), 1.), (29.6, breath(1.8), .7),
+          (37.0, sting(), .6), (39., breath(1.8), .5), (41.0, boom(1.8, 36), .7), (45.6, scrape(), 1.1), (45.7, boom(2., 30), .9), (46.4, creak(), .5), (47.8, sting(), .9), (50.0, boom(1.6, 36), .6), (50.6, creak(), .4)]
+    ev = [(e_(o), x, g) for o, x, g in ev if -.01 <= e_(o) < ENDT - .1] + [(ENDT, boom(2.6, 30), 1.1)] + ([(0., boom(1.6, 40), .6)] if PART == 2 else [])
+    hs = [h for h in (e_(20.1), e_(28.3), e_(45.55), ENDT - .05) if 0 < h < ENDT]; kit.mix(ev, ENDT * .8, hushes=hs, seed=73); sys.exit(kit.render(a[0]))
