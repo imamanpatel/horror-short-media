@@ -2,7 +2,7 @@
 import sys, json, os; from shots import *
 if os.environ.get('SHOTMOD'): __import__(os.environ['SHOTMOD'])
 from bpy_extras.object_utils import world_to_camera_view as wcv
-FPS, SPP, SC = 15, 4, 1.125   # phone shots at half rate: only the slow drift is 3D
+FPS, SPP, SC = int(os.environ.get('R3D_FPS', 15)), 4, 1.125   # phone shots at half rate: only the slow drift is 3D
 def main(out, names):
     for n in names:
         FPS_ = FPS / 2 if n in ('hook2', 'selfie2', 'msg2', 'twist2', 'pov', 'pov2') else FPS; a, b = next((s[1], s[2]) for s in SHOTS if s[0] == n); d = f"{out}/{n}"; os.makedirs(d, exist_ok=True); N = math.ceil((b - a) * FPS_ - 1e-6) + 1; todo = [i for i in range(N) if not os.path.exists(f"{d}/{i:04d}.png")]

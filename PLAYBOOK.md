@@ -267,3 +267,17 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 - `pip install bpy` works in the cloud workspace; Cycles on 2 cores needs about 8 s a frame at 648x1152 (about 90 minutes a reel). Portrait of Maa: python3 tools/b3d/maa_photo.py first.
 - Run: render3d.py <frames>, then HS_SAVED=1 HS_SCORE_VOL=0 python3 tools/voicenote2_3d.py <frames> out.mp4. Backed-up shots (jpg) are in series/voicenote2/shots3d.
 - The flat Part 2 is what is scheduled for 25 Dec 19:30 until Aman approves the 3D one.
+
+## VoiceStudio voices (from 25 Dec 2026, until Aman says otherwise)
+- Runs on Aman's Mac (engine voxcpm2). Narrator: profile 41815301 "Horror Narrator (locked, low)". Dadi: 2f28198a "Dadi 2 (elderly woman)".
+- Never pass `instruct`: it overrides the saved voice (wrong gender or pitch, gibberish).
+- Short lines come out as gibberish. Generate one long take with `[pause 1200ms]` between phrases, then split at the pauses.
+- At most 2-3 generations at a time; 7 crashed it.
+- Check every clip: transcribe it (local whisper) and measure pitch (narrator 88-136 Hz, Dadi about 200-215 Hz).
+- Takes are saved in the Mac's Downloads as <audio_id>.wav and staged from there. Then tools/el_sync.py.
+
+## 3D: lessons from Tedhi Tasveer
+- tools/b3d/timing.py gives phrase times and the pauses inside phrases, shared by the shots and the compositor.
+- Hidden heads can still show teeth: park the figure far away (z = -90) instead of only hiding it.
+- Flat walls: one mesh with separate front and back quads; boxes sharing corners shade as visible seams.
+- Fast zooms ghost when interpolated from 15 fps: render those shots with R3D_FPS=30 into <frames>30.
