@@ -1,6 +1,7 @@
 """Tedhi Tasveer in 3D: the photo is a real room behind the frame. Times come from series/tedhi3d."""
 from shots import *
 from shots import S as SS
+import shots as _sh, soundfile as _sf; _sh.VO, _sh.SRATE = _sf.read(_sh.ROOT + "/series/tedhi3d/voice/raw.wav")     # lips follow this reel's voice
 import timing; P, Q, G, ENDT = timing.load("tedhi3d")
 g = lambda k, i, e=1, d=0.: G[k][i][e] if i < len(G[k]) else P[k] + d * (Q[k] - P[k])
 OW, OH, GS = 2.9, 3.7, .80      # half opening of the frame, scale of the people in the photo
@@ -120,7 +121,7 @@ def dadi1():    # Dadi herself, by lamplight
     bang = mat("bang", srgb("#d8d2c4"), rough=.15, coat=1.)
     for i in range(2): o = torus(.40, .035, bang, f); o.rotation_euler = (1.45, .1, 0); o.location = (.05, .1, -1.15 - .11 * i)
     def an(t):
-        e = env(t); sp = t > P[4] - .05; k = SS(P[4] - .2, P[4] + .3, t); f.location = (.98, -1.75, mix(-4.4, -1.35, k)); f.rotation_euler = (.12, -.10 + .10 * math.sin(t * 9) * k, .25); L.data.energy = 330 * (1 + .12 * nz(t, 2, 8)); H.turn(-.10 + .06 * nz(t, 3), .06 - .08 * k, .05); H.look(.04, .02); H.face(open=round(.34 * e * sp, 2), up=round(mix(.5, .72, k) - .4 * blink(t, P[3] + .7, P[4] + 1.6), 2), lo=round(mix(.36, .5, k), 2), brow=round(.5 * k, 2), knit=round(.5 * k, 2), smile=.1); hand_cam((.5, mix(-9.6, -7.6, SS(P[3], Q[4], t)), .1), (.12, 0, -.28), t, 58, 2.8, (0, -1, 0), .03)
+        e = env(t); sp = t > P[4] - .05; k = SS(P[4] - .2, P[4] + .3, t); f.location = (.98, -1.75, mix(-4.4, -1.35, k)); f.rotation_euler = (.12, -.10 + .10 * math.sin(t * 9) * k, .25); L.data.energy = 330 * (1 + .12 * nz(t, 2, 8)); q = SS(g(4, 1, 1, .6), g(4, 1, 1, .6) + .3, t); H.turn(-.10 + .06 * nz(t, 3) + .022 * k * math.sin(t * 31) + .16 * q * math.sin((t - g(4, 1, 1, .6)) * 6.5) * math.exp(-max(t - g(4, 1, 1, .6), 0) * .8), .06 - .08 * k - .07 * q, .05); H.look(.04, .02); H.face(open=round(.34 * e * sp, 2), up=round(mix(.5, .72, k) - .4 * blink(t, P[3] + .7, P[4] + 1.6), 2), lo=round(mix(.36, .5, k), 2), brow=round(.5 * k, 2), knit=round(.5 * k, 2), smile=.1); hand_cam((.5, mix(-9.6, -7.6, SS(P[3], Q[4], t)), .1), (.12, 0, -.28), t, 58, 2.8, (0, -1, 0), .03)
     return an
 def fix():      # Diwali: he sets it straight
     F = Frame(); R = outer(diwali=True); H = framehands(F, F.root); F.dim(1.)
@@ -192,8 +193,8 @@ def last():     # the frame starts to straighten itself
         if c.type == "MESH" and c.data.materials and c.data.materials[0].name.startswith("nl"): c.parent = gh
     A, Z = P[14], ENDT
     def an(t):
-        k = SS(A + .5, Q[14] + .2, t); j = max([math.exp(-(t - q) * 9) for q in KN if t >= q] + [0]); F.tilt(TILT * (1 - k) + .012 * nz(t, 3, 11) * (1 - k)); o = SS(A + 1.5, A + 2.6, t); F.door(.22 * o + .02 * j); h = SS(A + 2.0, A + 2.7, t); gh.location = (mix(-.9, -2.02, h), 11.75, .2); F.hide(gh, h < .02); H = F.p["dadi"]; m = SS(Q[14] - .5, Q[14] + .3, t); look_all(F, AT_US, 1.); H.look(mix(-.35, .02, m), 0); H.turn(-.06, 0, .32 * m); H.face(smile=round(mix(.5, 1.35, m), 2), W=round(mix(1.2, 1.9, m), 2), open=round(.16 * m, 2)); R["lamp"].data.energy = 540 * (1 - .5 * j) * (1 - .55 * m)
-        z = SS(Q[14] - .9, Z, t); bpy.context.view_layer.update(); c = H.off.matrix_world @ Vector((0, -.9, -.1)); hand_cam((mix(.3, c.x * .5, z), mix(-13.2, c.y - 3.3, z), mix(.2, c.z * .8 + .1, z)), (mix(0, c.x, z), mix(0, c.y, z), mix(0, c.z, z)), t, 42, None, None, .03 + .07 * j, 2.)
+        k = SS(A + .5, Q[14] + .2, t); j = max([math.exp(-(t - q) * 9) for q in KN if t >= q] + [0]); F.tilt(TILT * (1 - k) + .012 * nz(t, 3, 11) * (1 - k)); o = SS(A + 1.5, A + 2.6, t); F.door(.22 * o + .02 * j); h = SS(A + 2.0, A + 2.7, t); gh.location = (mix(-.9, -2.02, h), 11.75, .2); F.hide(gh, h < .02); H = F.p["dadi"]; m = SS(Q[14] - .5, Q[14] + .3, t); look_all(F, AT_US, 1.); H.look(mix(-.35, .02, m), 0); H.turn(-.06, 0, .32 * m); H.face(smile=round(mix(.5, 1.35, m), 2), W=round(mix(1.2, 1.9, m), 2), open=round(max(.16 * m, .30 * env(t) * (t < Q[14])), 2)); R["lamp"].data.energy = 540 * (1 - .5 * j) * (1 - .55 * m)
+        z = SS(g(14, 1, 1, .6) - .5, Z - .15, t); bpy.context.view_layer.update(); c = H.off.matrix_world @ Vector((0, -.9, -.1)); hand_cam((mix(.3, c.x * .5, z), mix(-13.2, c.y - 3.3, z), mix(.2, c.z * .8 + .1, z)), (mix(0, c.x, z), mix(0, c.y, z), mix(0, c.z, z)), t, 42, None, None, .03 + .07 * j, 2.)
     return an
 CT = [P[11]] + N5 + [P[12]]
 SHOTS_TT = [("hook", 0., P[1], hook), ("four", P[1], P[2], four), ("door0", P[2], P[3], door0), ("dadi1", P[3], P[5], dadi1), ("fix", P[5], P[6], fix), ("day1", P[6], P[7], day1), ("day2", P[7], P[8], day2), ("day3", P[8], P[9], day3), ("five", P[9], P[10], five), ("tilt", P[10], P[11], tilt_)]

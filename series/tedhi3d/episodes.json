@@ -1,19 +1,19 @@
 {
  "series_id": "tedhi3d", "series_title_hi": "टेढ़ी तस्वीर", "format": "3d",
- "voice": "VoiceStudio (Aman's Mac): 'Horror Narrator (locked, low)' 41815301, 'Dadi 2 (elderly woman)' 2f28198a. No instruct (it overrides the profile). Long takes with [pause 1200ms], split and checked with whisper.",
+ "voice": "VoiceStudio (Aman's Mac): 'Horror Narrator (locked, low)' 41815301, Dadi = ElevenLabs v4 'Dulari Didi - Gentle Old Aunty Character', stability 25%. No instruct (it overrides the profile). Long takes with [pause 1200ms], split and checked with whisper.",
  "hold": {"hook": 0.1, "four": 0.1, "dadi": 0.1, "fix": 0.15, "days": 0.15, "five": 0.35, "tilt": 0.2, "who": 0.15, "where": 0.35, "knock": 0.9},
  "parts": [{"part": 1, "title_hi": "टेढ़ी तस्वीर", "scenes": [
   {"id": "hook", "hi": "हमारे घर की एक तस्वीर… हमेशा टेढ़ी रहती है।"},
   {"id": "four", "hi": "उसमें चार लोग हैं… माँ, पापा, दादी और मैं। और पीछे… एक बंद दरवाज़ा।"},
-  {"id": "dadi", "hi": "दादी हमेशा कहती थीं… {f:सुनो बेटा, इस तस्वीर को कभी सीधा मत करना।}"},
+  {"id": "dadi", "hi": "दादी हमेशा कहती थीं… {f:सुनो बेटा… इस तस्वीर को… कभी सीधा मत करना।}"},
   {"id": "fix", "hi": "दीवाली की सफ़ाई में… मैंने उसे सीधा कर दिया।"},
   {"id": "days", "hi": "अगली सुबह, तस्वीर का दरवाज़ा… थोड़ा सा खुला था। दूसरे दिन… आधा खुला था। तीसरे दिन… दरवाज़ा पूरा खुला था।"},
   {"id": "five", "hi": "और तस्वीर में… पाँच लोग थे।"},
   {"id": "tilt", "hi": "मैंने डरकर उसे फिर टेढ़ा कर दिया… और दरवाज़ा बंद हो गया।"},
   {"id": "who", "hi": "फिर मैंने गिना… माँ, पापा, मैं… और वो।"},
   {"id": "where", "hi": "लेकिन दादी कहाँ थीं?"},
-  {"id": "knock", "hi": "तभी तस्वीर के अंदर से… दस्तक हुई। {f:बेटा, ये तस्वीर सीधी कर दे… मुझे बाहर आना है।}"}
+  {"id": "knock", "hi": "तभी तस्वीर के अंदर से… दस्तक हुई। {f:बेटा… ये तस्वीर सीधी कर दे… मुझे… बाहर आना है।}"}
  ]}],
- "direction": {"base": {}, "lines": [{},{},{},{},{},{},{},{},{},{},{},{},{},{},{"lowpass": 1500, "gain": 2}]},
+ "direction": {"base": {}, "lines": [{},{},{},{},{},{},{},{},{},{},{},{},{},{},{"lowpass": 2800, "gain": 2}]},
  "caption": "दादी कहती थीं… इस तस्वीर को कभी सीधा मत करना 🖼️\nदीवाली की सफ़ाई में, मैंने कर दिया।\n\nआप होते तो दोबारा सीधी करते? हाँ या ना 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
 }

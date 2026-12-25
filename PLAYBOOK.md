@@ -269,7 +269,8 @@ twist_type, hook_pattern, title_pattern, palette}. Before writing a new reel, re
 - The flat Part 2 is what is scheduled for 25 Dec 19:30 until Aman approves the 3D one.
 
 ## VoiceStudio voices (from 25 Dec 2026, until Aman says otherwise)
-- Runs on Aman's Mac (engine voxcpm2). Narrator: profile 41815301 "Horror Narrator (locked, low)". Dadi: 2f28198a "Dadi 2 (elderly woman)".
+- Runs on Aman's Mac (engine voxcpm2). Narrator: profile 41815301 "Horror Narrator (locked, low)". Dadi: 2f28198a "Dadi 2 (elderly woman)" - Aman found her flat; since 25 Dec 09:42 Dadi in Tedhi Tasveer comes from ElevenLabs v4, "Dulari Didi - Gentle Old Aunty Character", stability 25%, with emotion tags ([fearful] [whispers], [crying] [pleading]). Characters who must sound emotional: use ElevenLabs.
+- Lip sync: every new shots module must point shots.VO at its own series' voice.
 - Never pass `instruct`: it overrides the saved voice (wrong gender or pitch, gibberish).
 - Short lines come out as gibberish. Generate one long take with `[pause 1200ms]` between phrases, then split at the pauses.
 - At most 2-3 generations at a time; 7 crashed it.

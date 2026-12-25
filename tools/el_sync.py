@@ -1,5 +1,6 @@
 """Build series/<id>/voice/{raw,voice}.wav + timing.json from per-phrase ElevenLabs clips (in phrase order).
-usage: python3 tools/el_sync.py <series_id> clip1.mp3 ... clipN.mp3"""
+usage: python3 tools/el_sync.py <series_id> clip1.mp3 ... clipN.mp3
+a clip can carry its own tempo and longest pause: clip.wav@1.0,.5"""
 import sys, os, json, pickle, subprocess, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import audio_fx
@@ -14,11 +15,12 @@ assert len(phr) == len(clips), (len(phr), len(clips))
 def load(p):
     if p.startswith("fake:"):  # placeholder: silence-free tone of an estimated length, for layout tests
         n = int(float(p[5:]) * SR); return (np.sin(np.arange(n) / SR * 2 * np.pi * 180) * .1).astype(np.float32)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-af", "atempo=" + os.environ.get("EL_TEMPO", "1"), "-ac", "1", "-ar", str(SR), "/tmp/_el.wav"], check=True)
+    p, _, o = p.partition("@"); o = [float(q) for q in o.split(",")] if o else [os.environ.get("EL_TEMPO", "1"), float(os.environ.get("EL_MAXG", ".42"))]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-af", f"atempo={o[0]}", "-ac", "1", "-ar", str(SR), "/tmp/_el.wav"], check=True)
     x = sf.read("/tmp/_el.wav", dtype="float32")[0]
     e = np.convolve(np.abs(x), np.ones(240) / 240, "same"); on = np.where(e > 10 ** (-42 / 20))[0]
     x = x[max(0, on[0] - int(.04 * SR)):on[-1] + int(.08 * SR)]
-    e = np.convolve(np.abs(x), np.ones(480) / 480, "same") > 10 ** (-40 / 20); keep, i, MAXG = [], 0, int(float(os.environ.get("EL_MAXG", ".42")) * SR)
+    e = np.convolve(np.abs(x), np.ones(480) / 480, "same") > 10 ** (-40 / 20); keep, i, MAXG = [], 0, int(o[1] * SR)
     while i < len(x):  # shorten long silences inside a take to MAXG
         j = i
         while j < len(x) and e[j] == e[i]: j += 1
