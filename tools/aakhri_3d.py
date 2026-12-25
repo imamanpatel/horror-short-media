@@ -24,6 +24,8 @@ if PART:
     old = kit.CACHE; kit.CACHE = f"{old}_p{PART}"; os.makedirs(kit.CACHE, exist_ok=True); x_v, sr_v = sf_.read(old + "/voice.wav"); sf_.write(kit.CACHE + "/voice.wav", np.concatenate([x_v[int(T0 * sr_v):int(T1 * sr_v)], np.zeros((int(3.1 * sr_v),) + x_v.shape[1:])]), sr_v); kit.END, kit.TOTAL = END, TOTAL = ENDT, ENDT + 3.
 SH = [(n, N_(a), N_(b)) for n, a, b in (("wide", 0., 3.6), ("plates", 3.6, 5.4), ("boyplate", 5.4, 7.0), ("boyq", 7.0, 9.4), ("maaw", 9.4, 12.6), ("boyw", 12.6, 13.6), ("maac", 13.6, 17.8), ("tired", 17.8, 20.0), ("stare", 20.0, 22.4), ("vil", 22.4, 25.4),
       ("reveal", 25.4, 29.6), ("boyt", 29.6, 32.0), ("maal", 32.0, 35.6), ("maag", 35.6, 41.0), ("later", 41.0, 45.2), ("roti", 45.2, 47.6), ("scared", 47.6, 50.))] + [("after", N_(50.), 999.)]
+CUT = (G_[4][2][1] - .05, G_[4][2][1] + 1.65)      # "और अगर उन्हें पता चल गया": a quick look along the row of villagers, then back to her
+i_ = next(i for i, s in enumerate(SH) if s[0] == "maac"); SH[i_:i_ + 1] = [("maac", SH[i_][1], CUT[0]), ("plates", *CUT, CUT[0] - .5), ("maac", CUT[1], SH[i_][2], SH[i_][1])]
 POV = set()
 rate = lambda n: 30 if os.path.isdir(f"{FR}30/{n}") else 15     # fast moves are rendered at a true 30 fps (R3D_FPS=30, <framesdir>30): interpolation ghosts there
 dr = lambda n: f"{FR}30/{n}" if rate(n) == 30 else f"{FR}/{n}"
@@ -61,7 +63,7 @@ HIT = [(N_(20.15), 8), (N_(28.4), 12), (N_(45.6), 9), (N_(47.8), 8)]
 def jitter(t, n): a = sum(v * math.exp(-(t - k) * 11) for k, v in HIT if k <= t < k + .5); r = np.random.default_rng(int(t * 30)); return a * r.normal(), a * r.normal()
 def frame(i):
     if i / FPS >= ENDT: return np.zeros((H, W, 3), np.uint8)
-    t = i / FPS + T0; n, a, b = next(s for s in SH if s[1] - 1e-6 <= t < s[2] - 1e-6)
+    t = i / FPS + T0; s_ = next(s for s in SH if s[1] - 1e-6 <= t < s[2] - 1e-6); n, a = s_[0], s_[3] if len(s_) > 3 else s_[1]
     if n == "black": return np.zeros((H, W, 3), np.uint8)
     im = cv2.resize(at(n, (t - a) * rate(n)), (W, H), interpolation=cv2.INTER_CUBIC)
     im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 1.6), -.45, 0)
