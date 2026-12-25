@@ -175,6 +175,22 @@ def ass_head():
     return L + ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 
 
+PAUSES = {}     # {(phrase text, start): [(pause start, pause end), ...]}: when set, captions follow the real pauses inside a phrase
+def _chunk_times(chunks, wt, a, b, gaps):
+    """Start and end of every caption chunk; the text's own breaks (… and commas) are pinned to the pauses heard in the voice."""
+    for pat in (r"[,…।?!]$", r"[…।?!]$"):
+        br = [i for i, c in enumerate(chunks[:-1]) if re.search(pat, c[-1])]
+        if br and len(gaps) >= len(br): break
+    else: br = []
+    gs = sorted(sorted(gaps, key=lambda q: q[0] - q[1])[:len(br)]); seg = list(zip([a] + [q[1] for q in gs], [q[0] for q in gs] + [b])); out = []; i0 = 0
+    for (x, y), i1 in zip(seg, [i + 1 for i in br] + [len(chunks)]):
+        t = x; W_ = sum(wt[i0:i1])
+        for w in wt[i0:i1]: d = (y - x) * w / W_; out.append([t, t + d]); t += d
+        i0 = i1
+    for k in range(len(out) - 1): out[k][1] = out[k + 1][0]
+    return out
+
+
 def captions(hook, hot, card, hook_end=2.3, cap_y=1440):
     """hook: 2 lines; hot: words shown in yellow; card: [(text, style, y, delay, ass colour or "")]"""
     L = ass_head(); YEL, RED = r"{\c&H0030C8FF&}", r"\c&H002828E6&"
@@ -188,11 +204,11 @@ def captions(hook, hot, card, hook_end=2.3, cap_y=1440):
                 cur.append(w)
                 if len(cur) >= 3 or re.search(r"[।?!,…]$", w): chunks.append(cur); cur = []
             if cur: chunks.append(cur)
-            wt = [max(len(" ".join(x)), 4) for x in chunks]; ct = a
+            wt = [max(len(" ".join(x)), 4) for x in chunks]; tm = _chunk_times(chunks, wt, a, b, PAUSES.get((tx, round(a, 2)), []))
             for ci, (ch, w) in enumerate(zip(chunks, wt)):
-                d = (b - a) * w / sum(wt)
+                ct, d = tm[ci][0], tm[ci][1] - tm[ci][0]
                 body = " ".join(x if gh or x not in hot else YEL + x + r"{\c&H00FFFFFF&}" for x in ch)
-                ev(ct, ct + d + (.25 if ci == len(chunks) - 1 else 0), "Ghost" if gh else "Cap", r"{\pos(540,%d)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}" % cap_y + body); ct += d
+                ev(ct, ct + d + (.25 if ci == len(chunks) - 1 else 0), "Ghost" if gh else "Cap", r"{\pos(540,%d)\fscx112\fscy112\t(0,90,\fscx100\fscy100)}" % cap_y + body)
     for tx, st, y, dl, col in card: ev(END + dl, TOTAL, st, r"{\pos(540,%d)\fad(200,0)%s}%s" % (y, col, tx))
     open(f"{CACHE}/subs.ass", "w", encoding="utf-8").write("\n".join(L) + "\n")
 
