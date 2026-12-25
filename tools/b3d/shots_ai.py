@@ -59,7 +59,7 @@ def mat_dhurrie():
 class Person:
     """A seated villager: head + kurta, scale k. pal, base: face; kind: 'vil' | 'boy' | 'maa' | 'teen'."""
     def __init__(s, x, y, kind="vil", seed=11, color="#6d6250", k=1., pal=PISH, base=None, z=0., h=.034, grey=False, mous=False):
-        s.r = empty((x, y, z)); s.r.scale = (k,) * 3; s.kind = kind; v, f_, _, _ = uvsphere(1., 32, 16); lg = meshobj(v * (2.3, 1.7, .75), f_, mat("dhoti", srgb("#8a8270" if kind != "maa" else "#5a1420"), rough=.9, sheen=.3, bump=(60, .3, "wave"), noise=.3), None, s.r); lg.location = (0, -.9, (-6.55 - z) / k)
+        s.r = empty((x, y, z)); s.r.scale = (k,) * 3; s.kind = kind; v, f_, _, _ = uvsphere(1., 32, 16); lg = meshobj(v * (2.1, 1.7, 1.15), f_, mat("dhoti", srgb("#8a8270" if kind != "maa" else "#5a1420"), rough=.9, sheen=.3, bump=(60, .3, "wave"), noise=.3), None, s.r); lg.location = (0, -.75, (-6.15 - z) / k)
         if kind == "maa": s.h = Head(s.r, MAAS, groom="maa", base=dict(fem=1., jaw=.9, nose=.88, W=1.04, up=.52, lo=.38, smile=.15, **(base or {})), h=h); saree(s.h.off, "#5a1420"); Body(s.r, "#5a1420")
         else:
             fem = kind == "vilf"; s.h = Head(s.r, pal, groom="maa" if fem else "boy", seed=seed, base=dict(fem=1. if fem else 0., **(base or {})), h=h); Body(s.r, color)
@@ -85,7 +85,7 @@ def village(boy=True, maa=True, glowk=0., teen=False):
     return P
 def glowfill(e=1.):
     """What the row of lanterns does to faces: a broad warm light low in front, a cool moon rim from behind."""
-    light("AREA", (-4, -14, -4.5), 1400 * e, (1., .58, .26), 9., (-2, 0, -1), None, None, 2.); light("AREA", (14, 18, 10), 2200, (.5, .64, 1.), 10., (0, 0, -1)); light("AREA", (-16, 16, 8), 1800, (.5, .64, 1.), 10., (0, 0, -1))
+    light("AREA", (-4, -14, -4.5), 2000 * e, (1., .60, .28), 9., (-2, 0, -1), None, None, 2.); light("AREA", (14, 18, 10), 2200, (.5, .64, 1.), 10., (0, 0, -1)); light("AREA", (-16, 16, 8), 1800, (.5, .64, 1.), 10., (0, 0, -1))
 def lamps(e=1.):
     glowfill(e); return [lantern((x, -1.2, -6.35), e) for x in (-12.2, -1.6, 9.2)] + [lantern((x, 3.5, 3.5), e * .8) for x in (-20, 14)]
 def stare_all(P, t, t0, to=(0, -1.5), keys=None, k=None):
@@ -169,9 +169,9 @@ def reveal():        # 9: over the boy's shoulder: everyone, staring. "बाक
     def an(t):
         stare_all(P, t, 0, k=1.); P["boy"].pose(t, yaw=0, pitch=.08); g = SS(28.3, 28.7, t)
         for i, p in P.items():
-            if isinstance(i, int): glow_eyes(p.h, .45 * g, (1., .25, .05)); p.h.face(smile=round(.6 + .5 * g, 2), W=round(1 + .3 * g, 2), up=.84, lo=.6)
+            if isinstance(i, int): (glow_eyes(p.h, .6 * g, (1., .25, .05)) if g > .02 else None); p.h.face(smile=round(.6 + .5 * g, 2), W=round(1 + .3 * g, 2), up=.84, lo=.6)
         for r, l in L_: l.data.energy = 1300 * .75 * (1 - .55 * g * (.6 + .4 * math.sin(t * 40)))
-        j = SS(25.4, 29.6, t); hand_cam((BOYX + .8, mix(-16, -9.5, j), mix(-.6, -1.3, j)), (BOYX - 1, 0, -1.6), t, 30, 3.5, (-4, 0, -1), .02 + .07 * math.exp(-max(t - 28.4, 0) * 4) * (t > 28.4))
+        j = SS(25.4, 29.6, t); hand_cam((BOYX + .5, mix(-25, -17, j), mix(.4, -1.0, j)), (BOYX - .4, 0, -1.8), t, 32, 4., (0, 0, -1), .02 + .07 * math.exp(-max(t - 28.4, 0) * 4) * (t > 28.4))
     return an
 def boyt():          # 10: "माँ... तुमने मुझे इन सबके बीच क्यों रखा है?" trembling
     courtyard(.35); P = village(); lamps(.7)
@@ -188,8 +188,8 @@ def maal():          # 11: a slow laugh. "...तो कब का मर चु�
 def maag():          # 12: her eyes start to glow yellow, the smile goes too wide
     courtyard(.3); P = village(); lamps(.55)
     def an(t):
-        g = SS(GLOW, GLOW + 1.6, t); s_ = SS(GLOW + 1.0, 40.6, t); h = P["maa"]; glow_eyes(h.h, g)
-        h.pose(t, yaw=-.28, pitch=.02, roll=.12 * s_, look=(.08, 0), smile=round(mix(.9, 1.35, s_), 2), W=round(mix(1.12, 1.6, s_), 2), up=round(mix(.6, .86, g), 2), lo=round(mix(.48, .6, g), 2), open=round(.08 * s_, 2))
+        g = SS(GLOW, GLOW + 1.6, t); s_ = SS(GLOW + 1.0, 40.6, t); h = P["maa"]; glow_eyes(h.h, g) if g > .01 else None
+        h.pose(t, yaw=-.28, pitch=.02, roll=.12 * s_, look=(.08, 0), smile=round(mix(.9, 1.35, s_), 2), W=round(mix(1.12, 1.6, s_), 2), up=round(mix(.6, .86, g), 2), lo=round(mix(.48, .6, g), 2), open=round(.20 * s_, 2))
         stare_all(P, t, 0, k=1.); bpy.context.view_layer.update(); m = h.h.off.matrix_world @ Vector((0, -.8, .05)); j = SS(35.6, 41.0, t); hand_cam((m.x + .8, m.y - mix(8.0, 4.6, j), m.z + .05), tuple(m), t, 62, 1.6, tuple(m), .012)
     return an
 def later():         # 13: ten years later. The boy, grown, alone at the same mat, holds his last roti
@@ -199,7 +199,7 @@ def later():         # 13: ten years later. The boy, grown, alone at the same ma
     def an(t):
         P["boy"].pose(t, pitch=.28, look=(0, -.25), up=.55); glow_eyes(P["maa"].h, .7); P["maa"].pose(t, yaw=-.3, pitch=.15, look=(-.15, -.2), smile=.6, W=1.2, up=.8)
         stare_all(P, t, 0, k=.35)
-        j = SS(41.0, 45.2, t); hand_cam((mix(3, 1.2, j), mix(-15, -9, j), mix(-1, -2.2, j)), (BOYX, -2, -3.6), t, 40, 2.4, (BOYX, -2.3, -3.9), .02)
+        j = SS(41.0, 45.2, t); hand_cam((mix(3, 1.2, j), mix(-17, -12.5, j), mix(-.6, -1.4, j)), (BOYX + .3, -1.5, -2.5), t, 40, 2.4, (BOYX, -2.3, -3.9), .02)
     return an
 def roti():          # 14: the last roti tears open by itself. Light spills out, and something stirs inside
     courtyard(.3); lamps(.3); mat_dhurrie(); thali((0, -1.0, -6.2), meat=False); r = empty((0, -1.0, -5.92)); ro = mat("roti3", srgb("#c8955a"), rough=.85, noise=.5, bump=(14, .5, "noise")); v, f, _, _ = uvsphere(1., 48, 20)
@@ -233,3 +233,26 @@ SHOTS_AI = [("wide", 0., 3.6, wide), ("plates", 3.6, 5.4, plates), ("boyplate", 
             ("tired", 17.8, 20.0, tired), ("stare", 20.0, 22.4, stare), ("vil", 22.4, 25.4, vil), ("reveal", 25.4, 29.6, reveal), ("boyt", 29.6, 32.0, boyt), ("maal", 32.0, 35.6, maal),
             ("maag", 35.6, 41.0, maag), ("later", 41.0, 45.2, later), ("roti", 45.2, 47.6, roti), ("scared", 47.6, END, scared)]
 _sh.SHOTS[:] = SHOTS_AI
+def after():         # 16: "आखिर उस रोटी में ऐसा क्या था?" his face in its light; something rises out of frame
+    courtyard(.25); P = village(maa=False, teen=True); lamps(.3); gl = light("POINT", (BOYX, -3.4, -3.6), 0, (1., .46, .12), .5); dk = mat("tendril", srgb("#050403"), rough=.85, spec=.1); T = []; b = P["boy"]
+    def an(t):
+        k = SS(50.0, 52.6, t); gl.data.energy = 620 * (1 + .3 * nz(t, 3, 13)); b.r.location = (BOYX + .025 * nz(t, 1, 19), -.4 + .25 * k, .02 * nz(t, 2, 21)); b.pose(t, pitch=mix(.22, -.06, k), look=(0, mix(-.32, .10, k)), op=.10 + .16 * k, up=round(mix(.7, 1.0, k), 2), lo=.7, brow=.9, knit=-.6); stare_all(P, t, 0, k=1.)
+        while T: bpy.data.objects.remove(T.pop())
+        for i, x in enumerate((-1.3, -.75, .8, 1.35)):
+            pp = Vector((x * .75, -2.4, -4.4)); ch = []; h = (1.6 + 4.6 * k) * (.8 + .1 * i)
+            for s_ in range(7): w = Vector((-x * .05 + .10 * math.sin(i * 2 + s_ + t * 1.8), .03 * math.cos(s_ + i), h / 7)); ch.append((tuple(pp), tuple(pp + w), .15 * (1 - s_ / 7) + .02, .15 * (1 - (s_ + 1) / 7) + .015, .03)); pp = pp + w
+            T.append(hand(ch, dk, .025))
+        bpy.context.view_layer.update(); m = b.h.off.matrix_world @ Vector((0, -.8, -.1)); hand_cam((m.x + .3, m.y - mix(8.4, 6.6, k), m.z - .5), (m.x, m.y, m.z - .15), t, 55, None, None, .02)
+    return an
+SHOTS_AI.append(("after", END, 60., after))
+# ------------------------------------------------------------------ onto the real voices (ai_time.py)
+import ai_time, soundfile as _sf
+_sh.VO, _sh.SRATE = _sf.read(_sh.ROOT + "/series/aakhri_insaan/voice/raw.wav"); WHO = {"boy": (1, 3, 8), "maa": (2, 4, 9), "vil": (6,)}; NOW = [0.]
+def talking(t, who, amt=.32): return amt * 1.15 * env(NOW[0]) if any(ai_time.P[i] - .05 < NOW[0] < ai_time.Q[i] + .1 for i in WHO[who]) else 0.
+def _real(bd):
+    def b():
+        f = bd()
+        def an(t): NOW[0] = t; f(ai_time.O(t))
+        return an
+    return b
+_sh.SHOTS[:] = [(n, ai_time.N(a), ai_time.END if n == "after" else ai_time.N(b), _real(bd)) for n, a, b, bd in SHOTS_AI]
