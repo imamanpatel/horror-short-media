@@ -1,0 +1,85 @@
+{
+ "series_id": "aakhri3",
+ "series_title_hi": "आखिरी इंसान",
+ "format": "3d",
+ "voice": "ElevenLabs v4 s25: Niraj Cinematic Horror (nar), Natraj Fearful Scared (grown boy), Anushri Creepy (maa), Piku Expressive Kid whisper (ghost)",
+ "hold": {},
+ "parts": [
+  {
+   "part": 3,
+   "title_hi": "आखिरी इंसान Part 3",
+   "scenes": [
+    {
+     "id": "s00",
+     "who": "nar",
+     "hi": "दस साल बाद… उसी रात माँ ने फिर रोटी बनाई। लेकिन इस बार… रोटी के अंदर एक इंसानी उंगली का नाखून था।",
+     "clip": "00.mp3",
+     "tempo": 1.12,
+     "after": 0.25
+    },
+    {
+     "id": "s01",
+     "who": "boy",
+     "hi": "माँ… ये… ये किसका है?",
+     "clip": "01.mp3",
+     "tempo": 1.05,
+     "after": 0.2
+    },
+    {
+     "id": "s02",
+     "who": "maa",
+     "hi": "बेटा… आज तुम्हारी बारी है।",
+     "clip": "02.mp3",
+     "tempo": 1.08,
+     "after": 0.75
+    },
+    {
+     "id": "s03",
+     "who": "nar",
+     "hi": "वह डरकर पीछे हटने लगा। तभी उसे माँ की कही बात याद आई… पिशाच कभी पलकें नहीं झपकाते। उसने अपनी आँखें बंद कर लीं… और जब दोबारा खोलीं…",
+     "clip": "03.mp3",
+     "tempo": 1.12,
+     "after": 0.45
+    },
+    {
+     "id": "s04",
+     "who": "maa",
+     "hi": "तुम्हें सच जानना था ना? तुम इस गाँव के… आखिरी इंसान हो…",
+     "clip": "04.mp3",
+     "tempo": 1.08,
+     "after": 0.3
+    },
+    {
+     "id": "s05",
+     "who": "boy",
+     "hi": "अगर मैं आखिरी इंसान हूँ… तो मुझे जन्म किसने दिया?",
+     "clip": "05.mp3",
+     "tempo": 1.05,
+     "after": 1.0
+    },
+    {
+     "id": "s06",
+     "who": "maa",
+     "hi": "तुम्हें मैंने जन्म नहीं दिया बेटा… मैंने तुम्हें दस साल पहले… कब्रिस्तान से उठाया था।",
+     "clip": "06.mp3",
+     "tempo": 1.08,
+     "after": 1.2
+    },
+    {
+     "id": "s07",
+     "who": "ghost",
+     "hi": "माँ… इसे सच मत बताना… मैं अभी भी इसके अंदर हूँ।",
+     "clip": "07.mp3",
+     "tempo": 1.0,
+     "after": 0.6
+    }
+   ]
+  }
+ ],
+ "max_pause": 0.34,
+ "card": 3.0,
+ "ghosts": [
+  "ghost"
+ ],
+ "caption": "दस साल बाद… रोटी के अंदर एक इंसानी नाखून था 🍞\nऔर माँ ने कहा: आज तुम्हारी बारी है।\n\nलड़के के अंदर कौन था? कमेंट में बताओ 👇\n\n#horrorstory #bhootkikahani #darrawanikahani #hindihorror #hindikahani #animatedstory #horrorreels"
+}
