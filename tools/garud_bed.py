@@ -54,5 +54,5 @@ def boom(d=1.6, f=40): n = int(d * SR); x = np.arange(n) / SR; return np.sin(2 *
 put(norm(whip(), -14), ST[5]); put(norm(whip(), -18), ST[5] + 1.1); put(norm(whip(), -20), ST[5] + 2.0)
 put(norm(hiss(), -18), ST[6]); put(norm(cry(), -22), ST[6] + .25)
 put(norm(sizzle(), -17), ST[7]); put(norm(boom(), -14), ST[7])
-bed = 4.5 * (drone + heart + darbar) + 1.6 * hits; bed = bed / max(1., np.abs(bed).max() / .9)
+bed = 1.4 * (drone + heart + darbar) + .55 * hits; bed = .9 * np.tanh(bed / .9)
 sf.write(sys.argv[1], np.stack([bed, bed], 1).astype(np.float32), SR); print("ok", round(TOT, 2))
