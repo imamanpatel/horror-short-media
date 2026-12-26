@@ -19,12 +19,18 @@ FR = sys.argv[1]; W, H = 1080, 1920; FPS = 30
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "b3d")); import timing as TM
 P_, Q_, G_, _E = TM.load("garud"); T0 = 0.; ENDT = END
 ST = [START[i] for i in IDS]
+import live2d
+MOV = {0: ((-60, 0), (60, 0), 0., .3, ('blink', 'drift')), 1: ((0, -40), (0, 40), 0., .5, ('fire', 'drift', 'breathe')), 2: ((-70, 0), (30, 0), 0., .4, ('fire', 'breathe')), 3: ((60, 0), (-40, 0), .1, .3, ('fire', 'breathe')),
+       4: ((-40, 0), (40, 0), .2, .4, ('fire',)), 5: ((-30, 20), (30, -20), 0., .3, ('breathe', 'drift')), 6: ((40, 0), (-40, 0), 0., .3, ('slither', 'fire')), 7: ((0, 30), (0, -30), 0., .3, ('fire', 'boil')),
+       8: ((-90, 0), (40, 0), 0., .3, ('fire', 'breathe')), 9: ((40, 0), (60, -20), .3, .5, ('fire', 'breathe')), 10: ((0, 0), (0, 0), 0., 0., ('blink',))}
 # scene: (image, t0, t1, zoom from, zoom to, centre x0,y0 -> x1,y1, shake)
 SC_ = [(0, 1.06, 1.0, (.52, .26), (.5, .5), 0), (1, 1.0, 1.12, (.5, .55), (.5, .5), 0), (2, 1.05, 1.4, (.5, .55), (.5, .3), 0), (3, 1.0, 1.12, (.5, .55), (.45, .6), 0), (3, 1.12, 1.3, (.45, .6), (.42, .66), 0),
        (4, 1.08, 1.2, (.5, .5), (.5, .45), 1), (5, 1.05, 1.25, (.5, .5), (.42, .5), 1), (6, 1.05, 1.2, (.5, .6), (.5, .5), 1), (7, 1.0, 1.2, (.5, .5), (.62, .42), 0), (7, 1.2, 1.55, (.62, .42), (.66, .36), 0), (0, 1.9, 2.4, (.53, .2), (.53, .2), 0)]
 SH = [(f"s{k}", 0. if k == 0 else ST[k], ST[k + 1] if k + 1 < len(ST) else ENDT) for k in range(len(ST))] + [("black", ENDT, 999.)]
 @functools.lru_cache(12)
 def IM(k): im = cv2.imread(f"{FR}/{k}.png"); return cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
+@functools.lru_cache(12)
+def DP(k): d = cv2.imread(f"{FR}/d{k}.png", 0); return cv2.GaussianBlur(cv2.resize(d, (W, H)).astype(np.float32) / 255., (0, 0), 6)
 def lerp(a, b, u): return a + (b - a) * u
 def view(k, z, cx, cy, sx=0., sy=0.):
     im = IM(k); M = np.float32([[z, 0, W / 2 - z * cx * W + sx], [0, z, H / 2 - z * cy * H + sy]]); return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -58,7 +64,8 @@ def frame(i):
     if k == 0 and t < 1.1: z0, c0 = 2.4, (.53, .2); u = t / 1.1; z1, c1 = 1.0, (.5, .5)   # hook: start on the red eyes, then pull back
     sx = sy = 0.
     if shake: r = np.random.default_rng(i // 2); sx, sy = r.normal(0, 5), r.normal(0, 5)
-    jx, jy = jitter(t, n); im = view(img, lerp(z0, z1, u), lerp(c0[0], c1[0], u), lerp(c0[1], c1[1], u), sx + jx, sy + jy)
+    jx, jy = jitter(t, n); p0, p1, d0, d1, fx = MOV[k]
+    im = live2d.live(img, IM(img), DP(img), t, lerp(z0, z1, u), lerp(c0[0], c1[0], u), lerp(c0[1], c1[1], u), sx + jx, sy + jy, (lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u)), lerp(d0, d1, u), fx)
     fl = 1. + (.18 * (math.sin(t * 37) > .6) - .1 * (math.sin(t * 13.7 + k) > .8) if shake else .05 * math.sin(t * 9 + k))
     if k == 9 and s_[2] - t < .5: im = cv2.merge([np.roll(c, int(12 * (j - 1) * math.sin(t * 50)), axis=1) for j, c in enumerate(cv2.split(im))])   # glitch out of the mirror
     im = cv2.convertScaleAbs(im, alpha=fl * (1.35 if img == 4 else .92)); im = cv2.add(im, fog(t, .16 if k in (1, 3, 4, 8, 9) else .08))
