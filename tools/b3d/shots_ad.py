@@ -34,7 +34,12 @@ def feast(p):
     for (x, y), c in zip(((.8, -.35), (.95, .5), (.15, -.95)), ("#e0a018", "#e8641c", "#f2ead6")):
         o = meshobj(v * (.45, .45, .24), f, br, None, r); o.location = (x, y, .14); meshobj(v * (.4, .4, .05), f, mat("food" + c, srgb(c), rough=.3, coat=.5), None, r).location = (x, y, .33)
     gj = mat("gulab", srgb("#6a1e0c"), rough=.2, coat=.9)
-    for i in range(3): meshobj(v * .14, f, gj, None, r).location = (-.55 + .25 * i, -.75, .2)
+    if globals().get("HALF"):   # Part 2: only his half-eaten gulab jamun is left
+        e = empty((-.55, -1.1, .24), r); e.rotation_euler = (.65, 0, -.5)   # the bitten face turned toward the camera
+        q = v * (.24, .24, .24); q[:, 2] = np.minimum(q[:, 2], .03); meshobj(q, f, gj, None, e)
+        c = meshobj(v * (.2, .2, .012), f, mat("gjin", srgb("#a8602c"), rough=.7, noise=.5, bump=(30, .6, "noise")), None, e); c.location = (0, 0, .03)
+    else:
+        for i in range(3): meshobj(v * .14, f, gj, None, r).location = (-.55 + .25 * i, -.75, .2)
     return r
 def clock(p, R=1.6, parent=None):
     """Wall clock facing -y. Returns setter(h, m, s)."""
