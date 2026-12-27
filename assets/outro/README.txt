@@ -1,0 +1,1 @@
+Outro for every reel (Aman, 27 Dec 2026): Niraj (ElevenLabs) says "पसंद आया तो लाइक करें और अपने दोस्तों के साथ शेयर करें।" Add it at the end of every reel, after the story, with the same line on the end card.
