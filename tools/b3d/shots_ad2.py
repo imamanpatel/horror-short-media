@@ -91,6 +91,8 @@ SHOTS_AD2 = [
  ("k_clock", 71.3, 73.0, CL(71.3, 73.0, lambda t: (12, (t - TWELVE) / 60 * 4, (t * 6) % 60), 60, (8, 7))), ("k_papa", 73.0, 74.7, C("papa", 73.0, 74.7, papa_cry, True, side=1.)),
  ("k_mithai", 74.7, 76.4, MITHAI(74.7, 76.4, True)), ("k_wide2", 76.4, 78.1, W(76.4, 78.1, fam_cry, True, 30, (-17, -22))),
  ("k_clock2", 78.1, 79.2, CL(78.1, 79.2, lambda t: (12, 2, (t * 6) % 60), 50, (9, 8.5))), ("k_end", 79.2, 80.5, W(79.2, 80.5, fam_cry, True, 28, (-22, -25))),
+ ("l_two", 80.5, 82.2, T2("maa", "behen", 80.5, 82.2, both(maa_smile, beh_smile), True, d=(15, 13))), ("l_mithai", 82.2, 83.7, MITHAI(82.2, 83.7)),
+ ("l_end", 83.7, 85.3, W(83.7, 85.3, both(maa_smile, papa_smile, beh_smile), True, 28, (-20, -24))),
 ]
 _sh.SHOTS[:] = SHOTS_AD2 + [("v_abhi_x", 51.2, 53.0, C("abhi", 51.2, 53.0, ab_smile, True, d=(6.2, 5.6))), ("v_wide_x", 53.0, 54.6, W(53.0, 54.6, fam_cry, True, d=(-18, -16.5)))]
 assert all(b - a <= 2.01 for _, a, b, _ in SHOTS_AD2), [(n, b - a) for n, a, b, _ in SHOTS_AD2 if b - a > 2.01]
