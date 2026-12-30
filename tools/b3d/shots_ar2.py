@@ -301,3 +301,8 @@ add("o5", 118.6, 120.0, WIDE(-22, -20), dict(aarav=dict(clip="twist", speed=1.5)
 SHOTS_AR2 = SH
 _sh.SHOTS[:] = SHOTS_AR2
 assert all(b - a <= 2.01 for _, a, b, _ in SHOTS_AR2), [(n, b - a) for n, a, b, _ in SHOTS_AR2 if b - a > 2.01]
+# ------------------------------------------------------------------ cover still (not part of the cut)
+SH.append(("cover", 100., 102., shot(100., 102., fixed((0, -15, 3.2), (0, -15, 3.2), (0, 2, 5.6), (0, 2, 5.6), 30, 3.5, 0.),
+    {"aarav": dict(clip="hero", still=HERO_BOTH, props=("crown", "shades"), mood="cool", sing=False), "pishach": dict(clip="lambada", at=(-3.4, 1.6), phase=3.3), "jinn": dict(clip="salsa", at=(3.4, 1.6), phase=2.1),
+     "bhoot": dict(clip="cabbage", at=(-1.8, 4.6), phase=1.0), "pret": dict(clip="whirl", at=(1.8, 4.6), phase=4.0), "chachi": dict(at=(-5.5, 7)), "daadi": dict(at=(5.5, 7)), "mukhiya": dict(at=(0, 9))}, gm="laugh", poses=many(headlook("aarav", float(os.environ.get("AY", -.9)), -.02), headlook("jinn", -.35), headlook("pishach", .3)))))
+_sh.SHOTS[:] = SH
