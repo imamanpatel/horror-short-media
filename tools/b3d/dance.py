@@ -16,7 +16,8 @@ def capsule(L, r0, r1, n=20, m=10):
 def ellip(rx, ry, rz, cy=0.):
     v, f, _, _ = uvsphere(1., 32, 20); v = v * (rx, ry, rz); v[:, 1] += cy; return v.astype(np.float32), f
 class Dancer:
-    def __init__(s, clip, c0, c1, x, y, S=.30, speed=1., phase=0., face=0., still=None, sway=.35):
+    def __init__(s, clip, c0, c1, x, y, S=.30, speed=1., phase=0., face=0., still=None, sway=.35, start=None):
+        s.start = start   # one-shot clip: frame c0 plays at reel time `start`, then it holds the last frame
         before = set(bpy.data.objects)
         bpy.ops.import_anim.bvh(filepath=MOC + clip + ".bvh", global_scale=1., frame_start=1, use_fps_scale=False, update_scene_fps=False, update_scene_duration=False, rotate_mode="NATIVE", axis_forward="-Z", axis_up="Y")
         s.a = [o for o in bpy.data.objects if o not in before and o.type == "ARMATURE"][0]; s.a.show_in_front = False
@@ -42,6 +43,7 @@ class Dancer:
         h = s.hipM.translation + s.hipM.to_3x3() @ loc; R = s.hipM.to_3x3() @ rot.to_matrix(); d = R @ s.hl_h; return (h.x, h.y, math.atan2(d.y, d.x))
     def frame(s, t):
         if s.still is not None: return s.still
+        if s.start is not None: return max(s.c0, min(s.c1 - 2, s.c0 + (t - s.start) * MF * s.speed))
         L = s.c1 - s.c0 - 2; return s.c0 + ((s.phase * MF + t * MF * s.speed) % L)
     def at(s, t, extra_yaw=0., lean=0.):
         f = s.frame(t); v = s._eval(f); pb = s.a.pose.bones
