@@ -7,11 +7,14 @@ C = {  # image, zoom, centre (0..1 of the image), title lines, small line
  "r2": ("r2_05", 1.25, (.45, .45), ["तीसरी थाली", "किसके लिए?"], "हम तो दो ही थे…"),
  "r3": ("r3_07", 1.1, (.5, .42), ["बेटा हॉस्टल में था…", "तो घर में कौन?"], "उसकी पलकें नहीं झपकीं"),
  "r4": ("r4_01", 1.05, (.5, .38), ["असली माँ", "कौन है?"], "लाल या नीली?"),
+ "r1b": ("r1b_c", 1.0, (.5, .5), ["माँ के पैर", "उल्टे क्यों थे?"], "रसोई में कौन था…"),
+ "r3b": ("r3b_c", 1.0, (.5, .5), ["बेटा हॉस्टल में था…", "तो घर में कौन?"], "उसकी पलकें नहीं झपकीं"),
+ "r4b": ("r4b_c", 1.0, (.5, .45), ["असली माँ", "कौन है?"], "लाल या नीली?"),
  "r5": ("r5_00", 1.15, (.5, .5), ["तेरह दिन बाद", "कुर्सी पर कौन?"], "वो दादाजी नहीं थे…"),
  "r6": ("r6_05", 1.2, (.5, .45), ["रात में नाम लेकर", "बुलाए तो…"], "जवाब मत देना"),
 }
 R, OUT = sys.argv[1], sys.argv[2]; k, z, (cx, cy), title, sub = C[R]
-TY = {"r4": 1350}.get(R, 1255)  # first title line; keep it inside the grid-safe 285-1635 band
+TY = {"r4": 1350, "r4b": 1350}.get(R, 1255)  # first title line; keep it inside the grid-safe 285-1635 band
 im = cv2.imread(f"/home/claude/w6/img/{k}.png"); h, w = im.shape[:2]
 s = max(W / w, H / h) * z; im = cv2.resize(im, (int(w * s), int(h * s)), interpolation=cv2.INTER_CUBIC)
 x0 = int(np.clip(cx * im.shape[1] - W / 2, 0, im.shape[1] - W)); y0 = int(np.clip(cy * im.shape[0] - H / 2, 0, im.shape[0] - H)); im = im[y0:y0 + H, x0:x0 + W]
