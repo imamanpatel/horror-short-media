@@ -1,0 +1,118 @@
+"""Cinematic reels from AI stills (week of 30 Dec 2026): Depth Anything parallax (live2d), push-ins and pans, handheld,
+rain / lightning / flicker, a hit + flash on scares, big word-chunk captions, a text hook in the first second, a CTA,
+then the like/share outro on a darkened last frame. 1080x1920, 30 fps.
+python3 tools/still_reel.py r1 out.mp4   (images in /home/claude/w6/img/<reel>_NN.png, voice in /home/claude/w6/<reel>/voice.wav; timings from /home/claude/w6/align.py)"""
+import sys, os, math, json, subprocess, tempfile
+import numpy as np, cv2, soundfile as sf
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(HERE, "tools")); sys.path.insert(0, "/home/claude/w6")
+import live2d
+from depth import depth01
+W, H, FPS = 1080, 1920, 30
+R = sys.argv[1]; OUT = sys.argv[2]; WD = "/home/claude/w6"; TL = json.load(open(f"{WD}/timing.json"))[R]
+def ln(i, k=0): return TL["lines"][i][k]
+# shot: (img, t0, t1, z0, z1, (cx0, cy0), (cx1, cy1), dolly, fx)   z = zoom (1 = fill), c = image point at frame centre (0..1)
+S = lambda img, t0, t1, z0=1.0, z1=1.12, c0=(.5, .5), c1=None, dolly=.6, fx=(): (img, t0, t1, z0, z1, c0, c1 or c0, dolly, fx)
+REEL = {
+ "r1": dict(hook="माँ के पैरों के निशान\nउल्टे थे…", cta="आखिरी सेकंड दोबारा देखो\nइसे उस दोस्त को भेजो जो रात को रसोई जाता है", rain=.8, hits=[0.05, 2.5, 16.0, 22.75, 23.6],
+     shots=[S(1, 0, 1.2, 1.35, 1.1, (.6, .38)), S(2, 1.2, 2.5, 1.0, 1.25, (.5, .55)), S(0, 2.5, 3.8, 1.25, 1.45, (.35, .7), (.3, .78), .9), S(1, 3.8, 5.3, 1.0, 1.15, (.5, .45)),
+            S(0, 5.3, 6.9, 1.05, 1.25, (.6, .6), (.4, .7), .8), S(2, 6.9, 8.6, 1.5, 1.7, (.45, .62)), S(2, 8.6, 10.2, 1.3, 1.5, (.55, .45)),
+            S(3, 10.2, 11.9, 1.0, 1.22, (.5, .5), (.52, .42), 1.0), S(3, 11.9, 13.3, 1.35, 1.5, (.5, .4)), S(4, 13.3, 14.9, 1.0, 1.2, (.5, .5), fx=("fire",)), S(4, 14.9, 16.0, 1.55, 1.75, (.5, .45), fx=("fire",)),
+            S(5, 16.0, 17.6, 1.1, 1.3, (.5, .4)), S(6, 17.6, 19.1, 1.0, 1.15, (.5, .45), (.5, .4), .8), S(6, 19.1, 20.9, 1.3, 1.45, (.5, .38)),
+            S(7, 20.9, 22.7, 1.05, 1.3, (.5, .42), fx=("breathe",)), S(8, 22.7, 23.6, 1.0, 1.35, (.5, .35), (.5, .3), .8, ("fire", "breathe")), S(9, 23.6, 25.4, 1.0, 1.3, (.5, .62), (.5, .7), .7, ("fire",))]),
+}
+SP = REEL[R]; SHOTS = SP["shots"]; END = SHOTS[-1][2]; OUTRO = 4.2; T = END + OUTRO; N = int(round(T * FPS))
+IMG, DEP = {}, {}
+def img(k):
+    if k not in IMG:
+        im = cv2.imread(f"{WD}/img/{R}_{k:02d}.png"); im = cv2.resize(im, (W, int(im.shape[0] * W / im.shape[1])), interpolation=cv2.INTER_AREA)
+        if im.shape[0] < H: im = cv2.resize(im, (int(W * H / im.shape[0]) + 1, H), interpolation=cv2.INTER_CUBIC)
+        y0 = (im.shape[0] - H) // 2; x0 = (im.shape[1] - W) // 2; im = im[y0:y0 + H, x0:x0 + W].copy()
+        dp = f"{WD}/img/{R}_{k:02d}_d.png"
+        if os.path.exists(dp): d = cv2.resize(cv2.imread(dp, 0), (W, H)).astype(np.float32) / 255.
+        else: d = depth01(im); cv2.imwrite(dp, (d * 255).astype(np.uint8))
+        IMG[k] = im; DEP[k] = cv2.GaussianBlur(d, (0, 0), 5)
+    return IMG[k], DEP[k]
+# ------------------------------------------------------------------ overlays
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIG = cv2.merge([np.clip((1.06 - .62 * (((xx / W - .5) * 1.15) ** 2 + ((yy / H - .47) * .95) ** 2) ** .9 * 1.9) * 255, 70, 255).astype(np.uint8)] * 3)
+rg = np.random.default_rng(1); GR = [np.clip(cv2.GaussianBlur(rg.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .8) * 6, -40, 40) for _ in range(3)]
+x_ = np.arange(256) / 255.; LUT = np.stack([np.clip(255 * (x_ ** e * g + o), 0, 255) for e, g, o in ((.86, 1.08, .02), (.92, 1.06, .005), (.95, 1.10, 0.))], -1).astype(np.uint8)[:, None, :]
+RD = np.random.default_rng(7).random((420, 4))
+def rain(t, amt):
+    q = np.zeros((H // 2, W // 2), np.uint8)
+    for x, y, s, l in RD:
+        yy_ = ((y + t * (1.6 + 1.2 * s)) % 1.1 - .05) * H / 2; xx_ = ((x + t * .08) % 1.) * W / 2; L = 10 + 26 * l
+        cv2.line(q, (int(xx_), int(yy_)), (int(xx_ - L * .12), int(yy_ - L)), int(90 + 120 * s), 1, cv2.LINE_AA)
+    q = cv2.resize(cv2.GaussianBlur(q, (0, 0), .7), (W, H)); q = cv2.convertScaleAbs(q, alpha=amt); return cv2.merge([q, q, cv2.convertScaleAbs(q, alpha=.85)])
+def hitk(t): return max([0.] + [math.exp(-(t - h) * 7) for h in SP["hits"] if h <= t < h + .8])
+def frame(i):
+    t = i / FPS; tt = min(t, END - .001); s_ = next(s for s in SHOTS if s[1] - 1e-6 <= tt < s[2] - 1e-6)
+    k, t0, t1, z0, z1, c0, c1, dolly, fx = s_; u = (tt - t0) / max(t1 - t0, .1); u = u * u * (3 - 2 * u) * .55 + u * .45
+    im, d = img(k); hk = hitk(t); r_ = np.random.default_rng(i)
+    sx, sy = 4 * math.sin(t * 1.1) + 3 * math.sin(t * 2.3) + hk * 22 * r_.normal(), 3 * math.sin(t * .9 + 1) + 2 * math.sin(t * 1.9) + hk * 22 * r_.normal()
+    z = z0 + (z1 - z0) * u; cx = c0[0] + (c1[0] - c0[0]) * u; cy = c0[1] + (c1[1] - c0[1]) * u
+    par = (40 * math.sin(t * .6 + k), 18 * math.sin(t * .45 + k))
+    f = live2d.live(f"{R}{k}", im, d, t, z * 1.07, cx, cy, sx, sy, par, dolly * u * .35, fx)
+    if t >= END: f = cv2.convertScaleAbs(cv2.GaussianBlur(f, (0, 0), 3), alpha=.42)
+    f = cv2.LUT(f, LUT)
+    if SP.get("rain"): f = cv2.add(f, rain(t, SP["rain"]))
+    sm = cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = cv2.subtract(sm, (150, 150, 150, 0)); f = cv2.add(f, cv2.resize(cv2.convertScaleAbs(cv2.GaussianBlur(hi, (0, 0), 12), alpha=.9), (W, H)))
+    for lt in SP.get("lightning", []):
+        if lt <= t < lt + .35: f = cv2.convertScaleAbs(f, alpha=1 + 1.6 * math.exp(-(t - lt) * 14), beta=40 * math.exp(-(t - lt) * 14))
+    if hk > .4 and t - max(h for h in SP["hits"] if h <= t) < .08: f = cv2.addWeighted(f, .45, np.full_like(f, 255), .55, 0)
+    f = cv2.multiply(f, VIG, scale=1 / 255); g = GR[i % 3]; f = np.clip(f.astype(np.float32) + g[..., None], 0, 255).astype(np.uint8)
+    return f
+# ------------------------------------------------------------------ captions (ASS)
+ts = lambda x: f"0:{int(x // 60):02d}:{x % 60:05.2f}"
+TXT = json.load(open(f"{WD}/scripts.json"))[R]
+def chunks(text, n=3):
+    w = text.replace("—", " — ").split(); out = []; cur = []
+    for x in w:
+        cur.append(x)
+        if len(cur) >= n or x.endswith(("…", "।", "!", "?", ",")): out.append(" ".join(cur)); cur = []
+    if cur: out.append(" ".join(cur))
+    return [c for c in out if c.strip("— ")]
+ev = []
+UNITS = [(a, b, x) for a, b, _, x in TL["phr"]] if "phr" in TL else [(a, b, x) for (a, b), x in zip(TL["lines"], TXT)]
+for a, b, text in UNITS:
+    cs = chunks(text); L = sum(len(c) for c in cs); t = a
+    for c in cs:
+        d = (b - a) * len(c) / L; ev.append(f"Dialogue: 1,{ts(t)},{ts(t + d)},C,,0,0,0,,{{\\fad(40,40)\\t(0,120,\\fscx112\\fscy112)\\t(120,240,\\fscx100\\fscy100)}}{c}"); t += d
+hk_ = SP["hook"].replace("\n", "\\N"); cta = SP["cta"].replace("\n", "\\N")
+ass = f"""[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Hind,116,&H0000E6FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,9,4,2,60,60,430,1
+Style: Q,Hind,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,11,6,8,50,50,260,1
+Style: E,Hind,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,7,4,5,60,60,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,{ts(0)},{ts(2.6)},Q,,0,0,0,,{{\\fad(0,250)\\t(0,160,\\fscx116\\fscy116)\\t(160,320,\\fscx100\\fscy100)}}{hk_}
+Dialogue: 2,{ts(TL['end'])},{ts(END)},Q,,0,0,0,,{{\\fad(150,100)\\fs84\\c&H0030D8FF&}}{cta}
+Dialogue: 0,{ts(END)},{ts(T)},E,,0,0,0,,{{\\pos(540,820)\\fad(200,0)\\c&H0030C8FF&\\fs92}}अगली कहानी के लिए फ़ॉलो करो
+Dialogue: 0,{ts(END + .3)},{ts(T)},E,,0,0,0,,{{\\pos(540,980)\\fad(200,0)\\c&H002828E6&}}पसंद आया तो लाइक करें
+Dialogue: 0,{ts(END + .6)},{ts(T)},E,,0,0,0,,{{\\pos(540,1100)\\fad(200,0)}}और दोस्तों के साथ शेयर करें
+""" + "\n".join(ev) + "\n"
+tmp = tempfile.mkdtemp(); open(f"{tmp}/c.ass", "w", encoding="utf-8").write(ass)
+# ------------------------------------------------------------------ sound: voice + drone + rain + hits + outro
+SR = 48000; v, vsr = sf.read(f"{WD}/{R}/voice.wav")
+if v.ndim > 1: v = v.mean(1)
+v = np.interp(np.arange(int(len(v) * SR / vsr)) / SR, np.arange(len(v)) / vsr, v); n = int(T * SR); a = np.zeros(n); a[:min(n, len(v))] += v[:n] * .95
+tt = np.arange(n) / SR; rn = np.random.default_rng(3)
+drone = .05 * np.sin(2 * np.pi * 55 * tt) + .035 * np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * .7)) + .02 * np.sin(2 * np.pi * 110 * tt) * (1 + np.sin(tt * .3)); a[:int(END * SR)] += drone[:int(END * SR)]
+if SP.get("rain"):
+    nz_ = rn.normal(0, 1, n); k_ = np.ones(9) / 9; nz_ = np.convolve(nz_, k_, "same") - np.convolve(nz_, np.ones(80) / 80, "same"); a[:int(END * SR)] += .05 * SP["rain"] * nz_[:int(END * SR)]
+for h in SP["hits"] + SP.get("lightning", []):
+    i0 = int(h * SR); L = int(1.6 * SR); e = np.exp(-np.arange(L) / SR * 3.2); boom = (np.sin(2 * np.pi * (48 - 18 * np.arange(L) / L) * np.arange(L) / SR) * .55 + rn.normal(0, 1, L) * .18 * np.exp(-np.arange(L) / SR * 14)) * e
+    a[i0:i0 + L] += boom[:max(0, min(L, n - i0))]
+o, osr = sf.read(os.path.join(HERE, "assets/outro/like_share_niraj.mp3")); o = o.mean(1) if o.ndim > 1 else o; o = np.interp(np.arange(int(len(o) * SR / osr)) / SR, np.arange(len(o)) / osr, o)
+i0 = int(END * SR); a[i0:i0 + len(o)] += o[:max(0, n - i0)] * 1.0
+a = a / max(1e-6, np.abs(a).max()) * .93; sf.write(f"{tmp}/a.wav", a.astype(np.float32), SR)
+# ------------------------------------------------------------------ encode
+p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{tmp}/a.wav",
+                      "-vf", f"ass={tmp}/c.ass:fontsdir={HERE}/fonts", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+for i in range(N): p.stdin.write(frame(i).tobytes())
+p.stdin.close(); p.wait(); print("done", OUT, round(T, 2))

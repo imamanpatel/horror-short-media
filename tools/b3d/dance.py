@@ -62,7 +62,17 @@ class Dancer:
         o = meshobj(v, f, m, col, None); o.parent = s.a; o.parent_type = "BONE"; o.parent_bone = bone
         bl = s.a.data.bones[bone]; o.matrix_parent_inverse = Matrix.Translation((0, -bl.length, 0))   # bone parenting sits at the tail: move back to the head
         s.parts.append(o); return o
-    def limbs(s, cloth, skin, legm=None, shoe=None, scale=1., arms=True, legs=True):
+    def limbs(s, cloth, skin, legm=None, shoe=None, scale=1., arms=True, legs=True, revfeet=False):
+        if revfeet:      # a chudail: the feet point backwards (heel in front)
+            s.limbs(cloth, skin, legm, shoe, scale, arms, legs=False)
+            for sd_ in ("Left", "Right"):
+                for b in (sd_ + "UpLeg", sd_ + "Leg"):
+                    if b in s.a.data.bones: L = s.a.data.bones[b].length; s.attach(b, *capsule(max(L, .2), (1.45 if "Up" in b else 1.05) * scale, (1.1 if "Up" in b else .8) * scale), legm or cloth)
+                b = sd_ + "Foot"
+                if b in s.a.data.bones:
+                    L = s.a.data.bones[b].length * 1.5; v, f = capsule(L, .75 * scale, .5 * scale); v[:, 1] = -v[:, 1]; s.attach(b, v, f, shoe or skin)
+                    for k in range(5): tv, tf = capsule(.5, .17 * scale, .15 * scale, 8, 5); tv[:, 1] = -tv[:, 1] - L + .2; tv[:, 0] += (k - 2) * .3 * scale; s.attach(b, tv, tf, shoe or skin)
+            return
         R = {"LeftUpLeg": (1.45, 1.1), "LeftLeg": (1.05, .8), "LeftFoot": (.75, .7), "LeftToeBase": (.6, .45), "LeftArm": (.85, .7), "LeftForeArm": (.7, .55), "LeftHand": (.55, .5),
              "LeftShoulder": (1.0, .95), "Neck": (.85, .85)}
         for b in list(R):
