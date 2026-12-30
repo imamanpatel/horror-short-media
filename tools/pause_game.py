@@ -6,7 +6,7 @@ import sys, os, math, subprocess, tempfile
 import numpy as np, cv2, soundfile as sf
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR, OUT = sys.argv[1], sys.argv[2]; W, H, FPS = 1080, 1920, 30
-G = [cv2.imread(f"{FR}/g/{i:04d}.png") for i in range(72)]; GX = [cv2.imread(f"{FR}/gx/{i:04d}.png") for i in range(3)]
+G = [cv2.imread(f"{FR}/g/{i:04d}.png") for i in range(72)]; assert all(g is not None for g in G); GX = [cv2.imread(f"{FR}/gx/{i:04d}.png") for i in range(3)]
 N, LOOPS = 72, 3; REV = {17: 0, 18: 1, 19: 2}                     # frame in the swing -> reveal frame
 T = N * LOOPS / FPS
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = (np.clip(1.08 - .55 * (((xx / W - .5) * 1.1) ** 2 + ((yy / H - .5) * .9) ** 2) ** .9 * 1.9, .35, 1))[..., None]
@@ -35,7 +35,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: T,Hind,112,&H0000D8FF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,10,6,8,40,40,150,1
 Style: S,Hind,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,6,3,8,40,40,300,1
 Style: B,Hind,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,3,14,0,2,60,60,170,1
-Style: P,Hind,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,3,10,0,8,40,40,395,1
+Style: P,Hind,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,1,0,0,0,100,100,0,0,3,14,0,5,40,40,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -45,7 +45,7 @@ cut = [0.] + [x for a, b in rv_times for x in (a, b)] + [T]
 for j in range(len(cut) - 1):
     a, b = cut[j], cut[j + 1]; on = j % 2 == 1
     txt = "{\\c&H002020FF&}● खिड़की: चुड़ैल!" if on else "{\\c&H0060FF60&}● खिड़की: खाली"
-    ass += f"Dialogue: 2,{ts(a)},{ts(b)},P,,0,0,0,,{txt}\n"
+    ass += f"Dialogue: 2,{ts(a)},{ts(b)},P,,0,0,0,,{{\\pos(540,1330)}}{txt}\n"
 ass += f"Dialogue: 1,{ts(0)},{ts(T)},B,,0,0,0,,कितनी बार में पकड़ा?\\Nस्क्रीनशॉट कमेंट करो\n"
 open(f"{tmp}/t.ass", "w", encoding="utf-8").write(ass)
 # ------------------------------------------------------------------ sound: loop-safe drone + rain, a creak at each end of the swing, a sting on the reveal
