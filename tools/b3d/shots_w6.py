@@ -67,7 +67,7 @@ def P(kind):
         owner=lambda d: tash(man(d, "vest", "kurta", 1, 41, dict(jaw=1.15, W=1.2, smile=.6))),
         dada=lambda d: (lambda H: (white_hair(H), tash(H, M["hairw"])))(man(d, "kurta", "kurta", 0, 45, dict(jaw=.95, gaunt=.5), None)),
         papaW=lambda d: tash(man(d, "white", "white", 1, 23, dict(jaw=1.12, W=1.1))), boy=lambda d: man(d, "tee", "jeans", 2, 47, dict(jaw=.85, W=1.0, up=.7)),
-        boyN=lambda d: man(d, "shirtb", "shirtb", 2, 47, dict(jaw=.85, W=1.0, up=.7)), maaN=lambda d: maa(d, "sari_g"))
+        boyN=lambda d: man(d, "shirtb", "shirtb", 2, 47, dict(jaw=.85, W=1.0, up=.7)), maaN=lambda d: maa(d, "sari_g"), pret=lambda d: maa(d, "white", black=True))
     return D[kind]
 CL = dict(stand=("stand", 1, 900, .5), walk=("16_15", 60, 470, 1.), scared=("79_73", 150, 880, 1.), sit=("13_06", 600, 1300, .3), point=("13_27", 200, 4100, 1.),
           comb=("79_84", 150, 870, 1.), laugh=("79_70", 100, 760, 1.), creep=("77_29", 200, 2000, 1.), sad=("79_71", 150, 1070, 1.), hero=("54_16", 200, 3400, 1.), pull=("18_03", 50, 590, 1.))
@@ -127,12 +127,12 @@ def living(R):
 def gate(R):
     sky(R, (.03, .04, .08)); box((-60, -60, -.3), (60, 60, 0), M["road"])
     st = mat("pillar", srgb("#b8b0a0"), rough=.8, noise=.3); box((-12, 4, 0), (-9, 7, 12), st); box((9, 4, 0), (12, 7, 12), st)
-    for i in range(18): x = -9 + i; box((x - .08, 5.4, 0), (x + .08, 5.6, 9), mat("irong", (.03, .03, .035), rough=.4, metal=.8))
-    box((-9, 5.4, 8.6), (9, 5.6, 9), mat("irong2", (.03, .03, .035), rough=.4, metal=.8)); box((-26, 18, 0), (26, 24, 16), mat("school", srgb("#d8a860"), rough=.9, noise=.3))
+    for i in range(18): x = -9 + i; box((x - .08, 5.4, 0), (x + .08, 5.6, 9), mat("irong", (.03, .03, .035), rough=.4, metal=.8)).visible_shadow = False
+    box((-9, 5.4, 8.6), (9, 5.6, 9), mat("irong2", (.03, .03, .035), rough=.4, metal=.8)).visible_shadow = False; box((-26, 18, 0), (26, 24, 16), mat("school", srgb("#d8a860"), rough=.9, noise=.3))
     for i in range(6):
         for j in range(2): box((-20 + 7.4 * i, 17.9, 4 + 6 * j), (-17 + 7.4 * i, 18, 7.5 + 6 * j), mat("win%d" % (i + 6 * j), (0, 0, 0), emit=(1., .85, .5), estr=.8 if (i + j) % 3 else 0.))
     R["lamp"] = light("SPOT", (0, -6, 16), 9000, (1., .82, .55), .5, (0, 1, 0), spot=math.radians(50)); R["fill"] = light("AREA", (6, -18, 7), 600, (.45, .6, 1.), 10., (0, 3, 3))
-    R["flash"] = light("SUN", (0, 0, 0), 0., (.8, .85, 1.), .02, None); R["flash"].location = (-14, -10, 30); aim(R["flash"], (2, 2, 0))
+    R["flash"] = light("SUN", (0, 0, 0), 0., (.8, .85, 1.), .02, None); R["flash"].location = (-3, 16, 26); aim(R["flash"], (0, -2, 0))
     rn = np.random.default_rng(9); R["rain"] = [box((-.02, -.02, 0), (.02, .02, 1.6), mat("rain", (0, 0, 0), emit=(.7, .8, 1.), estr=1.2)) for _ in range(150)]
     R["rp"] = [(rn.uniform(-14, 14), rn.uniform(-12, 10), rn.uniform(0, 18)) for _ in range(150)]
 def room2(R, wm="wallp"):
@@ -151,7 +151,27 @@ def bedroom6(R):
     box((11, -2, 3), (11.6, 4, 10), M["sky"]); R["moon"] = light("AREA", (14, 1, 7), 2600, (.5, .65, 1.), 3., (0, 2, 2))
     for i in range(5): z = 3.3 + i * 1.6; box((10.9, -2, z), (11.1, 4, z + .15), M["black"])
     R["fill"] = light("AREA", (-2, -14, 9), 450, (.45, .55, 1.), 10., (0, 4, 2))
-SETS = dict(r1=courtyard, r2=dhaba, r3=living, r4=gate, r5=room2, r6=bedroom6)
+def lanternroom(R):
+    """Pause game: a dark village room, an open window on the back wall, a lantern swinging from the ceiling."""
+    sky(R, (.004, .006, .015)); wm = M["wallo"]; Y, Hh = 9., 12.
+    box((-12, -30, -.3), (12, Y, 0), M["floor"]); box((-11.5, -30, 0), (-11, Y, Hh), wm); box((11, -30, 0), (11.5, Y, Hh), wm); box((-11, -30, Hh), (11, Y, Hh + .3), M["wood"])
+    WX0, WX1, WZ0, WZ1 = 2.6, 7.4, 3.2, 8.4
+    box((-11, Y, 0), (WX0, Y + .6, Hh), wm); box((WX1, Y, 0), (11, Y + .6, Hh), wm); box((WX0, Y, 0), (WX1, Y + .6, WZ0), wm); box((WX0, Y, WZ1), (WX1, Y + .6, Hh), wm)
+    for x in (WX0, WX1): box((x - .2, Y - .1, WZ0 - .2), (x + .2, Y + .7, WZ1 + .2), M["wood"])
+    for z in (WZ0, WZ1): box((WX0 - .2, Y - .1, z - .2), (WX1 + .2, Y + .7, z + .2), M["wood"])
+    for i in range(1, 4): x = WX0 + (WX1 - WX0) * i / 4; box((x - .07, Y + .2, WZ0), (x + .07, Y + .35, WZ1), mat("bar%d" % i, (.02, .02, .02), rough=.4, metal=.7))
+    box((-30, 22, -5), (30, 23, 30), mat("night", (0, 0, 0), emit=(.05, .08, .2), estr=1.))                   # night sky behind the window
+    box((-30, 9.6, -.3), (30, 40, 0), M["mud"])
+    box((-9.5, -1, 0), (-1.5, 3.5, 2.0), M["wood"], .05); box((-9.3, -.8, 2.0), (-1.7, 3.3, 2.35), M["quilt"], .2)   # charpai
+    box((-10.6, 6.5, 0), (-7.6, 8.8, 4.5), M["wood"]); ball(.9, M["steel"], (-9.1, 7.6, 4.9), (1, 1, .7))          # shelf, pot
+    piv = empty((-1.0, 4.0, Hh)); R["piv"] = piv; Lr = 5.2
+    o = meshobj(*capsule(Lr, .06, .06, 8, 4), mat("rope", srgb("#8a6a3a"), rough=.9), None, piv); o.location = (0, 0, -Lr / 2)
+    box((-.45, -.45, -Lr - .1), (.45, .45, -Lr + .05), M["steel"], .05, piv); ball(.42, M["bulb"], (0, 0, -Lr - .75), (1, 1, 1.3), piv); box((-.5, -.5, -Lr - 1.6), (.5, .5, -Lr - 1.45), M["steel"], .05, piv)
+    for sx in (-1, 1):
+        for sy in (-1, 1): box((sx * .45 - .04, sy * .45 - .04, -Lr - 1.5), (sx * .45 + .04, sy * .45 + .04, -Lr - .1), M["steel"], 0, piv)
+    R["lan"] = light("POINT", (0, -.2, -Lr - .75), 2600, (1., .58, .25), .35, None, piv)
+    R["fill"] = light("AREA", (-2, -16, 9), 700, (.45, .55, 1.), 10., (0, 4, 3)); R["moon"] = light("AREA", (5, 20, 10), 1400, (.5, .65, 1.), 6., (5, 9, 5))
+SETS = dict(p1=lanternroom, r1=courtyard, r2=dhaba, r3=living, r4=gate, r5=room2, r6=bedroom6)
 # ------------------------------------------------------------------ faces
 def face(d, t, m):
     H = getattr(d, "H", None)
@@ -203,21 +223,39 @@ def recolor(C, who, m, keep=("eyeg",)):
         if q is d.a and ob.type == "MESH" and ob.data.materials and not ob.data.materials[0].name.startswith(keep): ob.data.materials[0] = M[m]
     d._rc = True
 def L(i, k=0): return TL[REEL][i][k]
+# ================================================================== P1  pause game: लालटेन खिड़की पर आए तब पॉज़ करो
+TP, TH = 2.4, .55          # swing period (3 swings = one 7.2 s loop), max angle
+def swing(t): return TH * math.sin(2 * math.pi * t / TP)
+if REEL == "p1":
+    GIRL = dict(kind="girl", clip="scared", still=420, at=(-1.75, -7.6), face=-.9, sway=0.)
+    def lan(R, C, t, u, reveal=False):
+        th = swing(t); R["piv"].rotation_euler = (0, -th, 0); R["lan"].data.energy = 2600
+        g = C.get("girl")
+        if g is not None and g.H is not None: g.H.turn(yaw=.35 + .25 * th, pitch=-.12); g.H.look(.35 + .3 * th, .15); g.H.face(up=1.05, lo=.8, brow=.9, knit=-.5, open=.28, smile=-.35)
+        if reveal and "rv" in R: R["rv"].data.energy = 6000
+    def rvlight(R): R["rv"] = light("SPOT", (4.6, 5.0, 6.8), 0., (1., .7, .45), .3, (5, 11.4, 5.8), spot=math.radians(30))
+    CAMG = FX((0.6, -10.5, 5.0), (0.6, -10.5, 5.0), (1.0, 6, 5.6), (1.0, 6, 5.6), 25, amp=0., f=None)
+    add("g", 0, TP - 1 / 30, CAMG, {}, anim=lan)
+    add("gxd", TP / 4 - 1 / 30, TP / 4 + 1 / 30, FX((5, 2, 6), (5, 2, 6), (5, 10.8, 6), (5, 10.8, 6), 35, amp=0., f=None), {"pret": dict(kind="pret", at=(5.6, 10.4), face=0., z=-1.3, mood="grin", glow=True, sway=0., still=200)}, props=rvlight, anim=lambda R, C, t, u: lan(R, C, t, u, True))
+    add("gx", TP / 4 - 1 / 30, TP / 4 + 1 / 30, CAMG, {"pret": dict(kind="pret", at=(5.6, 10.4), face=0., z=-1.3, mood="grin", glow=True, sway=0., still=200)}, props=rvlight, anim=lambda R, C, t, u: lan(R, C, t, u, True))
 # ================================================================== R1  माँ के उल्टे पैर
-if REEL == "r1":
+if REEL == "r1":            # timed to the ElevenLabs (Niraj) narration, 30 Dec; hook = the girl's shock on frame 1
     KMAA = dict(kind="chudail", at=(4.2, 13.4), face=math.pi, mood="grin")
-    add("a1", 0, 1.3, onhead("girl", (5.5, 4.6), .3, .05, 55, 1.6), {"girl": dict(kind="girl", at=(-6, -4), props=("lantern",), mood="shock")}, anim=fireflick)
-    add("a2", 1.3, 2.4, FX((-7.7, -6.6, 3.2), (-7.4, -6.0, 2.6), (-6.2, .2, 0), (-6.2, .2, 0), 50), {}, anim=fireflick)
-    add("a3", 2.4, 4.1, FX((-11, -7, 9), (-3, 1, 9), (-6, .5, 0), (1.5, 6.6, 0), 34), {}, anim=fireflick)
-    add("a4", 4.1, 5.7, FX((-2.6, 1.2, 1.4), (-2.2, 1.8, 1.0), (-1.0, 4.3, 0), (-1.0, 4.3, 0), 45), {}, anim=fireflick)
-    add("a5", 5.7, 7.3, FX((-4, -18, 5), (-2, -15, 5), (-4, 1, 4), (-2, 3, 4), 34), {"girl": dict(kind="girl", clip="walk", at=(-9, -3), speed=.6, face=math.atan2(6.4, -6.0) - math.pi, path=(1.9, 1.5), props=("lantern",), mood="fear")}, anim=fireflick)
-    add("a6", 7.3, 9.1, FX((-1, -6, 5), (0, -3, 5), (4, 12, 4), (4, 12, 4.5), 38), {"girl": dict(kind="girl", at=(-1.5, 2), face=math.pi + .4, props=("lantern",)), "maa": KMAA}, anim=fireflick)
-    add("a7", 9.1, 11.0, FX((5.5, 1, 6.5), (5, 3.5, 6.5), (4.2, 13.4, 4.8), (4.2, 13.4, 5.0), 40), {"maa": dict(KMAA, mood=None)}, anim=fireflick)
-    add("a8", 11.0, 12.8, onhead("girl", (5.5, 4.6), -.8, .1, 52), {"girl": dict(kind="girl", at=(0, 3), props=("lantern",), mood="fear", hy=lambda u: -1.2 * SS(.3, .8, u))}, anim=fireflick)
-    add("a9", 12.8, 14.6, FX((-8, -14, 4.6), (-8.5, -12, 4.6), (-14, -3, 4.5), (-12.5, -3, 4.5), 40), {"maa2": dict(kind="maa", clip="walk", at=(-16, -3), face=math.pi / 2 + .3, path=(2.2, .5), props=("bag",), mood="talk")}, anim=fireflick)
-    add("a10", 14.6, 16.4, onhead("girl", (5, 4.2), .3, .05, 58, 1.6), {"girl": dict(kind="girl", at=(0, 3), props=("lantern",), mood="shock", hy=lambda u: 1.0 - 1.0 * SS(.2, .9, u))}, anim=fireflick)
-    add("a11", 16.4, 18.2, onhead("maa", (6.5, 4.8), 0, .1, 50, 1.8), {"maa": dict(KMAA, glow=True, hy=lambda u: 3.1 * SS(.1, .9, u), hp=-.05)}, anim=fireflick)
-    add("a12", 18.2, 20.2, FX((4.6, 9.0, 1.0), (4.5, 9.6, .8), (4.2, 13.2, .4), (4.2, 13.2, .5), 32), {"maa": dict(KMAA, glow=True)}, anim=fireflick)
+    GL = dict(kind="girl", props=("lantern",))
+    add("a1", 0, 1.3, onhead("girl", (5.0, 4.4), .3, .05, 55, 1.6), {"girl": dict(GL, at=(-6, -4), mood="shock")}, anim=fireflick)
+    add("a2", 1.3, 2.5, FX((-7.7, -6.6, 3.2), (-7.4, -6.0, 2.6), (-6.2, .2, 0), (-6.2, .2, 0), 50), {}, anim=fireflick)
+    add("a3", 2.5, 3.6, FX((-11, -7, 9), (-6, -2, 9), (-6, .5, 0), (-1.5, 4.5, 0), 34), {}, anim=fireflick)
+    add("a4", 3.6, 5.2, FX((-2.6, 1.2, 1.4), (-2.2, 1.8, 1.0), (-1.0, 4.3, 0), (-1.0, 4.3, 0), 45), {}, anim=fireflick)
+    add("a5", 5.2, 7.0, FX((-4, -18, 5), (-2, -15, 5), (-4, 1, 4), (-2, 3, 4), 34), {"girl": dict(GL, clip="walk", at=(-9, -3), speed=.6, face=math.atan2(6.4, -6.0) - math.pi, path=(1.9, 1.5), mood="fear")}, anim=fireflick)
+    add("a6", 7.0, 8.6, FX((-12.4, -5.4, 4.6), (-11.8, -4.6, 4.0), (-9.6, -.6, 0), (-9.6, -.6, 0), 40), {}, anim=fireflick)
+    add("a7", 8.6, 10.5, onhead("girl", (5.5, 4.6), -.8, .1, 52), {"girl": dict(GL, at=(0, 3), mood="fear", hy=lambda u: -1.2 * SS(.3, .8, u))}, anim=fireflick)
+    add("a8", 10.5, 12.8, FX((-1, -6, 5), (0, -3, 5), (4, 12, 4), (4, 12, 4.5), 38), {"girl": dict(GL, at=(-1.5, 2), face=math.pi + .4), "maa": KMAA}, anim=fireflick)
+    add("a9", 12.8, 15.6, FX((5.5, 1, 6.5), (5, 3.5, 6.5), (4.2, 13.4, 4.8), (4.2, 13.4, 5.0), 40), {"maa": dict(KMAA, mood=None)}, anim=fireflick)
+    add("a10", 15.6, 17.7, FX((-8, -14, 4.6), (-8.5, -12, 4.6), (-14, -3, 4.5), (-12.5, -3, 4.5), 40), {"maa2": dict(kind="maa", clip="walk", at=(-16, -3), face=math.pi / 2 + .3, path=(2.2, .5), props=("bag",), mood="talk")}, anim=fireflick)
+    add("a11", 17.7, 19.6, onhead("girl", (5, 4.2), .3, .05, 58, 1.6), {"girl": dict(GL, at=(0, 3), mood="shock", hy=lambda u: 1.0 - 1.0 * SS(.2, .9, u))}, anim=fireflick)
+    add("a12", 19.6, 21.2, onhead("maa2", (5.5, 4.6), .8, .05, 52, 1.8), {"maa2": dict(kind="maa", at=(-12.5, -3), face=.35, props=("bag",), mood="talk")}, anim=fireflick)
+    add("a13", 21.2, 22.7, onhead("maa", (6.5, 4.8), 0, .1, 50, 1.8), {"maa": dict(KMAA, glow=True, hy=lambda u: 3.1 * SS(.1, 1.0, u), hp=-.05)}, anim=fireflick)
+    add("a14", 22.7, 24.8, FX((4.6, 9.0, 1.0), (4.5, 9.6, .8), (4.2, 13.2, .4), (4.2, 13.2, .5), 32), {"maa": dict(KMAA, glow=True)}, anim=fireflick)
 # ================================================================== R2  हाईवे का ढाबा
 if REEL == "r2":
     OW = dict(kind="owner", at=(1, 7.8), face=math.pi, mood="grim"); F1 = dict(kind="f1", clip="sit", at=(-1.5, 0), face=0., mood="talk"); F2 = dict(kind="f2", clip="sit", at=(2.5, 0), face=0.)
@@ -235,39 +273,44 @@ if REEL == "r2":
     add("b11", 17.0, 18.6, FX((1, -12, 5), (1, -11, 5), (1, 1, 4), (1, 1, 4), 38), {"f1": dict(F1, mood="shock", hy=lambda u: 1.4 * SS(.1, .6, u)), "f2": dict(F2, mood="shock", hy=lambda u: 1.4 * SS(.15, .65, u))}, anim=headl)
     add("b12", 18.6, 20.6, FX((-14.6, -5.0, 4.5), (-15.4, -5.4, 4.3), (-17.6, -6.1, 4.4), (-17.6, -6.1, 4.4), 55), {"ghost": dict(kind="maaW", at=(-17.9, -6.2), face=-.6, z=-.8, glow=True, mood="grin")}, anim=headl)
 # ================================================================== R3  बेटा हॉस्टल में
-if REEL == "r3":
+if REEL == "r3":            # timed to the ElevenLabs narration; hook = the son's unblinking stare
     SON = dict(kind="son", clip="sit", at=(4.5, 4.2), face=0., mood="stare"); PAPA = dict(kind="papa", clip="sit", at=(0, 4.2), face=0.)
     def flick(R, C, t, u): R["lamp"].data.energy = 900 * (1 - .8 * max(0, nz(t, 7, 9)) ** 3)
-    add("c1", 0, 1.4, onhead("son", (5, 4.4), 0, 0, 56, 1.6), {"son": SON}, anim=flick)
+    PH = dict(PAPA, clip="point", still=1500, props=("phone",))
+    add("c1", 0, 1.4, onhead("son", (4.6, 4.0), 0, 0, 60, 1.6), {"son": dict(SON, hy=0., hp=-.14)}, anim=flick)
     add("c2", 1.4, 3.0, FX((-2, -8, 5), (-2.5, -7, 5), (-8, 8, 4.5), (-7, 6, 4.5), 38), {"son": dict(kind="son", clip="walk", at=(-8, 8.6), face=math.pi * .9, path=(.6, -2.6), mood="smile")}, anim=lambda R, C, t, u: R["door"].data.__setattr__("energy", 3000 * (1 - SS(1.0, 1.6, u))))
-    add("c3", 3.0, 4.7, onhead("papa", (6, 5.5), .5, 0, 52), {"papa": dict(PAPA, mood="smile")}, anim=flick)
-    add("c4", 4.7, 6.4, FX((2, -10, 5), (2, -9, 5), (2.2, 4, 3.6), (2.2, 4, 3.6), 36), {"papa": dict(PAPA, mood="smile"), "son": SON}, anim=flick)
-    add("c5", 6.4, 8.3, onbone("papa", "RightHand", (4, 3.4), .5, .5, 50, 1.8), {"papa": dict(PAPA, clip="point", still=1500, props=("phone",), mood="fear")}, anim=flick)
-    add("c6", 8.3, 10.9, onhead("papa", (5, 4.4), -.5, 0, 55), {"papa": dict(PAPA, clip="point", still=1500, props=("phone",), mood="fear")}, anim=flick)
-    add("c7", 10.9, 13.0, onhead("papa", (4.8, 4.0), .6, 0, 58, 1.6), {"papa": dict(PAPA, clip="comb", still=480, props=("phone",), mood="shock")}, anim=flick)
-    add("c8", 13.0, 15.5, FX((-3, -4, 5), (-2, -3, 5), (2.5, 4.2, 4.5), (3.5, 4.2, 4.8), 40), {"papa": dict(PAPA, clip="comb", still=480, props=("phone",), mood="shock", hy=lambda u: .8 * SS(.3, 1.2, u)), "son": SON}, anim=flick)
-    add("c9", 15.5, 17.3, onhead("son", (7, 6), -2.5, 0, 50), {"son": dict(SON, hy=-.6)}, anim=flick)
-    add("c10", 17.3, 19.3, onhead("papa", (4.5, 4.0), 0, 0, 62, 1.6), {"papa": dict(PAPA, clip="comb", still=480, mood="shock")}, anim=flick)
-    add("c11", 19.3, 21.3, onhead("son", (3.4, 2.6), 0, .05, 70, 1.4), {"son": dict(SON, hp=.0)}, anim=flick)
-    add("c12", 21.3, 25.0, onhead("son", (4.6, 4.0), 0, 0, 60, 1.6), {"son": dict(SON, mood="grin", glow=True, hy=lambda u: .5 * SS(0, 1.5, u))}, anim=flick)
+    add("c3", 3.0, 4.3, onhead("papa", (6, 5.5), .5, 0, 52), {"papa": dict(PAPA, mood="smile")}, anim=flick)
+    add("c4", 4.3, 6.0, FX((2, -10, 5), (2, -9, 5), (2.2, 4, 3.6), (2.2, 4, 3.6), 36), {"papa": dict(PAPA, mood="smile"), "son": SON}, anim=flick)
+    add("c5", 6.0, 8.0, onbone("papa", "RightHand", (4, 3.4), .5, .5, 50, 1.8), {"papa": dict(PH, mood="fear")}, anim=flick)
+    add("c6", 8.0, 9.9, onhead("papa", (5, 4.4), -.5, 0, 55), {"papa": dict(PH, mood="fear")}, anim=flick)
+    add("c7", 9.9, 11.6, onhead("papa", (4.8, 4.0), .6, 0, 58, 1.6), {"papa": dict(PAPA, clip="comb", still=480, props=("phone",), mood="shock")}, anim=flick)
+    add("c8", 11.6, 13.5, onhead("papa", (6.5, 5.6), -.9, .1, 50), {"papa": dict(PH, mood="fear")}, anim=flick)
+    add("c9", 13.5, 15.2, onhead("papa", (4.5, 4.0), 0, 0, 62, 1.6), {"papa": dict(PAPA, clip="comb", still=480, props=("phone",), mood="shock")}, anim=flick)
+    add("c10", 15.2, 17.8, FX((-3, -4, 5), (-2, -3, 5), (2.5, 4.2, 4.5), (3.5, 4.2, 4.8), 40), {"papa": dict(PAPA, clip="comb", still=480, props=("phone",), mood="shock", hy=lambda u: .8 * SS(.3, 1.4, u)), "son": SON}, anim=flick)
+    add("c11", 17.8, 19.9, onhead("son", (7, 6), -2.5, 0, 50), {"son": dict(SON, hy=-.6)}, anim=flick)
+    add("c12", 19.9, 21.8, onhead("son", (3.4, 2.6), 0, .05, 70, 1.4), {"son": dict(SON, hy=0., hp=-.12)}, anim=flick)
+    add("c13", 21.8, 24.6, onhead("son", (4.6, 4.0), 0, 0, 60, 1.6), {"son": dict(SON, mood="grin", glow=True, hy=lambda u: .5 * SS(0, 1.5, u))}, anim=flick)
 # ================================================================== R4  दो माँ
-if REEL == "r4":
+if REEL == "r4":            # timed to the ElevenLabs narration; hook = the two identical mothers on frame 1
     A_ = dict(kind="maaR", at=(-3, 2), face=.2, mood="smile"); B_ = dict(kind="maaB", at=(3, 2), face=-.2, mood="smile", noshadow=True); G_ = dict(kind="girl", at=(0, -2), face=math.pi, props=("bag",))
     def rain(R, C, t, u):
         for o, (x, y, z) in zip(R["rain"], R["rp"]): o.location = (x, y, (z - t * 26) % 18)
-        if "flash" in R: R["flash"].data.energy = 14. * max(math.exp(-((t - 10.6) / .08) ** 2), math.exp(-((t - 10.95) / .06) ** 2), math.exp(-((t - 12.6) / .1) ** 2))
-    add("d1", 0, 1.5, FX((0, -5.8, 6.0), (0, -5.2, 6.0), (0, 2, 6.0), (0, 2, 6.0), 32, f=2.0), {"A": dict(A_, at=(-1.5, 2)), "B": dict(B_, at=(1.5, 2))}, anim=rain)
-    add("d2", 1.5, 3.6, FX((-4, -26, 7), (-2, -22, 6.5), (0, 3, 5), (0, 3, 5), 30), {"A": A_, "B": B_, "girl": G_}, anim=rain)
-    add("d3", 3.6, 5.4, onhead("girl", (5, 4.4), .3, .4, 50), {"girl": dict(G_, face=0., mood="fear", hy=lambda u: .6 * math.sin(u * 2))}, anim=rain)
-    add("d4", 5.4, 7.2, onhead("A", (5.5, 4.8), .4, 0, 55), {"A": A_}, anim=rain)
-    add("d5", 7.2, 9.0, onhead("B", (5.5, 4.8), -.4, 0, 55), {"B": B_}, anim=rain)
-    add("d6", 9.0, 10.5, FX((0, -6, 3), (0, -5, 3), (0, 1, 4), (0, 1, 4), 30), {"A": dict(A_, clip="hero", still=240), "B": dict(B_, clip="hero", still=240), "girl": G_}, anim=rain)
-    add("d7", 10.5, 12.2, FX((0, -22, 8), (0, -20, 8), (0, 2, 2), (0, 2, 2), 32), {"A": A_, "B": B_, "girl": G_}, anim=rain)
-    add("d8", 12.2, 13.8, FX((0, -6, 9), (0, -5, 8), (0, 4, 0), (0, 4, 0), 34), {"A": A_, "B": B_}, anim=lambda R, C, t, u: (rain(R, C, t, u), R["flash"].data.__setattr__("energy", 10.)))
-    add("d9", 13.8, 15.4, onhead("girl", (4.5, 3.8), 0, .3, 60, 1.6), {"girl": dict(G_, face=0., mood="shock")}, anim=rain)
-    add("d10", 15.4, 17.4, onhead("B", (5, 4.2), 0, 0, 58, 1.6), {"B": dict(B_, mood="grin", glow=True)}, anim=rain)
-    add("d11", 17.4, 19.6, FX((0, -14, 6), (0, -13, 6), (0, 2, 5), (0, 2, 5), 34), {"A": A_, "B": B_}, anim=rain)
-    add("d12", 19.6, 23.4, FX((0, -16, 5), (0, -14, 5), (0, 1, 4.5), (0, 1, 4.5), 34), {"A": A_, "B": B_, "girl": dict(G_, at=(0, -1))}, anim=rain)
+        if "flash" in R: R["flash"].data.energy = 14. * max(math.exp(-((t - 10.8) / .08) ** 2), math.exp(-((t - 11.15) / .06) ** 2))
+    LIT = lambda R, C, t, u: (rain(R, C, t, u), R["flash"].data.__setattr__("energy", 10.))
+    add("d1", 0, 1.6, FX((0, -5.8, 6.0), (0, -5.2, 6.0), (0, 2, 6.0), (0, 2, 6.0), 32, f=2.0), {"A": dict(A_, at=(-1.5, 2)), "B": dict(B_, at=(1.5, 2))}, anim=rain)
+    add("d2", 1.6, 3.6, FX((-4, -26, 7), (-2, -22, 6.5), (0, 3, 5), (0, 3, 5), 30), {"A": A_, "B": B_, "girl": G_}, anim=rain)
+    add("d3", 3.6, 4.9, onhead("girl", (5, 4.4), .3, .4, 50), {"girl": dict(G_, face=0., mood="fear", hy=lambda u: .6 * math.sin(u * 2))}, anim=rain)
+    add("d4", 4.9, 6.3, onhead("A", (5.5, 4.8), .4, 0, 55), {"A": A_}, anim=rain)
+    add("d5", 6.3, 7.4, onhead("B", (5.5, 4.8), -.4, 0, 55), {"B": B_}, anim=rain)
+    add("d6", 7.4, 9.3, FX((0, -6, 3), (0, -5, 3), (0, 1, 4), (0, 1, 4), 30), {"A": dict(A_, clip="hero", still=240), "B": dict(B_, clip="hero", still=240), "girl": G_}, anim=rain)
+    add("d6b", 9.3, 10.6, onhead("girl", (4.6, 4.0), -.4, .3, 54), {"girl": dict(G_, face=0., mood="fear", hy=-.4)}, anim=rain)
+    add("d7", 10.6, 12.3, FX((0, -22, 8), (0, -20, 8), (0, 2, 2), (0, 2, 2), 32), {"A": A_, "B": B_, "girl": G_}, anim=rain)
+    add("d8", 12.3, 13.6, FX((0, -11, 11), (0, -10, 10), (0, -.5, 0), (0, -.5, 0), 30), {"A": A_, "B": B_}, anim=LIT)
+    add("d8b", 13.6, 14.8, FX((-1, -7.5, 6.5), (-1, -7, 6.0), (-1.5, -1, 0), (-1.5, -1, 0), 32), {"A": A_, "B": B_}, anim=LIT)
+    add("d9", 14.8, 16.4, onhead("girl", (4.5, 3.8), 0, .3, 60, 1.6), {"girl": dict(G_, face=0., mood="shock")}, anim=rain)
+    add("d10", 16.4, 18.0, onhead("B", (5, 4.2), 0, 0, 58, 1.6), {"B": dict(B_, mood="stare")}, anim=rain)
+    add("d11", 18.0, 19.4, FX((0, -14, 6), (0, -13, 6), (0, 2, 5), (0, 2, 5), 34), {"A": A_, "B": B_}, anim=rain)
+    add("d12", 19.4, 22.0, FX((0, -16, 5), (0, -14, 5), (0, 1, 4.5), (0, 1, 4.5), 34), {"A": A_, "B": B_, "girl": dict(G_, at=(0, -1))}, anim=rain)
 # ================================================================== R5  तेरह दिन
 if REEL == "r5":
     def chair(R): R["chair"] = rocker(5, 3, -.5)

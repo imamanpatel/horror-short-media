@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import live2d
 from depth import depth01
 W, H, FPS = 1080, 1920, 30
-R = sys.argv[1]; OUT = sys.argv[2]; WD = "/home/claude/w6"; TL = json.load(open(f"{WD}/timing.json"))[R]
+R = sys.argv[1]; OUT = sys.argv[2]; WD = "/home/claude/w6"; RB = R[:2]; TL = json.load(open(f"{WD}/timing.json"))[RB]   # r1b = r1 story told with the Blender frames
 def ln(i, k=0): return TL["lines"][i][k]
 # shot: (img, t0, t1, z0, z1, (cx0, cy0), (cx1, cy1), dolly, fx)   z = zoom (1 = fill), c = image point at frame centre (0..1)
 S = lambda img, t0, t1, z0=1.0, z1=1.12, c0=(.5, .5), c1=None, dolly=.6, fx=(): (img, t0, t1, z0, z1, c0, c1 or c0, dolly, fx)
@@ -35,6 +35,9 @@ REEL = {
             S(0, 10.6, 12.3, 1.0, 1.2, (.5, .55)), S(5, 12.3, 13.6, 1.05, 1.2, (.42, .5), (.4, .55)), S(6, 13.6, 15.1, 1.0, 1.12, (.5, .5), (.45, .56), .5), S(3, 15.1, 16.9, 1.2, 1.4, (.5, .38)),
             S(3, 16.9, 17.8, 1.8, 2.0, (.5, .32)), S(4, 17.8, 18.8, 1.8, 2.0, (.5, .32)), S(1, 18.8, 20.4, 1.3, 1.5, (.5, .4)), S(1, 20.4, 22.0, 1.6, 1.8, (.5, .38))]),
 }
+B = lambda name, t0, t1, fx=(): (name, t0, t1, 1., 1., (.5, .5), (.5, .5), 0., fx)      # Blender shot: frames in <frames>/<name>/NNNN.png at 15 fps
+REEL["r1b"] = dict(REEL["r1"], frames="/home/claude/b3d/w6r1b", shots=[B("a1", 0, 1.3), B("a2", 1.3, 2.5), B("a3", 2.5, 3.6), B("a4", 3.6, 5.2), B("a5", 5.2, 7.0), B("a6", 7.0, 8.6), B("a7", 8.6, 10.5),
+    B("a8", 10.5, 12.8), B("a9", 12.8, 15.6, ("in",)), B("a10", 15.6, 17.7), B("a11", 17.7, 19.6), B("a12", 19.6, 21.2), B("a13", 21.2, 22.7, ("in",)), B("a14", 22.7, 24.8, ("in",))], hits=[0.05, 2.55, 15.7, 21.3, 22.75])
 SP = REEL[R]; SHOTS = SP["shots"]; END = SHOTS[-1][2]; OUTRO = 4.2; T = END + OUTRO; N = int(round(T * FPS))
 IMG, DEP = {}, {}
 def img(k):
@@ -60,14 +63,29 @@ def rain(t, amt):
         cv2.line(q, (int(xx_), int(yy_)), (int(xx_ - L * .12), int(yy_ - L)), int(90 + 120 * s), 1, cv2.LINE_AA)
     q = cv2.resize(cv2.GaussianBlur(q, (0, 0), .7), (W, H)); q = cv2.convertScaleAbs(q, alpha=amt); return cv2.merge([q, q, cv2.convertScaleAbs(q, alpha=.85)])
 def hitk(t): return max([0.] + [math.exp(-(t - h) * 7) for h in SP["hits"] if h <= t < h + .8])
+BF = {}
+def bframe(name, x):
+    """Blender frame at fractional index x (15 fps source), blended between neighbours, filled to 1080x1920."""
+    d = f"{SP['frames']}/{name}"
+    if name not in BF: BF[name] = sorted(f for f in os.listdir(d) if f[0].isdigit())
+    fs = BF[name]; x = min(max(x, 0), len(fs) - 1); i = int(x); k = x - i
+    rd = lambda j: cv2.resize(cv2.imread(f"{d}/{fs[j]}"), (W, H), interpolation=cv2.INTER_CUBIC)
+    a = rd(i); return a if k < .05 or i + 1 >= len(fs) else cv2.addWeighted(a, 1 - k, rd(i + 1), k, 0)
 def frame(i):
     t = i / FPS; tt = min(t, END - .001); s_ = next(s for s in SHOTS if s[1] - 1e-6 <= tt < s[2] - 1e-6)
+    if "frames" in SP:
+        k, t0, t1, *_r, fx = s_; hk = hitk(t); r_ = np.random.default_rng(i)
+        f = bframe(k, (tt - t0) * 15)
+        if hk > .05: f = cv2.warpAffine(f, np.float32([[1.03, 0, hk * 22 * r_.normal() - 16], [0, 1.03, hk * 22 * r_.normal() - 29]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+        return finish(f, i, t, fx, hk)
     k, t0, t1, z0, z1, c0, c1, dolly, fx = s_; u = (tt - t0) / max(t1 - t0, .1); u = u * u * (3 - 2 * u) * .55 + u * .45
     im, d = img(k); hk = hitk(t); r_ = np.random.default_rng(i)
     sx, sy = 4 * math.sin(t * 1.1) + 3 * math.sin(t * 2.3) + hk * 22 * r_.normal(), 3 * math.sin(t * .9 + 1) + 2 * math.sin(t * 1.9) + hk * 22 * r_.normal()
     z = z0 + (z1 - z0) * u; cx = c0[0] + (c1[0] - c0[0]) * u; cy = c0[1] + (c1[1] - c0[1]) * u
     par = (40 * math.sin(t * .6 + k), 18 * math.sin(t * .45 + k))
     f = live2d.live(f"{R}{k}", im, d, t, z * 1.07, cx, cy, sx, sy, par, dolly * u * .35, fx)
+    return finish(f, i, t, fx, hk)
+def finish(f, i, t, fx, hk):
     if t >= END: f = cv2.convertScaleAbs(cv2.GaussianBlur(f, (0, 0), 3), alpha=.42)
     f = cv2.LUT(f, LUT)
     if SP.get("rain") and "in" not in fx: f = cv2.add(f, rain(t, SP["rain"]))
@@ -79,7 +97,7 @@ def frame(i):
     return f
 # ------------------------------------------------------------------ captions (ASS)
 ts = lambda x: f"0:{int(x // 60):02d}:{x % 60:05.2f}"
-TXT = json.load(open(f"{WD}/scripts.json"))[R]
+TXT = json.load(open(f"{WD}/scripts.json"))[RB]
 def chunks(text, n=3):
     w = text.replace("—", " — ").split(); out = []; cur = []
     for x in w:
@@ -113,7 +131,7 @@ Dialogue: 0,{ts(END + .6)},{ts(T)},E,,0,0,0,,{{\\pos(540,1100)\\fad(200,0)}}औ�
 """ + "\n".join(ev) + "\n"
 tmp = tempfile.mkdtemp(); open(f"{tmp}/c.ass", "w", encoding="utf-8").write(ass)
 # ------------------------------------------------------------------ sound: voice + drone + rain + hits + outro
-SR = 48000; v, vsr = sf.read(f"{WD}/{R}/voice.wav")
+SR = 48000; v, vsr = sf.read(f"{WD}/{RB}/voice.wav")
 if v.ndim > 1: v = v.mean(1)
 v = np.interp(np.arange(int(len(v) * SR / vsr)) / SR, np.arange(len(v)) / vsr, v); n = int(T * SR); a = np.zeros(n); a[:min(n, len(v))] += v[:n] * .95
 tt = np.arange(n) / SR; rn = np.random.default_rng(3)
