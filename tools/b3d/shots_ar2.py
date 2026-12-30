@@ -203,7 +203,7 @@ add("i4", 5.0, 6.4, fixed((3, -12, 4.5), (3, -11, 4.5), (2, 2, 4.5), (2, 2, 4.5)
     "bhoot": dict(clip="walk", at=(4, 9), speed=-1., face=math.pi, path=(0, -3.6))})
 add("i5", 6.4, 7.8, fixed((-3, -12, 4.5), (-3, -11, 4.5), (-2, 2, 4.5), (-2, 2, 4.5), 38, 2.4, .02), {"aarav": dict(at=(2, -1), mood="scared", sing=False),
     "pret": dict(clip="creep", at=(-9, 3), face=math.pi / 2, path=(4.2, 0))})
-add("i6", 7.8, 9.0, fixed((0, -11, 3), (0, -10, 3), (0, 2, 4), (0, 2, 4), 34, 2.4, .02), {"aarav": dict(at=(0, -1), mood="eyes", sing=False), "pishach": dict(clip="slip", start=7.0, at=(9, 2.5), face=-math.pi / 2, path=(-5.5, 0))})
+add("i6", 7.8, 9.0, fixed((0, -15, 4.6), (0, -14, 4.6), (0, 2, 4.3), (0, 2, 4.3), 32, 2.4, .02), {"aarav": dict(at=(0, -1), mood="eyes", sing=False), "pishach": dict(clip="slip", start=7.0, at=(9, 2.5), face=-math.pi / 2, path=(-5.5, 0))})
 add("i7", 9.0, 10.4, onhead("jinn", (9, 7.5), -1, .2, 48), {"aarav": dict(at=(-2.5, -1), mood="scared", sing=False), "jinn": dict(clip="salsa", at=(2.5, 3), z=lambda u: -9 + 9 * SS(0, .5, u))})
 add("i8", 10.4, 11.84, WIDE(-22, -19), dict(aarav=dict(clip="comb", mood="confused", sing=False), **G4()))
 # ================================================================== BEAT DROP  bars 0-7
@@ -219,7 +219,7 @@ add("d7", bar(6), bar(7), WIDE(-22, -21, 5, 36), {"aarav": dict(mood="confused",
 add("d8", bar(7), bar(8), onhead("aarav", (7, 6), .5, .1, 58, 1.6), {"aarav": dict(mood="confused", sing=False), "pishach": dict(clip="hero", still=HERO_UP_R), "jinn": dict(clip="hero", still=HERO_BOTH)})
 # ================================================================== HOOK  bars 8-17
 add("h1", bar(8), bar(9), onbone("aarav", "Spine1", (11, 9.5), 0, .6, 45), dict(aarav=dict(clip="flex"), **G4()))
-add("h2", bar(9), bar(10), onhead("aarav", (8, 6.5), .3, .1, 52), dict(aarav=dict(clip="happy"), **G4()), poses=shoulders("aarav"))
+add("h2", bar(9), bar(10), onbone("aarav", "Spine1", (13, 11.5), .3, .8, 42), dict(aarav=dict(clip="happy"), **G4()), poses=shoulders("aarav"))
 add("h3", bar(10), bar(11), side("aarav", 24, 4.5, 28, -3.5), dict(aarav=dict(clip="run", at=(-4, -1), face=math.pi / 2, path=(7., 0), speed=1.1),
     **{n: dict(clip="run", at=(-7.2 - 2.0 * i, .5 + (i % 2) * 2.0), face=math.pi / 2, path=(7., 0), phase=i * .3) for i, n in enumerate(GHOSTS)}))
 add("h4", bar(11), bar(12), fixed((2, -17, 4), (2, -16, 4), (0, 1, 3), (0, 1, 3), 36, 2.6, .02), dict(aarav=dict(clip="runstop", start=bar(11) + .35 - STOP_AT + .9, face=math.pi / 2, at=(4, -1)),
@@ -230,7 +230,7 @@ add("h6", bar(13), bar(14), onhead("aarav", (7, 6), -.4, .1, 58, 1.6), dict(aara
 add("h7", bar(14), bar(15), fixed((0, -18, 5), (0, -16, 5), (0, 6, 4.5), (0, 6, 4.5), 36, 2.6, .02), {"aarav": dict(at=(-7, -1)), "jinn": dict(clip="stand", at=(0, 6), z=2.4, props=("crown",)),
     "pishach": dict(clip="march", at=(-4, 4.5)), "pret": dict(clip="march", at=(4, 4.5)), "bhoot": dict(clip="happy", at=(0, 3), lean=(.5, 0))}, props=lambda: throne(0, 6.8))
 add("h8", bar(15), bar(16), onbone("pishach", "Hips", (9, 7.5), .5, .5, 45, 2.0), {"pishach": dict(clip="lambada", speed=1.3, lean=lambda u: (0, .12 * math.sin(u * 13)))})
-add("h9", bar(16), bar(17), onhead("jinn", (6.5, 5.5), .8, .2, 62), {"jinn": dict(clip="salsa"), "bhoot": dict(clip="cabbage", at=(-3, 6))}, poses=headlook("jinn", lambda u: .5 * math.sin(u * 9)))
+add("h9", bar(16), bar(17), onbone("jinn", "Spine1", (12, 10.5), .8, 1.2, 45), {"jinn": dict(clip="salsa"), "bhoot": dict(clip="cabbage", at=(-3, 6))}, poses=headlook("jinn", lambda u: .5 * math.sin(u * 9)))
 add("h10", bar(17), bar(18), orbit("aarav", 13, -.8, .6, 4.5, 36), dict(aarav=dict(clip="charleston"), pishach=dict(clip="breakd"), jinn=dict(clip="chicken"), bhoot=dict(clip="twist", speed=1.4), pret=dict(clip="whirl", speed=1.5)))
 # ================================================================== VERSE 1  bars 18-25: the village
 VCAST = lambda: dict(aarav=dict(clip="charleston"), **G4(), **{n: dict() for n in VILL})
@@ -247,21 +247,21 @@ add("v8", bar(25), bar(26), fixed((0, -12, 3.2), (0, -11, 3.6), (0, 3, 5), (0, 3
     "jinn": dict(clip="whirl", at=(4.5, 5), speed=1.6, phase=.4), "mukhiya": dict(clip="whirl", at=(-2, 9), speed=1.6, phase=.8), "chowk": dict(clip="whirl", at=(2, 9), speed=1.6, phase=1.2)})
 # ================================================================== VERSE 2  bars 26-34: his bad luck
 add("w1", bar(26), bar(27), side("aarav", 11, 3.2, 32), {"aarav": dict(clip="walk", at=(-3, -1), face=math.pi / 2, path=(2.4, 0), props=("shades",))})
-add("w2", bar(27), bar(28), fixed((0, -11, 4.5), (0, -10, 4.5), (0, 0, 4.5), (0, 0, 4.5), 38, 2.4, .02), {"aarav": dict(clip="twist", mood="scared", props=("shades",)),
+add("w2", bar(27), bar(28), fixed((0, -15, 5), (0, -14, 5), (0, 0, 4.4), (0, 0, 4.4), 34, 2.4, .02), {"aarav": dict(clip="twist", mood="scared", props=("shades",)),
     "pret": dict(clip="pull", at=(-2, .4), face=-.6), "pishach": dict(clip="pull", at=(2, .4), face=.6)})
 add("w3", bar(28), bar(29), side("aarav", 12, 3.5, 38), {"aarav": dict(clip="creep", at=(0, -1), face=math.pi / 2, path=(1.6, 0), mood="scared", sing=False)})
 add("w4", bar(29), bar(30), fixed((-10, -8, 4), (-9, -8, 4), (-14, 20, 4), (-14, 20, 4.2), 36, 2.4, .02), {"aarav": dict(clip="scared", at=(-14, 12), mood="scared"),
     "bhoot": dict(clip="twist", at=(-12, 14.5), z=lambda u: -9 + 9 * SS(.2, .6, u))})
 add("w5", bar(30), bar(31), fixed((-22, -2, 4), (-21, -2, 4), (-28, 14, 5), (-28, 14, 5), 36, 2.4, .02), {"aarav": dict(clip="scared", at=(-27, 8), face=-.5, mood="scared"),
     "jinn": dict(clip="salsa", at=(-25, 11), z=lambda u: -9 + 9 * SS(.15, .55, u))})
-add("w6", bar(31), bar(32), fixed((4, -11, 4), (4, -10, 4), (0, 2, 2.5), (0, 2, 3.5), 36, 2.4, .02), {"aarav": dict(clip="sit", start=bar(31) - 1.6 + .9, mood="serious", z=lambda u: 1.2 * SS(.0, .6, u) * (1 - SS(1.2, 1.6, u))),
+add("w6", bar(31), bar(32), fixed((4, -14, 5), (4, -13, 5), (0, 1.5, 3.4), (0, 1.5, 4.0), 34, 2.4, .02), {"aarav": dict(clip="sit", start=bar(31) - 1.6 + .9, mood="serious", z=lambda u: 1.2 * SS(.0, .6, u) * (1 - SS(1.2, 1.6, u))),
     "pret": dict(clip="pull", at=(-2.5, 1.2), face=-.8), "bhoot": dict(clip="pull", at=(2.5, 1.2), face=.8)}, props=lambda: charpai(0, 1.2))
 add("w7", bar(32), bar(33), fixed((2.5, -9, 6.5), (2.5, -8.5, 6.6), (0, 1.5, 5.5), (0, 1.5, 5.5), 26, 2.8, .03), {"aarav": dict(at=(-.9, 1.2), mood="confused"), "pret": dict(clip="hero", still=HERO_UP_R, at=(1.2, 1.4), props=("phone",), gm="laugh")})
 add("w8", bar(33), bar(34), onhead("aarav", (6, 5), 0, 0, 62, 1.6), {"aarav": dict(clip="point", phase=3.0, mood="angry")})
 add("w9", bar(34), bar(35), WIDE(-22, -19), dict(aarav=dict(mood="confused"), pishach=dict(clip="run", face=fd(-6, 2), path=(-6, 2)), jinn=dict(clip="run", face=fd(6, 2), path=(6, 2)),
     bhoot=dict(clip="run", face=fd(-3, 6), path=(-3, 6)), pret=dict(clip="run", face=fd(3, 6), path=(3, 6))))
 # ================================================================== RAP  bars 35-40
-add("r1", bar(35), bar(36), fixed((3, -11, 3.5), (3, -10, 3.5), (0, 0, 3.5), (0, 0, 3.5), 38, 2.4, .02), {"aarav": dict(clip="resist", mood="scared"), "bhoot": dict(clip="pull", at=(0, 1.6), face=math.pi),
+add("r1", bar(35), bar(36), fixed((3, -15, 5), (3, -14, 5), (0, 0, 4.2), (0, 0, 4.2), 34, 2.4, .02), {"aarav": dict(clip="resist", mood="scared"), "bhoot": dict(clip="pull", at=(0, 1.6), face=math.pi),
     "pishach": dict(clip="pull", at=(1.4, -1.6), lean=(.9, 0), face=1.2)})
 add("r2", bar(36), bar(37), fixed((0, -19, 4.5), (0, -18, 4.5), (0, 0, 4), (0, 0, 4), 30, 2.6, .02), {"aarav": dict(clip="resist", mood="scared", lean=lambda u: (0, .25 * math.sin(u * 7))),
     "jinn": dict(clip="pull", at=(-2.6, -1), face=-math.pi / 2), "pret": dict(clip="pull", at=(2.6, -1), face=math.pi / 2)})

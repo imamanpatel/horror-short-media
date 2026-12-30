@@ -9,11 +9,11 @@ def bar(k): return round(B0 + BAR * k, 3)
 SH = []
 for n, a, b in re.findall(r'add\("([a-z0-9]+)", ([^,]+), ([^,]+), ', src): SH.append((n, eval(a), eval(b)))
 tmp = tempfile.mkdtemp(); parts = []; SONGLEN = 120.0; END = [("f10", 2.1), ("v1", 2.1)]
-seq = [(n, b - a, False) for n, a, b in SH] + [(n, d, True) for n, d in END]
+seq = [(n, round(b * FPS) - round(a * FPS), False) for n, a, b in SH] + [(n, round(d * FPS), True) for n, d in END]   # whole frames, cumulative: no drift against the song
 for k, (n, dur, endc) in enumerate(seq):
     d = f"{FR}/{n}"; p = f"{tmp}/{k:03d}.mp4"; vf = "format=yuv420p,eq=saturation=1.3:contrast=1.07,vignette=PI/5"
     if endc: vf += ",eq=brightness=-0.18,gblur=sigma=2.5"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{d}/%04d.png", "-vf", f"scale=1080:1920:flags=lanczos,{vf},tpad=stop_mode=clone:stop_duration=2", "-t", f"{dur:.4f}",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{d}/%04d.png", "-vf", f"scale=1080:1920:flags=lanczos,{vf},tpad=stop_mode=clone:stop_duration=2", "-frames:v", str(dur),
                     "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-r", str(FPS), p], check=True); parts.append(p)
 open(f"{tmp}/l.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-c", "copy", f"{tmp}/v.mp4"], check=True)
@@ -53,7 +53,7 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: K,Hind,120,&H00FFFFFF,&H00FFFFFF,&H00301040,&HA0000000,1,0,0,0,100,100,0,0,1,12,7,5,50,50,0,1
 Style: C,Hind,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,6,3,5,40,40,0,1
-Style: Q,Hind,112,&H0012D6FF,&H00FFFFFF,&H00200830,&HA0000000,1,0,0,0,100,100,0,0,1,12,6,8,40,40,250,1
+Style: Q,Hind,150,&H0012D6FF,&H00FFFFFF,&H00200830,&HA0000000,1,0,0,0,100,100,0,0,1,12,6,8,40,40,250,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 2,{ts(0)},{ts(1.9)},Q,,0,0,0,,{{\\fad(0,200)\\t(0,140,\\fscx118\\fscy118)\\t(140,300,\\fscx100\\fscy100)}}पूरे गाँव में\\N{{\\c&H00B43CFF&}}बस एक इंसान?!
