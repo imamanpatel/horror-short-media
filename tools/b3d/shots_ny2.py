@@ -27,9 +27,10 @@ def P(kind):
 SW.P = P
 # ------------------------------------------------------------------ set
 PHOTO = "/home/claude/b3d/ny2_dada_photo.png"
-def imgmat(name, path, emit=.25):
+def imgmat(name, path, emit=.25, alpha=False):
     m = bpy.data.materials.new(name); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; b = N["Principled BSDF"]
     tx = N.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path); K.new(tx.outputs["Color"], b.inputs["Base Color"]); K.new(tx.outputs["Color"], b.inputs["Emission Color"])
+    if alpha: K.new(tx.outputs["Alpha"], b.inputs["Alpha"])
     b.inputs["Emission Strength"].default_value = emit; b.inputs["Roughness"].default_value = .5; return m
 def plane(x0, x1, z0, z1, y, m):
     v = np.array([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], float); o = meshobj(v, np.array([(0, 1, 2, 3)], np.int32), m, None, None, False); o.data.uv_layers.new(); uv = o.data.uv_layers[0].data
@@ -70,6 +71,22 @@ def doorroom(R):
     R["fw"] = light("AREA", (10.4, -2, 6.5), 0., (1., .3, .3), 5., (0, -1, 3))
     R["fill"] = light("AREA", (-2, -16, 9), 700, (.42, .52, 1.), 10., (0, 4, 3)); R["moon"] = light("AREA", (10.3, -2, 7), 500, (.45, .6, 1.), 4., (0, 2, 2))
 SW.SETS["ny2"] = doorroom
+AGLE = "/home/claude/b3d/ny2_agle.png"
+def morning(R, text=False):
+    """next morning: daylight through the window, claw marks on the door, and the words"""
+    SW.sky(R, (.5, .6, .75)); R["fill"].data.energy = 2600; R["fill"].data.color = (1., .95, .85); R["moon"].data.energy = 0; R["out"].data.energy = 0; R["dsp"].data.energy = 2500; R["dsp"].data.color = (1., .93, .8)
+    n = R["pane"].data.materials[0].node_tree.nodes["Principled BSDF"].inputs; n["Emission Color"].default_value = (1., .95, .8, 1); n["Emission Strength"].default_value = 6
+    R["sun"] = light("AREA", (10.2, -2, 7), 4500, (1., .9, .7), 5., (-4, 6, 2)); R["diya"].data.energy = 0
+    cm = mat("claw", srgb("#1a0503"), rough=.9); hg = R["door"]; rc = np.random.default_rng(11)
+    for g in range(7):
+        x0, z0 = rc.uniform(.5, 3.0), (rc.uniform(.9, 2.4) if g % 2 else rc.uniform(6.6, 6.9)); a = rc.uniform(-.4, .4)
+        for k in range(4):
+            o = box((-.03, -.24, 0), (.03, -.22, rc.uniform(.9, 1.4) if z0 > 6 else rc.uniform(1.0, 2.2)), cm, 0, hg); o.location = (x0 + k * .2, -.23, z0); o.rotation_euler = (0, a, 0)
+    for f in R["feet"]: f.hide_render = True
+    if not text: return
+    v = np.array([(.15, -.21, 4.9), (3.85, -.21, 4.9), (3.85, -.21, 6.45), (.15, -.21, 6.45)], float); o = meshobj(v, np.array([(0, 1, 2, 3)], np.int32), imgmat("agle", AGLE, 0., True), None, hg, False); o.data.uv_layers.new(); uv = o.data.uv_layers[0].data
+    for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uv[i].uv = c
+def day(R, C, t, u): R["door"].rotation_euler = (0, 0, 0)
 # ------------------------------------------------------------------ animation helpers
 FWC = [(1., .25, .2), (.3, 1., .4), (1., .8, .2), (.4, .5, 1.), (1., .3, .9)]
 BURSTS = [.4, 1.1, 1.9, 2.3, 2.9, 3.6, 4.4, 5.6, 7.1, 9.0, 11.4, 13.6, 16.0, 19.1, 22.5, 26.0]
@@ -82,7 +99,7 @@ def fwk(t):
     return e, c
 KN1 = [3.5, 3.85, 4.2]                                   # first knocks
 KN2 = [24.0, 24.3, 24.6, 24.9, 25.25, 25.6, 26.2, 26.5, 27.6, 27.9, 28.2, 28.5]   # louder
-KNS = [32.95, 33.55, 34.15]                              # on the viewer's screen
+KNS = [37.85, 38.45, 39.05]                              # on the viewer's screen
 def knock(t, ks, w=.07): return max([0.] + [math.exp(-((t - k) / w) ** 2) for k in ks if t >= k - .2])
 def world(R, C, t, u, outon=True):
     e, c = fwk(t); R["fw"].data.energy = 2600 * e; R["fw"].data.color = c
@@ -90,10 +107,10 @@ def world(R, C, t, u, outon=True):
     R["diya"].data.energy = 900 * (.85 + .15 * nz(t, 1, 6))
     k = knock(t, KN1 + KN2); hard = 1.6 if t > 23 else 1.
     R["door"].rotation_euler = (0, 0, .018 * hard * k * math.sin(t * 90)); R["door"].location.y = 9.1 + .04 * hard * k
-    off = t > L(6, 0) and t < 36.0                         # silence: the light outside goes out
+    off = t > L(6, 0) and t < 41.2                         # silence: the light outside goes out
     R["out"].data.energy = 0. if (off or not outon) else 1700 * (.9 + .1 * nz(t, 4, 7))
     pace = .25 * math.sin(t * 1.7) if t > 24 else 0.
-    for i, f in enumerate(R["feet"]): f.location.x = (-4.7, -3.2)[i] + pace; f.hide_render = off and t < 36.0
+    for i, f in enumerate(R["feet"]): f.location.x = (-4.7, -3.2)[i] + pace; f.hide_render = off
     mm = 59 + SS(1.9, 2.3, t) if t < 3 else 60
     R["mh"].rotation_euler = (0, mm / 60 * 2 * math.pi, 0); R["hh"].rotation_euler = (0, (11 + mm / 60) / 12 * 2 * math.pi, 0)
 def lights_off(R, C, t, u):                                 # the dead-quiet room after the knocks stop
@@ -129,12 +146,15 @@ add("n16", 25.2, 27.0, FX((-3.4, 4.4, .4), (-3.7, 5.3, .38), (-4, 9.5, .25), (-4
 add("n17", 27.0, 28.9, onhead("boy", (4.0, 3.4), -.3, .05, 60, 1.6), {"boy": dict(BOY, mood="shock", hy=-.7)}, anim=A)
 add("n18", 28.9, 30.4, FX((3.2, -15, 4.6), (3.2, -14.4, 4.6), (3.8, 3, 3.6), (3.8, 3, 3.6), 28), {"dadi": dict(DADI, hy=-.6), "boy": dict(BOY, hy=-.6)}, anim=lights_off)
 add("n19", 30.4, 32.4, FX((-4, -3, 4.4), (-4, -1.2, 4.3), (-4, 9, 4.2), (-4, 9, 4.2), 40), {}, anim=lights_off)                           # silence
+add("m1", 31.9, 33.7, FX((-4, -2.5, 7.0), (-4, -1.5, 4.0), (-4, 9, 6.5), (-4, 9, 3.6), 36), {}, props=morning, anim=day)            # सुबह: claw marks on the door
+add("m2", 33.7, 35.6, FX((-3.4, 4.6, 3.2), (-3.6, 5.4, 3.6), (-3.8, 9, 3.0), (-4.0, 9, 3.6), 36), {}, props=morning, anim=day)
+add("m3", 35.6, 37.3, FX((-4, 2.5, 5.7), (-4, 4.6, 5.7), (-4, 9, 5.7), (-4, 9, 5.7), 40), {}, props=lambda R: morning(R, True), anim=day)              # "अगले साल"
 DP = dict(kind="dadiP", clip="stand", at=(2.5, -4), face=0., glow=True, mood="stare")
-add("n20", 32.4, 34.6, jolt(KNS), {"dadiP": dict(DP, clip="point", still=520)}, anim=lights_off)                                          # she knocks on YOUR screen
-add("n21", 34.6, 36.4, jolt([], 0), {"dadiP": dict(DP, mood="grin")}, anim=lights_off)
-add("n22", 36.4, 38.2, FX((-3.6, 4.4, .4), (-3.7, 5.2, .38), (-4, 9.5, .25), (-4, 9.5, .25), 30), {}, anim=lambda R, C, t, u: (lights_off(R, C, t, u), R["out"].data.__setattr__("energy", 1700)))   # "मैं बाहर…": feet are back
-add("n23", 38.2, 40.0, onhead("dadiP", (3.0, 2.4), 0, .05, 60, 1.4), {"dadiP": dict(DP, mood="grin")}, anim=lights_off)                    # evil laugh
-add("n24", 40.0, 41.6, FX((-4, -2, 4.4), (-4, 0, 4.3), (-4, 9, 4.2), (-4, 9, 4.2), 40), {}, anim=lambda R, C, t, u: (lights_off(R, C, t, u), R["door"].rotation_euler.__setattr__("z", .02 * math.sin(t * 40) * knock(t, [40.3, 40.8, 41.3]))))
+add("n20", 37.3, 39.5, jolt(KNS), {"dadiP": dict(DP, clip="point", still=520)}, anim=lights_off)                                          # she knocks on YOUR screen
+add("n21", 39.5, 41.3, jolt([], 0), {"dadiP": dict(DP, mood="grin")}, anim=lights_off)
+add("n22", 41.3, 43.1, FX((-3.6, 4.4, .4), (-3.7, 5.2, .38), (-4, 9.5, .25), (-4, 9.5, .25), 30), {}, anim=lambda R, C, t, u: (lights_off(R, C, t, u), R["out"].data.__setattr__("energy", 1700)))   # "मैं बाहर…": feet are back
+add("n23", 43.1, 44.9, onhead("dadiP", (3.0, 2.4), 0, .05, 60, 1.4), {"dadiP": dict(DP, mood="grin")}, anim=lights_off)                    # evil laugh
+add("n24", 44.9, 46.5, FX((-4, -2, 4.4), (-4, 0, 4.3), (-4, 9, 4.2), (-4, 9, 4.2), 40), {}, anim=lambda R, C, t, u: (lights_off(R, C, t, u), R["door"].rotation_euler.__setattr__("z", .02 * math.sin(t * 40) * knock(t, [45.2, 45.7, 46.2]))))
 # portrait for the wall photo (rendered once, then used as a texture)
 add("ph", 0, .1, onhead("dada", (7.5, 7.5), 0, .1, 55, 4., 0.), {"dada": dict(kind="dada", at=(0, 0), face=0., mood="smile")})
 import shots as _sh
