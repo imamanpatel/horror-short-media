@@ -19,6 +19,31 @@ def torus_(R, r, n=40, m=8, sx=1., sz=1.):
     a = np.linspace(0, 2 * math.pi, n, endpoint=False); bb = np.linspace(0, 2 * math.pi, m, endpoint=False); A_, B_ = np.meshgrid(a, bb, indexing="ij")
     v = np.stack([(R + r * np.cos(B_)) * np.cos(A_) * sx, r * np.sin(B_), (R + r * np.cos(B_)) * np.sin(A_) * sz], -1).reshape(-1, 3)
     i, j = np.meshgrid(np.arange(n), np.arange(m), indexing="ij"); f = np.stack([i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m], -1).reshape(-1, 4).astype(np.int32); return v, f
+def hoodmesh(scale=1., peak=.22, flare=.75):
+    """a raincoat hood around the head (head-local: x right, -y forward, z up): open in front, peaked at the top, falling to the shoulders"""
+    nt, nf = 64, 128; th = np.linspace(-1.25, 1.52, nt); ph = np.linspace(-math.pi, math.pi, nf, endpoint=False)
+    EA, EB, EC = .82, .72, -.08                                                                  # the face opening, an ellipse in (angle from front, elevation)
+    def pos(t, p):
+        r = 1. + (flare * (-.35 - t) if t < -.35 else 0.)
+        x, y, z = math.cos(t) * math.cos(p) * 1.3 * r, math.cos(t) * math.sin(p) * 1.22 * r, math.sin(t) * 1.28
+        df = (p + math.pi / 2 + math.pi) % (2 * math.pi) - math.pi
+        z += peak * math.exp(-(df / .55) ** 2) * max(0., math.sin(t)) ** 4 + .12 * max(0., math.sin(t)) ** 6
+        y -= .18 * math.exp(-(df / .6) ** 2) * max(0., math.sin(t)) ** 3
+        return (x * scale, (y + .28) * scale, (z + .38) * scale)
+    P = np.zeros((nt, nf, 3)); inside = np.zeros((nt, nf), bool)
+    for i, t in enumerate(th):
+        for j, p in enumerate(ph):
+            df = (p + math.pi / 2 + math.pi) % (2 * math.pi) - math.pi; e = (df / EA) ** 2 + ((t - EC) / EB) ** 2
+            if e < 1:                                                                            # pull vertices inside the opening out onto its edge
+                inside[i, j] = True; k = 1 / math.sqrt(max(e, 1e-6)); df *= k; t2 = EC + (t - EC) * k; P[i, j] = pos(t2, df - math.pi / 2)
+            else: P[i, j] = pos(t, p)
+    v = P.reshape(-1, 3); fs = []
+    for i in range(nt - 1):
+        for j in range(nf):
+            q = (i * nf + j, i * nf + (j + 1) % nf, (i + 1) * nf + (j + 1) % nf, (i + 1) * nf + j)
+            if inside[i, j] and inside[i, (j + 1) % nf] and inside[i + 1, j] and inside[i + 1, (j + 1) % nf]: continue
+            fs.append(q)
+    return v, np.array(fs, np.int32)
 def rider(d):
     ym = plaid(); dk = mat("hoodin", srgb("#0c0c10"), rough=.9)
     sk = SW.skinm(PALE); d.limbs(ym, sk, mat("rpant", srgb("#2a2a30"), rough=.8), M["shoe"], scale=1.25); d.torso(ym, w=2.9)
@@ -27,10 +52,8 @@ def rider(d):
         b = sd_ + "UpLeg"
         if b in bn: v, f = capsule(bn[b].length * .95, 1.75, 1.55); d.attach(b, v, f, ym)
     H = d.head(PALE, "boy", dict(jaw=1.0, W=1.08, gaunt=.6, smile=1.), seed=77, black=True)
-    ball(1., ym, (0, .48, .45), (1.34, 1.2, 1.24), H.off)                                       # hood over the head
-    ball(1., dk, (0, .34, .4), (1.22, 1.1, 1.14), H.off)                                        # dark inside the hood
-    v, f = torus_(.9, .13, 48, 8, 1.08, 1.0); o = meshobj(v, f, ym, None, H.off); o.location = (0, -.6, .38)   # hood rim around the face
-    v, f = torus_(.8, .1, 48, 8, 1.08, 1.0); o = meshobj(v, f, dk, None, H.off); o.location = (0, -.66, .38)   # shadow inside the rim
+    v, f = hoodmesh(1.0); meshobj(v, f, ym, None, H.off, False)                                   # the hood
+    v, f = hoodmesh(.95); o = meshobj(v, f, dk, None, H.off, False); o.location = (0, .04, 0)       # its dark lining
     xs = np.linspace(-.55, .55, 23)                                                               # the stretched grin
     for x in xs:
         k = 1 - (x / .58) ** 2; z = -.36 - .2 * k; th = .05 + .11 * k
