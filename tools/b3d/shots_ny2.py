@@ -5,6 +5,7 @@ import os, math, numpy as np
 os.environ.setdefault("REEL", "ny2")
 from shots_w6 import *
 import shots_w6 as SW
+from dance import capsule
 from shots_w6 import M, HUM, PALE, sari, white_hair, ball, mats6, skinm, mk, FX, onhead, headpt, SS, recolor
 from shots import light, box, mat, srgb, empty, meshobj, aim, nz
 import bpy
@@ -12,11 +13,28 @@ LN = SW.TL["ny2"]
 def L(i, k=0): return LN[i][k]
 # ------------------------------------------------------------------ people
 _P0 = SW.P
+def torus(R, r, n=40, m=10, sx=1., sz=1., flat=1.):
+    a = np.linspace(0, 2 * math.pi, n, endpoint=False); b = np.linspace(0, 2 * math.pi, m, endpoint=False); A_, B_ = np.meshgrid(a, b, indexing="ij")
+    v = np.stack([(R + r * np.cos(B_)) * np.cos(A_) * sx, r * np.sin(B_) * flat, (R + r * np.cos(B_)) * np.sin(A_) * sz], -1).reshape(-1, 3)
+    i, j = np.meshgrid(np.arange(n), np.arange(m), indexing="ij"); f = np.stack([i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m], -1).reshape(-1, 4).astype(np.int32); return v, f
 def dadi(d, pale=False):
-    pal = PALE if pale else HUM[0]; sk = skinm(pal); d.limbs(M["white"], sk, M["white"], sk, scale=.88); sari(d, M["white"])
+    """an old woman in a cream saree with a red border: pallu over the head, a red-bordered sash across the chest, a flared hem"""
+    pal = PALE if pale else HUM[0]; sk = skinm(pal); cr = mat("sareec", srgb("#efe4cc"), rough=.6, sheen=.5, bump=(22, .25, "wave")); rd = mat("sareer", srgb("#b3121e"), rough=.5, sheen=.5); bl = mat("blouse", srgb("#6e0f1c"), rough=.6, sheen=.3)
+    d.limbs(bl, sk, cr, sk, scale=.88); sari(d, cr)
+    bn = d.a.data.bones
+    L = sum(bn[b].length for b in ("LowerBack", "Spine", "Spine1")); v, f = torus(2.4, .42, sx=1., sz=.74, flat=1.5)
+    rot = np.array([[math.cos(.62), -math.sin(.62), 0], [math.sin(.62), math.cos(.62), 0], [0, 0, 1]]); v = v @ rot.T; v[:, 1] += L * .62; d.attach("LowerBack", v, f, rd)      # pallu sash over one shoulder
+    for sd_ in ("Left", "Right"):
+        b = sd_ + "Leg"
+        if b in bn:
+            Lg = bn[b].length; v, f = capsule(Lg, 1.25, 1.75); d.attach(b, v, f, cr)                     # draped saree over the shin, flaring to the hem
+            v, f = capsule(.5, 1.82, 1.82); v[:, 1] += Lg - .55; d.attach(b, v, f, rd)                       # red border at the hem
+        b = sd_ + "UpLeg"
+        if b in bn: v, f = capsule(bn[b].length, 1.55, 1.35); d.attach(b, v, f, cr)
     H = d.head(pal, "maa", dict(fem=1., jaw=.88, smile=.15, W=1.05, gaunt=.45, up=.8), seed=21); hg = mat("hairg", srgb("#9a9a9e"), rough=.5, sheen=.4)
     ball(.72, hg, (0, .95, .55), parent=H.off)                                                   # grey bun
-    o = ball(1., M["white"], (0, .2, .42), (1.25, 1.12, 1.12), H.off)                          # sari pallu over the head
+    ball(1., cr, (0, .2, .42), (1.25, 1.12, 1.12), H.off)                                        # saree pallu over the head
+    v, f = torus(.86, .1, 48, 8, 1.08, .97); o = meshobj(v, f, rd, None, H.off); o.location = (0, -.56, .42)   # its red border framing the face
     for ob in H.off.children_recursive:
         if ob.type == "MESH" and ob.data.materials and ob.data.materials[0] and "hair" in ob.data.materials[0].name.lower() and ob.data.materials[0].name != "hairg": ob.data.materials[0] = hg
     return H
