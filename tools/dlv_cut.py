@@ -28,9 +28,9 @@ def rain(f, t):
         o = int(t * sp) % H; acc += img[H - o:2 * H - o].astype(np.float32) * al
     r = np.clip(acc, 0, 255).astype(np.uint8); return cv2.add(f, cv2.merge([r, (r * .95).astype(np.uint8), (r * .8).astype(np.uint8)]))
 def bloom(f):
-    hi = cv2.threshold(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 170, 255, cv2.THRESH_TOZERO)[1]; m = cv2.merge([hi] * 3)
+    hi = cv2.threshold(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 232, 255, cv2.THRESH_TOZERO)[1]; m = cv2.merge([hi] * 3)
     g = cv2.GaussianBlur(cv2.bitwise_and(f, m), (0, 0), 14); g2 = cv2.GaussianBlur(cv2.bitwise_and(f, m), (0, 0), 40)
-    return cv2.addWeighted(cv2.add(f, cv2.convertScaleAbs(g, alpha=.6)), 1, cv2.convertScaleAbs(g2, alpha=.35), 1, 0)
+    return cv2.addWeighted(cv2.add(f, cv2.convertScaleAbs(g, alpha=.4)), 1, cv2.convertScaleAbs(g2, alpha=.22), 1, 0)
 def grade(f):
     x = f.astype(np.float32) / 255; x = np.clip((x - .03) / .97, 0, 1) ** 1.12                 # crush the blacks a little
     sh = (1 - x.mean(2, keepdims=True)) ** 2; x = x * (1 - .35 * sh) + sh * .35 * x * np.array([1.25, 1.12, .7])   # teal-green in the shadows (BGR)
