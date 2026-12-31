@@ -19,7 +19,7 @@ def torus_(R, r, n=40, m=8, sx=1., sz=1.):
     a = np.linspace(0, 2 * math.pi, n, endpoint=False); bb = np.linspace(0, 2 * math.pi, m, endpoint=False); A_, B_ = np.meshgrid(a, bb, indexing="ij")
     v = np.stack([(R + r * np.cos(B_)) * np.cos(A_) * sx, r * np.sin(B_), (R + r * np.cos(B_)) * np.sin(A_) * sz], -1).reshape(-1, 3)
     i, j = np.meshgrid(np.arange(n), np.arange(m), indexing="ij"); f = np.stack([i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m], -1).reshape(-1, 4).astype(np.int32); return v, f
-def hoodmesh(scale=1., peak=.22, flare=.75):
+def hoodmesh(scale=1., peak=.07, flare=.75):
     """a raincoat hood around the head (head-local: x right, -y forward, z up): open in front, peaked at the top, falling to the shoulders"""
     nt, nf = 64, 128; th = np.linspace(-1.25, 1.52, nt); ph = np.linspace(-math.pi, math.pi, nf, endpoint=False)
     EA, EB, EC = .64, .86, -.14                                                                  # the face opening, an ellipse in (angle from front, elevation)
@@ -27,7 +27,7 @@ def hoodmesh(scale=1., peak=.22, flare=.75):
         r = 1. + (flare * (-.35 - t) if t < -.35 else 0.)
         x, y, z = math.cos(t) * math.cos(p) * 1.3 * r, math.cos(t) * math.sin(p) * 1.22 * r, math.sin(t) * 1.28
         df = (p + math.pi / 2 + math.pi) % (2 * math.pi) - math.pi
-        z += peak * math.exp(-(df / .55) ** 2) * max(0., math.sin(t)) ** 4 + .12 * max(0., math.sin(t)) ** 6
+        z += peak * math.exp(-(df / .55) ** 2) * max(0., math.sin(t)) ** 4 + .03 * max(0., math.sin(t)) ** 6
         y -= .18 * math.exp(-(df / .6) ** 2) * max(0., math.sin(t)) ** 3
         return (x * scale, (y + .28) * scale, (z + .38) * scale)
     P = np.zeros((nt, nf, 3)); inside = np.zeros((nt, nf), bool)
@@ -65,7 +65,7 @@ def rider(d):
     nt_ = H.skin.node_tree; N_ = nt_.nodes; bs_ = N_["Principled BSDF"]
     if bs_.inputs["Base Color"].links:
         src = bs_.inputs["Base Color"].links[0].from_socket
-        wm_ = N_.new("ShaderNodeMixRGB"); wm_.inputs["Fac"].default_value = .5; wm_.inputs["Color2"].default_value = (.62, .64, .6, 1); nt_.links.new(src, wm_.inputs["Color1"])
+        wm_ = N_.new("ShaderNodeMixRGB"); wm_.inputs["Fac"].default_value = .55; wm_.inputs["Color2"].default_value = (.34, .35, .32, 1); nt_.links.new(src, wm_.inputs["Color1"])
         vo = N_.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 5.5
         cr_ = N_.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = .0; cr_.color_ramp.elements[0].color = (.05, .05, .05, 1); cr_.color_ramp.elements[1].position = .025
         nt_.links.new(vo.outputs["Distance"], cr_.inputs["Fac"])
@@ -75,11 +75,11 @@ def rider(d):
         if ob_ is not None: ob_.hide_render = True
     sock = bpy.data.materials.new("socket2"); sock.use_nodes = True; Ns, Ks = sock.node_tree.nodes, sock.node_tree.links; bs2 = Ns["Principled BSDF"]
     bs2.inputs["Base Color"].default_value = (.003, .003, .004, 1); bs2.inputs["Roughness"].default_value = 1.
-    lw = Ns.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .5; rp = Ns.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = .25; rp.color_ramp.elements[0].color = (1, 1, 1, 1)
-    rp.color_ramp.elements[1].position = .62; rp.color_ramp.elements[1].color = (0, 0, 0, 1); Ks.new(lw.outputs["Facing"], rp.inputs["Fac"]); Ks.new(rp.outputs["Color"], bs2.inputs["Alpha"])
+    lw = Ns.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .5; rp = Ns.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = .12; rp.color_ramp.elements[0].color = (1, 1, 1, 1)
+    rp.color_ramp.elements[1].position = .58; rp.color_ramp.elements[1].color = (0, 0, 0, 1); Ks.new(lw.outputs["Facing"], rp.inputs["Fac"]); Ks.new(rp.outputs["Color"], bs2.inputs["Alpha"])
     pw = mat("pupil", (0, 0, 0), emit=(1., 1., .95), estr=12.)
     for e in H.eyes:
-        L_ = e.location; ball(1., sock, (L_.x * .98, L_.y - .06, L_.z + .0), (.42, .3, .48), H.off)          # hollow socket
+        L_ = e.location; ball(1., sock, (L_.x * .95, L_.y - .06, L_.z + .0), (.33, .27, .38), H.off)          # hollow socket
         ball(.042, pw, (L_.x * 1.0, L_.y - .36, L_.z - .03), parent=H.off)                                            # tiny glowing pupil
     xs = np.linspace(-.86, .86, 37)                                                                 # the stretched skeletal grin, almost ear to ear
     for x in xs:
@@ -125,7 +125,7 @@ def flat(R):
                 if rng.random() < .45: box((x0 + .3 + gx * .85, y - .05, -9 + gz * 2), (x0 + .7 + gx * .85, y, -8.3 + gz * 2), lw)
     # ceiling tube light over the door
     box((-3, 1.2, 10.7), (3, 1.8, 10.95), mat("tube", (0, 0, 0), emit=(.9, 1., 1.), estr=3.)); R["tube"] = light("AREA", (0, 1.5, 10.5), 260, (.55, 1., .85), 3., (0, 1.5, 0))
-    R["face"] = light("SPOT", (1.2, -4.5, 9.5), 2600, (.8, .95, 1.), .25, (0, 2.6, 6.2), spot=math.radians(24))
+    R["face"] = light("SPOT", (2.8, -3.5, 10.5), 850, (.8, .95, 1.), .25, (0, 2.6, 6.0), spot=math.radians(22))
     R["city"] = light("AREA", (0, 8, 6), 260, (.3, .75, .8), 6., (0, 0, 4)); R["rim"] = light("SPOT", (3.5, 7.5, 9.5), 2600, (.45, .8, 1.), .3, (0, 2.6, 6.5), spot=math.radians(35))
     R["rim2"] = light("SPOT", (-3.5, 7.5, 9.5), 1800, (.45, .8, 1.), .3, (0, 2.6, 6.5), spot=math.radians(35)); R["warm"] = light("AREA", (0, -4, 6), 120, (.55, .85, .8), 4., (0, 4, 5))
     # your living room behind you (for the look back)
