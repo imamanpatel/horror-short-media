@@ -65,6 +65,12 @@ REEL["ny2"] = dict(gain=(1.18, 4), hook="12 बजे दादी ने दर
         ("n8", 11.2, 12.9, ()), ("n9", 12.9, 14.8, ()), ("n10", 14.8, 16.4, ()), ("n11", 16.4, 18.2, ()), ("n12", 18.2, 20.0, ()), ("n13", 20.0, 21.9, ("mem",)), ("n14", 21.9, 23.6, ()),
         ("n15", 23.6, 25.2, ()), ("n16", 25.2, 27.0, ()), ("n17", 27.0, 28.9, ()), ("n18", 28.9, 30.4, ()), ("n19", 30.4, 31.9, ()), ("m1", 31.9, 33.7, ("on",)), ("m2", 33.7, 35.6, ()), ("m3", 35.6, 37.3, ()),
         ("n20", 37.3, 39.5, ()), ("n21", 39.5, 41.3, ()), ("n22", 41.3, 43.1, ()), ("n23", 43.1, 44.9, ()), ("n24", 44.9, 46.5, ()))])
+if R == "ny3":                                                                                # the tight cut: cold open on the screen knock, pauses squeezed
+    _k = json.load(open("/home/claude/w6/ny3/map.json")); _f = lambda t: float(np.interp(t, [a for a, b in _k], [b for a, b in _k])); _o = REEL["ny2"]
+    _sh = [B("n20", 0, 1.0, ("o8",))] + [B(s_[0], _f(s_[1]), _f(min(s_[2], 45.9)), s_[-1]) for s_ in _o["shots"]]
+    REEL["ny3"] = dict(_o, shots=_sh, cta_at=_f(37.3), hits=[0.1] + [_f(h) for h in _o["hits"][1:]], mute=(_f(30.0), _f(31.9)), crack=(_f(39.05), 540, 900),
+        knocks=[_f(k) for k in _o["knocks"] if k < 45.9], taps=[0.12] + [_f(k) for k in _o["taps"]], fwb=[1.0 + _f(b) - 1.0 for b in _o["fwb"]],
+        vo2=(_o["vo2"][0], _f(39.5), 1.0), ev2=[(_f(a), _f(b), c) for a, b, c in _o["ev2"]])
 SP = REEL[R]; SHOTS = SP["shots"]; END = SHOTS[-1][2]; OUTRO = 4.2; T = END + OUTRO; N = int(round(T * FPS))
 IMG, DEP = {}, {}
 def img(k):
@@ -114,7 +120,7 @@ def frame(i):
     t = i / FPS; tt = min(t, END - .001); s_ = next(s for s in SHOTS if s[1] - 1e-6 <= tt < s[2] - 1e-6)
     if "frames" in SP:
         k, t0, t1, *_r, fx = s_; hk = hitk(t); r_ = np.random.default_rng(i)
-        f = bframe(k, (tt - t0) * 15)
+        f = bframe(k, (tt - t0) * 15 + sum(float(x[1:]) for x in fx if isinstance(x, str) and x[:1] == "o" and x[1:].replace(".", "").isdigit()))
         if "gain" in SP: f = cv2.convertScaleAbs(f, alpha=SP["gain"][0], beta=SP["gain"][1])
         if "mem" in fx:                                                                    # memory: warm, soft, flash in
             g = cv2.cvtColor(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); f = cv2.addWeighted(cv2.addWeighted(f, .35, g, .65, 0), .85, cv2.GaussianBlur(f, (0, 0), 6), .35, 12)
