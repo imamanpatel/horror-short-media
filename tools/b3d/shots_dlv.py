@@ -39,7 +39,7 @@ def rider(d):
         k = 1 - (x / .58) ** 2; z = -.36 - .2 * k + .06 * k
         ball(1., M["white"], (x, -.9 + .25 * (x / .55) ** 2, z), (.045, .11, .055), H.off)
     v, f = SW.sph(); bb = mat("bagp", srgb("#9a6a35"), rough=.85)
-    vv = v * (1.5, 1.1, 1.3); vv[:, 1] += 1.5; d.attach("RightHand", vv, f, bb)                  # the food bag
+    vb = np.sign(v) * np.abs(v) ** .25; vv = vb * (1.3, 1.0, 1.1); vv[:, 1] += 1.4; d.attach("RightHand", vv, f, bb)                  # the food bag
     return H
 def P(kind):
     if kind == "rider": return rider
@@ -87,22 +87,38 @@ def arm(R, at, to, sleeve="#6a7a48"):
     o = meshobj(v, f, mat("sleeve", srgb(sleeve), rough=.8), None); d = (b - a) / L_
     o.location = a; o.rotation_mode = "QUATERNION"; from mathutils import Vector; o.rotation_quaternion = Vector((0, 1, 0)).rotation_difference(Vector(d))
     ball(.42, SW.skinm(SW.HUM[1]), tuple(b + d * .4), (1, 1.2, .8))
+# ------------------------------------------------------------------ posing an arm toward a point (after the mocap pose is applied)
+from mathutils import Vector
+def reach(d, side, target, bend=0.):
+    arm = d.a; inv = arm.matrix_world.inverted(); tl = inv @ Vector(target); bpy.context.view_layer.update()
+    for i, b in enumerate((side + "Arm", side + "ForeArm", side + "Hand")):
+        if b not in arm.pose.bones: continue
+        pb = arm.pose.bones[b]; h = pb.head.copy(); dv = (tl - h)
+        if dv.length < 1e-4: continue
+        dv.normalize()
+        if bend and i == 0: dv = (dv + Vector((0, 0, -bend))).normalized()
+        m = dv.to_track_quat("Y", "Z").to_matrix().to_4x4(); m.translation = h; pb.matrix = m; bpy.context.view_layer.update()
+def headw(d): return headpt(d)
 # ------------------------------------------------------------------ shots
 RD = dict(kind="rider", clip="stand", at=(0, 2.6), face=0., mood="grin", glow=False)
+def holdbag(R, C, t, u):
+    if "rider" in C: d = C["rider"]; m = headpt(d); reach(d, "Right", (m[0] + .3, m[1] - 3.6, m[2] - 1.4), .1)
 def still(at, look, lens, amp=.012): return FX(at, at, look, look, lens, amp=amp)
 SH = []
 def add(n, t0, t1, cam, cast, **k): SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
-add("d1", 0, 2.0, onhead("rider", (6.2, 5.6), 0, -.9, 40, 2.4), {"rider": dict(RD)})                                          # "मैडम… आपका ऑर्डर"
+add("d1", 0, 2.0, onhead("rider", (6.2, 5.6), 0, -.9, 40, 2.4), {"rider": dict(RD)}, anim=holdbag)                                          # "मैडम… आपका ऑर्डर"
 add("d2", 2.0, 3.6, onhead("rider", (5.6, 5.0), .2, .1, 50, 1.6), {"rider": dict(RD, hy=lambda u: .25 * math.sin(u * 3), hp=.1)})
 add("d3", 3.6, 5.2, onhead("rider", (4.6, 4.2), -.2, .1, 52, 1.6), {"rider": dict(RD, hr=.25)})
 add("d4", 5.2, 7.0, onhead("rider", (4.4, 3.8), .3, .1, 50, 1.6), {"rider": dict(RD, hy=lambda u: -.5 * SS(0, .6, u), lean=(.35, 0))})        # "घर में… और कोई है?"
 add("d5", 7.0, 8.6, FX((0, -2.5, 5.8), (0, -2.5, 5.8), (-4, -16, 3.8), (1, -16, 4.2), 32), {}, props=lambda R: (R["lamp"].data.__setattr__("energy", 3500), light("AREA", (0, -9, 11.5), 1400, (1., .8, .6), 6., (0, -9, 0))))                                                   # you look back: empty room
-add("d6", 8.6, 10.2, onhead("rider", (5.8, 5.2), .3, -.9, 40, 2.4), {"rider": dict(RD, hr=-.15)})                               # "आपकी रात अच्छी गुज़रे"
-add("d7", 10.2, 12.0, onhead("rider", (5.0, 3.0), -.4, .05, 42, 1.6), {"rider": dict(RD, lean=lambda u: (.4 * SS(0, .7, u), 0), hy=-.15)})                                                                              # he pushes in, your hand on the door
+add("d6", 8.6, 10.2, onhead("rider", (5.8, 5.2), .3, -.9, 40, 2.4), {"rider": dict(RD, hr=-.15)}, anim=holdbag)                               # "आपकी रात अच्छी गुज़रे"
+def gap(R, C, t, u):
+    R["door"].rotation_euler = (0, 0, -.72 + .06 * SS(0, 1, u)); d = C["rider"]; reach(d, "Left", (1.35, -2.4, 6.7 - .15 * u))
+add("d7", 10.2, 12.0, FX((3.6, -6.0, 7.3), (3.3, -5.2, 7.2), (1.6, .6, 6.9), (1.6, .6, 6.9), 40), {"rider": dict(RD, at=(1.8, .4), face=.25, lean=(.22, 0), hy=.2)}, anim=gap)   # he grips the door through the gap
 add("d8", 12.0, 13.6, onhead("rider", (2.6, 2.1), 0, .05, 55, 1.4), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})                           # "ठीक है?"
 add("d9", 13.6, 17.0, onhead("rider", (3.4, 2.6), 0, .05, 50, 1.4), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})               # the choice + countdown
 add("d10", 17.0, 18.6, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {},
     props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0)))                                                                             # your hand on the lock
-add("d11", 18.6, 20.6, onhead("rider", (6.6, 6.2), 0, -.9, 40, 2.4), {"rider": dict(RD)})                                       # "दो सौ रुपये हुए" -> loops to d1
+add("d11", 18.6, 20.6, onhead("rider", (6.6, 6.2), 0, -.9, 40, 2.4), {"rider": dict(RD)}, anim=holdbag)                                       # "दो सौ रुपये हुए" -> loops to d1
 import shots as _sh
 _sh.SHOTS[:] = SH
