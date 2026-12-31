@@ -1,0 +1,108 @@
+"""Hindi remake of offair.exe's "delivery at the door" POV reel: you open the door, a grinning delivery guy in a yellow raincoat.
+REEL=dlv SHOTMOD=shots_dlv python3 render3d.py <frames> [shots]"""
+import os, math, numpy as np
+os.environ.setdefault("REEL", "dlv")
+from shots_w6 import *
+import shots_w6 as SW
+from dance import capsule
+from shots_w6 import M, PALE, mk, FX, onhead, headpt, SS
+from shots import light, box, mat, srgb, empty, meshobj, nz, mix
+import bpy
+# ------------------------------------------------------------------ the delivery guy
+_P0 = SW.P
+YEL = None
+def plaid():
+    m = bpy.data.materials.new("plaid"); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; b = N["Principled BSDF"]
+    c = N.new("ShaderNodeTexChecker"); c.inputs["Scale"].default_value = 44; c.inputs["Color1"].default_value = (*srgb("#e8b41c"), 1); c.inputs["Color2"].default_value = (*srgb("#cf9a14"), 1)
+    K.new(c.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .6; return m
+def torus_(R, r, n=40, m=8, sx=1., sz=1.):
+    a = np.linspace(0, 2 * math.pi, n, endpoint=False); bb = np.linspace(0, 2 * math.pi, m, endpoint=False); A_, B_ = np.meshgrid(a, bb, indexing="ij")
+    v = np.stack([(R + r * np.cos(B_)) * np.cos(A_) * sx, r * np.sin(B_), (R + r * np.cos(B_)) * np.sin(A_) * sz], -1).reshape(-1, 3)
+    i, j = np.meshgrid(np.arange(n), np.arange(m), indexing="ij"); f = np.stack([i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m], -1).reshape(-1, 4).astype(np.int32); return v, f
+def rider(d):
+    ym = plaid(); dk = mat("hoodin", srgb("#0c0c10"), rough=.9)
+    sk = SW.skinm(PALE); d.limbs(ym, sk, mat("rpant", srgb("#2a2a30"), rough=.8), M["shoe"], scale=1.25); d.torso(ym, w=2.9)
+    bn = d.a.data.bones
+    for sd_ in ("Left", "Right"):                                                                 # long raincoat over the thighs
+        b = sd_ + "UpLeg"
+        if b in bn: v, f = capsule(bn[b].length * .95, 1.75, 1.55); d.attach(b, v, f, ym)
+    H = d.head(PALE, "boy", dict(jaw=1.0, W=1.08, gaunt=.6, smile=1.), seed=77, black=True)
+    ball(1., ym, (0, .48, .45), (1.34, 1.2, 1.24), H.off)                                       # hood over the head
+    ball(1., dk, (0, .34, .4), (1.22, 1.1, 1.14), H.off)                                        # dark inside the hood
+    v, f = torus_(.9, .13, 48, 8, 1.08, 1.0); o = meshobj(v, f, ym, None, H.off); o.location = (0, -.6, .38)   # hood rim around the face
+    v, f = torus_(.8, .1, 48, 8, 1.08, 1.0); o = meshobj(v, f, dk, None, H.off); o.location = (0, -.66, .38)   # shadow inside the rim
+    xs = np.linspace(-.55, .55, 23)                                                               # the stretched grin
+    for x in xs:
+        k = 1 - (x / .58) ** 2; z = -.36 - .2 * k; th = .05 + .11 * k
+        ball(1., M["black"], (x, -.86 + .25 * (x / .55) ** 2, z), (.06, .13, th), H.off)
+    for x in np.linspace(-.42, .42, 9):
+        k = 1 - (x / .58) ** 2; z = -.36 - .2 * k + .06 * k
+        ball(1., M["white"], (x, -.9 + .25 * (x / .55) ** 2, z), (.045, .11, .055), H.off)
+    v, f = SW.sph(); bb = mat("bagp", srgb("#9a6a35"), rough=.85)
+    vv = v * (1.5, 1.1, 1.3); vv[:, 1] += 1.5; d.attach("RightHand", vv, f, bb)                  # the food bag
+    return H
+def P(kind):
+    if kind == "rider": return rider
+    return _P0(kind)
+SW.P = P
+SW.KS["rider"] = .27
+# ------------------------------------------------------------------ set: your doorway at night, corridor with a big window on the city
+def flat(R):
+    SW.sky(R, (.01, .02, .05)); wm = mat("corrw", srgb("#2c3f4a"), rough=.85, noise=.2); fl = mat("corrf", srgb("#3c6470"), rough=.5); inw = mat("inwall", srgb("#5a3d2a"), rough=.8, noise=.2)
+    # the apartment wall with the door opening (y = 0), you stand inside
+    box((-12, -.4, 0), (-2.4, 0, 12), inw); box((2.4, -.4, 0), (12, 0, 12), inw); box((-2.4, -.4, 10.6), (2.4, 0, 12), inw)
+    for x in (-2.6, 2.4): box((x, -.5, 0), (x + .2, .1, 10.8), M["wood"])
+    hg = empty((-2.4, -.2, 0)); R["door"] = hg; dw = mat("doorw", srgb("#3a2414"), rough=.6, noise=.2)
+    box((0, -.15, .05), (4.75, .15, 10.5), dw, .04, hg); ball(.2, M["gold"], (4.3, .3, 4.2), parent=hg); hg.rotation_euler = (0, 0, -1.2)
+    # corridor outside
+    box((-12, 0, -.3), (12, 9, 0), fl); box((-12, 0, 11), (12, 9, 11.4), wm); box((-12.4, 0, 0), (-12, 9, 11), wm); box((12, 0, 0), (12.4, 9, 11), wm)
+    box((-12, 8.6, 0), (-4.5, 9, 11), wm); box((4.5, 8.6, 0), (12, 9, 11), wm); box((-4.5, 8.6, 0), (4.5, 9, 2.8), wm); box((-4.5, 8.6, 9.6), (4.5, 9, 11), wm)
+    for x in (-4.5, 0, 4.5): box((x - .12, 8.5, 2.8), (x + .12, 8.7, 9.6), M["black"])
+    box((-4.5, 8.5, 6.1), (4.5, 8.7, 6.3), M["black"]); box((-4.6, 8.3, 2.6), (4.6, 8.9, 2.85), M["black"])
+    # the city: dark towers full of lit windows
+    rng = np.random.default_rng(3); tw = mat("tower", srgb("#0b1018"), rough=.9); lw = mat("litw", (0, 0, 0), emit=(1., .75, .35), estr=4.)
+    for i in range(9):
+        x0 = -16 + i * 4.2 + rng.uniform(-.5, .5); h = rng.uniform(10, 26); y = 30 + rng.uniform(0, 10); box((x0, y, -10), (x0 + 3.6, y + 3, h), tw)
+        for gx in range(4):
+            for gz in range(int(h + 10) // 2):
+                if rng.random() < .45: box((x0 + .3 + gx * .85, y - .05, -9 + gz * 2), (x0 + .7 + gx * .85, y, -8.3 + gz * 2), lw)
+    # ceiling tube light over the door
+    box((-3, 1.2, 10.7), (3, 1.8, 10.95), mat("tube", (0, 0, 0), emit=(.9, 1., 1.), estr=3.)); R["tube"] = light("AREA", (0, 1.5, 10.5), 900, (.85, .95, 1.), 3., (0, 1.5, 0))
+    R["city"] = light("AREA", (0, 8, 6), 500, (.4, .55, 1.), 6., (0, 0, 4)); R["warm"] = light("AREA", (0, -4, 6), 300, (1., .75, .5), 4., (0, 4, 5))
+    # your living room behind you (for the look back)
+    lm = mat("lroom", srgb("#6a4a30"), rough=.8, noise=.3); box((-10, -16, -.3), (10, -.4, 0), M["floor"]); box((-10, -16.4, 0), (10, -16, 12), lm); box((-10.4, -16, 0), (-10, -.4, 12), lm); box((10, -16, 0), (10.4, -.4, 12), lm); box((-10, -16, 12), (10, -.4, 12.3), M["wallo"])
+    so = mat("sofa", srgb("#26262a"), rough=.7); box((-7, -15, 0), (0, -12.5, 2.6), so, .3); box((-7, -15.8, 2.6), (0, -15, 5.4), so, .3); ball(.9, mat("cushr", srgb("#c04a20"), rough=.8), (-1.5, -14.4, 3.2), (1, .6, .8))
+    box((-6, -11, 0), (-1, -8.5, 1.8), M["wood"]); box((-8, -16.05, 5), (-2, -16, 9), M["wood"]); box((-7.6, -16.1, 5.4), (-2.4, -16.05, 8.6), mat("art", srgb("#2d5a7a"), emit=(.25, .3, .4), estr=.3))
+    ball(1.1, mat("sunart", srgb("#d04020"), emit=(.8, .2, .1), estr=.8), (-5, -16.15, 6.8), (1, .1, 1))
+    box((2, -15.5, 0), (2.3, -15.2, 6.5), M["black"]); ball(1., mat("shade", (0, 0, 0), emit=(1., .8, .5), estr=2.5), (2.15, -15.35, 7.2), (.9, .9, 1.1)); R["lamp"] = light("POINT", (2.15, -14.6, 7.0), 700, (1., .7, .4), .5)
+    box((5, -15.5, 0), (8, -12.5, 2.0), M["wood"])                                                  # shoe rack
+    # the lock close-up: the inside of the door, somewhere else in the world
+    box((-30.5, -.2, 0), (-25.5, .2, 9), dw);
+    for z in (4.0, 5.2): ball(.45, mat("lockb", srgb("#d8c8a8"), rough=.3, metal=.3), (-26.5, -.35, z), (1, .3, 1)); box((-26.95, -.5, z - .06), (-26.05, -.4, z + .06), M["black"])
+    R["lockl"] = light("AREA", (-27, -5, 6), 500, (1., .8, .6), 4., (-27, 0, 4.5))
+SW.SETS["dlv"] = flat
+def arm(R, at, to, sleeve="#6a7a48"):
+    """your own arm in front of the camera"""
+    a, b = np.array(at, float), np.array(to, float); L_ = np.linalg.norm(b - a); v, f = capsule(L_, .55, .5, 18, 8)
+    o = meshobj(v, f, mat("sleeve", srgb(sleeve), rough=.8), None); d = (b - a) / L_
+    o.location = a; o.rotation_mode = "QUATERNION"; from mathutils import Vector; o.rotation_quaternion = Vector((0, 1, 0)).rotation_difference(Vector(d))
+    ball(.42, SW.skinm(SW.HUM[1]), tuple(b + d * .4), (1, 1.2, .8))
+# ------------------------------------------------------------------ shots
+RD = dict(kind="rider", clip="stand", at=(0, 2.6), face=0., mood="grin", glow=False)
+def still(at, look, lens, amp=.012): return FX(at, at, look, look, lens, amp=amp)
+SH = []
+def add(n, t0, t1, cam, cast, **k): SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
+add("d1", 0, 2.0, onhead("rider", (6.2, 5.6), 0, -.9, 40, 2.4), {"rider": dict(RD)})                                          # "मैडम… आपका ऑर्डर"
+add("d2", 2.0, 3.6, onhead("rider", (5.6, 5.0), .2, .1, 50, 1.6), {"rider": dict(RD, hy=lambda u: .25 * math.sin(u * 3), hp=.1)})
+add("d3", 3.6, 5.2, onhead("rider", (4.6, 4.2), -.2, .1, 52, 1.6), {"rider": dict(RD, hr=.25)})
+add("d4", 5.2, 7.0, onhead("rider", (4.4, 3.8), .3, .1, 50, 1.6), {"rider": dict(RD, hy=lambda u: -.5 * SS(0, .6, u), lean=(.35, 0))})        # "घर में… और कोई है?"
+add("d5", 7.0, 8.6, FX((0, -2.5, 5.8), (0, -2.5, 5.8), (-4, -16, 3.8), (1, -16, 4.2), 32), {}, props=lambda R: (R["lamp"].data.__setattr__("energy", 3500), light("AREA", (0, -9, 11.5), 1400, (1., .8, .6), 6., (0, -9, 0))))                                                   # you look back: empty room
+add("d6", 8.6, 10.2, onhead("rider", (5.8, 5.2), .3, -.9, 40, 2.4), {"rider": dict(RD, hr=-.15)})                               # "आपकी रात अच्छी गुज़रे"
+add("d7", 10.2, 12.0, onhead("rider", (5.0, 3.0), -.4, .05, 42, 1.6), {"rider": dict(RD, lean=lambda u: (.4 * SS(0, .7, u), 0), hy=-.15)})                                                                              # he pushes in, your hand on the door
+add("d8", 12.0, 13.6, onhead("rider", (2.6, 2.1), 0, .05, 55, 1.4), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})                           # "ठीक है?"
+add("d9", 13.6, 17.0, onhead("rider", (3.4, 2.6), 0, .05, 50, 1.4), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})               # the choice + countdown
+add("d10", 17.0, 18.6, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {},
+    props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0)))                                                                             # your hand on the lock
+add("d11", 18.6, 20.6, onhead("rider", (6.6, 6.2), 0, -.9, 40, 2.4), {"rider": dict(RD)})                                       # "दो सौ रुपये हुए" -> loops to d1
+import shots as _sh
+_sh.SHOTS[:] = SH
