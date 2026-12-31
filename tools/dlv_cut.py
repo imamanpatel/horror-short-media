@@ -15,11 +15,29 @@ def frm(name, x):
     rd = lambda j: cv2.resize(cv2.imread(f"{d}/{fs[j]}"), (W, H), interpolation=cv2.INTER_CUBIC)
     a = rd(i); return a if k < .05 or i + 1 >= len(fs) else cv2.addWeighted(a, 1 - k, rd(i + 1), k, 0)
 Y, X = np.mgrid[0:H, 0:W]; VIG = (np.clip(1.15 - .55 * (((X - W / 2) / (W / 2)) ** 2 + ((Y - H / 2) / (H / 2)) ** 2), .5, 1) * 255).astype(np.uint8); VIG = cv2.merge([VIG] * 3)
+RAIN = []                                                                                     # three layers of rain streaks, scrolled down at different speeds
+rr = np.random.default_rng(11)
+for lay, (nn, ln_, th_, al) in enumerate(((260, 46, 1, .22), (140, 80, 2, .28), (40, 150, 3, .35))):
+    img = np.zeros((H * 2, W), np.uint8)
+    for _ in range(nn * 2):
+        x, y = rr.integers(0, W), rr.integers(0, H * 2); cv2.line(img, (int(x), int(y)), (int(x - ln_ * .12), int(y + ln_)), 255, th_, cv2.LINE_AA)
+    RAIN.append((cv2.GaussianBlur(img, (0, 0), .8 + lay * .4), al, (900, 1500, 2300)[lay]))
+def rain(f, t):
+    acc = np.zeros((H, W), np.float32)
+    for img, al, sp in RAIN:
+        o = int(t * sp) % H; acc += img[H - o:2 * H - o].astype(np.float32) * al
+    r = np.clip(acc, 0, 255).astype(np.uint8); return cv2.add(f, cv2.merge([r, (r * .95).astype(np.uint8), (r * .8).astype(np.uint8)]))
+def grade(f):
+    x = f.astype(np.float32) / 255; x = np.clip((x - .03) / .97, 0, 1) ** 1.12                 # crush the blacks a little
+    sh = (1 - x.mean(2, keepdims=True)) ** 2; x = x * (1 - .35 * sh) + sh * .35 * x * np.array([1.25, 1.12, .7])   # teal-green in the shadows (BGR)
+    return (np.clip(x, 0, 1) * 255).astype(np.uint8)
 tmp = OUT + ".v.mp4"
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
 for i in range(N):
     t = i / FPS; k, t0, t1 = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1])
-    f = frm(k, (t - t0) * 15); f = cv2.convertScaleAbs(f, alpha=1.12, beta=2); f = cv2.multiply(f, VIG, scale=1 / 255)
+    f = frm(k, (t - t0) * 15); f = grade(f)
+    if k not in ("d5", "d10"): f = rain(f, t)                                                    # rain outside, not inside the flat
+    f = cv2.multiply(f, VIG, scale=1 / 255)
     if CH0 <= t < CH1: f = cv2.addWeighted(f, .78, np.zeros_like(f), .22, 0)
     p.stdin.write(f.tobytes())
 p.stdin.close(); p.wait()
@@ -44,6 +62,7 @@ def bp(x, lo, hi):
     X_ = np.fft.rfft(x); fq = np.fft.rfftfreq(len(x), 1 / SR); X_[(fq < lo) | (fq > hi)] = 0; return np.fft.irfft(X_, len(x))
 a += .05 * np.sin(2 * np.pi * 50 * tt) + .03 * np.sin(2 * np.pi * 100 * tt) + .05 * bp(rng.normal(0, 1, n), 80, 600)
 a += .06 * bp(rng.normal(0, 1, n), 300, 2500) * (.6 + .4 * np.sin(2 * np.pi * .07 * tt))
+a += .12 * bp(rng.normal(0, 1, n), 1200, 9000) * (.8 + .2 * np.sin(2 * np.pi * .13 * tt))      # heavy rain
 def put(x, at):
     i = int(at * SR); j = min(n, i + len(x)); a[i:j] += x[:j - i]
 u = np.arange(int(2.5 * SR)) / SR

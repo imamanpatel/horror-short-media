@@ -45,13 +45,13 @@ def hoodmesh(scale=1., peak=.22, flare=.75):
             fs.append(q)
     return v, np.array(fs, np.int32)
 def rider(d):
-    ym = plaid(); dk = mat("hoodin", srgb("#0c0c10"), rough=.9)
+    ym = mat("rainc2", srgb("#9a8430"), rough=.5, sheen=.2, noise=.55, bump=(9, .5, "noise")); dk = mat("hoodin", srgb("#07080a"), rough=.95)
     sk = SW.skinm(PALE); d.limbs(ym, sk, mat("rpant", srgb("#2a2a30"), rough=.8), M["shoe"], scale=1.25); d.torso(ym, w=2.9)
     bn = d.a.data.bones
     for sd_ in ("Left", "Right"):                                                                 # long raincoat over the thighs
         b = sd_ + "UpLeg"
         if b in bn: v, f = capsule(bn[b].length * .95, 1.75, 1.55); d.attach(b, v, f, ym)
-    H = d.head(PALE, "boy", dict(jaw=1.0, W=1.08, gaunt=.6, smile=1.), seed=77, black=True)
+    H = d.head(PALE, None, dict(jaw=1.0, W=1.08, gaunt=.6, smile=1.), seed=77, black=True)
     bs = H.hairm.node_tree.nodes["Principled BSDF"].inputs; bs["Base Color"].default_value = (.006, .006, .008, 1); bs["Roughness"].default_value = .7
     for kk in ("Specular IOR Level", "Coat Weight", "Sheen Weight"):
         if kk in bs: bs[kk].default_value = .1 if kk.startswith("Spec") else 0.
@@ -61,13 +61,36 @@ def rider(d):
         v, f = capsule(1.0, .12, .12, 8, 6); v = v[:, [1, 0, 2]]; v[:, 0] += sx * 1.0 - .5; v[:, 1] += Lt * .3; v[:, 2] += 2.05; d.attach("LowerBack", v, f, zp)
     v, f = hoodmesh(1.0); meshobj(v, f, ym, None, H.off, False)                                   # the hood
     v, f = hoodmesh(.95); o = meshobj(v, f, dk, None, H.off, False); o.location = (0, .04, 0)       # its dark lining
-    xs = np.linspace(-.55, .55, 23)                                                               # the stretched grin
+    nt_ = H.skin.node_tree; N_ = nt_.nodes; bs_ = N_["Principled BSDF"]
+    if bs_.inputs["Base Color"].links:
+        src = bs_.inputs["Base Color"].links[0].from_socket
+        wm_ = N_.new("ShaderNodeMixRGB"); wm_.inputs["Fac"].default_value = .62; wm_.inputs["Color2"].default_value = (.86, .87, .84, 1); nt_.links.new(src, wm_.inputs["Color1"])
+        vo = N_.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 5.5
+        cr_ = N_.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = .0; cr_.color_ramp.elements[0].color = (.05, .05, .05, 1); cr_.color_ramp.elements[1].position = .025
+        nt_.links.new(vo.outputs["Distance"], cr_.inputs["Fac"])
+        mu = N_.new("ShaderNodeMixRGB"); mu.blend_type = "MULTIPLY"; mu.inputs["Fac"].default_value = .85; nt_.links.new(wm_.outputs["Color"], mu.inputs["Color1"]); nt_.links.new(cr_.outputs["Color"], mu.inputs["Color2"])
+        nt_.links.new(mu.outputs["Color"], bs_.inputs["Base Color"])
+    for ob_ in (getattr(H, "browo", None), getattr(H, "lash", None)):
+        if ob_ is not None: ob_.hide_render = True
+    sock = mat("socket", srgb("#020203"), rough=1.)
+    pw = mat("pupil", (0, 0, 0), emit=(1., 1., .95), estr=12.)
+    for e in H.eyes:
+        L_ = e.location; ball(1., sock, (L_.x * 1.04, L_.y - .08, L_.z + .02), (.34, .26, .40), H.off)          # hollow socket
+        ball(.042, pw, (L_.x * 1.0, L_.y - .36, L_.z - .03), parent=H.off)                                            # tiny glowing pupil
+    xs = np.linspace(-.7, .7, 31)                                                                   # the wide skeletal grin
     for x in xs:
-        k = 1 - (x / .58) ** 2; z = -.36 - .2 * k; th = .05 + .11 * k
-        ball(1., M["black"], (x, -.86 + .25 * (x / .55) ** 2, z), (.06, .13, th), H.off)
-    for x in np.linspace(-.42, .42, 9):
-        k = 1 - (x / .58) ** 2; z = -.36 - .2 * k + .06 * k
-        ball(1., M["white"], (x, -.9 + .25 * (x / .55) ** 2, z), (.045, .11, .055), H.off)
+        k = 1 - (x / .72) ** 2; z = -.40 - .17 * k + .10 * (x / .7) ** 4; th = .035 + .075 * k
+        ball(1., M["black"], (x, -.86 + .34 * (x / .7) ** 2, z), (.05, .14, th), H.off)
+    for x in np.linspace(-.52, .52, 12):
+        k = 1 - (x / .72) ** 2; z = -.40 - .17 * k + .10 * (x / .7) ** 4 + .012
+        ball(1., mat("tooth", srgb("#e8e2c8"), rough=.4), (x, -.9 + .34 * (x / .7) ** 2, z), (.034, .1, .045 + .02 * k), H.off)
+    fm = SW.skinm(PALE)
+    for sd_ in ("Left", "Right"):                                                                    # long thin fingers
+        hb_ = sd_ + "Hand"
+        if hb_ in bn:
+            Lh = bn[hb_].length
+            for k_, ox in enumerate((-.24, -.08, .08, .24)):
+                v, f = capsule(1.15 - .12 * abs(k_ - 1.5), .085, .055, 10, 6); v[:, 1] += Lh * .7; v[:, 0] += ox; d.attach(hb_, v, f, fm)
     v, f = SW.sph(); bb = mat("bagp", srgb("#9a6a35"), rough=.85)
     vb = np.sign(v) * np.abs(v) ** .25; vv = vb * (1.3, 1.0, 1.1); vv[:, 1] += 1.4; d.attach("RightHand", vv, f, bb)                  # the food bag
     return H
@@ -97,9 +120,9 @@ def flat(R):
             for gz in range(int(h + 10) // 2):
                 if rng.random() < .45: box((x0 + .3 + gx * .85, y - .05, -9 + gz * 2), (x0 + .7 + gx * .85, y, -8.3 + gz * 2), lw)
     # ceiling tube light over the door
-    box((-3, 1.2, 10.7), (3, 1.8, 10.95), mat("tube", (0, 0, 0), emit=(.9, 1., 1.), estr=3.)); R["tube"] = light("AREA", (0, 1.5, 10.5), 900, (.85, .95, 1.), 3., (0, 1.5, 0))
-    R["city"] = light("AREA", (0, 8, 6), 500, (.4, .55, 1.), 6., (0, 0, 4)); R["rim"] = light("SPOT", (3.5, 7.5, 9.5), 2600, (.45, .8, 1.), .3, (0, 2.6, 6.5), spot=math.radians(35))
-    R["rim2"] = light("SPOT", (-3.5, 7.5, 9.5), 1800, (.45, .8, 1.), .3, (0, 2.6, 6.5), spot=math.radians(35)); R["warm"] = light("AREA", (0, -4, 6), 300, (1., .75, .5), 4., (0, 4, 5))
+    box((-3, 1.2, 10.7), (3, 1.8, 10.95), mat("tube", (0, 0, 0), emit=(.9, 1., 1.), estr=3.)); R["tube"] = light("AREA", (0, 1.5, 10.5), 700, (.55, 1., .85), 3., (0, 1.5, 0))
+    R["city"] = light("AREA", (0, 8, 6), 600, (.3, .75, .8), 6., (0, 0, 4)); R["rim"] = light("SPOT", (3.5, 7.5, 9.5), 2600, (.45, .8, 1.), .3, (0, 2.6, 6.5), spot=math.radians(35))
+    R["rim2"] = light("SPOT", (-3.5, 7.5, 9.5), 1800, (.45, .8, 1.), .3, (0, 2.6, 6.5), spot=math.radians(35)); R["warm"] = light("AREA", (0, -4, 6), 380, (.55, .85, .8), 4., (0, 4, 5))
     # your living room behind you (for the look back)
     lm = mat("lroom", srgb("#6a4a30"), rough=.8, noise=.3); box((-10, -16, -.3), (10, -.4, 0), M["floor"]); box((-10, -16.4, 0), (10, -16, 12), lm); box((-10.4, -16, 0), (-10, -.4, 12), lm); box((10, -16, 0), (10.4, -.4, 12), lm); box((-10, -16, 12), (10, -.4, 12.3), M["wallo"])
     so = mat("sofa", srgb("#26262a"), rough=.7); box((-7, -15, 0), (0, -12.5, 2.6), so, .3); box((-7, -15.8, 2.6), (0, -15, 5.4), so, .3); ball(.9, mat("cushr", srgb("#c04a20"), rough=.8), (-1.5, -14.4, 3.2), (1, .6, .8))
