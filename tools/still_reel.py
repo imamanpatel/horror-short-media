@@ -42,6 +42,14 @@ REEL["r3b"] = dict(REEL["r3"], frames="/home/claude/b3d/w6r3b", shots=[B(n, a, b
     ("c8", 11.6, 13.5), ("c9", 13.5, 15.2), ("c10", 15.2, 17.8), ("c11", 17.8, 19.9), ("c12", 19.9, 21.8), ("c13", 21.8, 24.6))])
 REEL["r4b"] = dict(REEL["r4"], frames="/home/claude/b3d/w6r4b", rain=.5, lightning=[10.8, 11.15], hits=[0.05, 10.8, 15.2], shots=[B(n, a, b) for n, a, b in (("d1", 0, 1.6), ("d2", 1.6, 3.6), ("d3", 3.6, 4.9), ("d4", 4.9, 6.3), ("d5", 6.3, 7.4),
     ("d6", 7.4, 9.3), ("d6b", 9.3, 10.6), ("d7", 10.6, 12.3), ("d8", 12.3, 13.6), ("d8b", 13.6, 14.8), ("d9", 14.8, 16.4), ("d10", 16.4, 18.0), ("d11", 18.0, 19.4), ("d12", 19.4, 22.0))])
+REEL["ny"] = dict(gain=(1.28, 6), hook="माँ ने 4 थालियाँ\nक्यों लगाईं?", cta="अगली थाली किसकी? कमेंट करो\nइसे उसे भेजो जिसके साथ आज रात 12 बजे जागोगे", rain=0, frames="/home/claude/b3d/framesad2",
+    hits=[0.05, 28.2, 29.3, 33.8], ticks=[22.9, 23.9, 24.8, 25.6, 26.6, 27.5], fw=(28.2, 29.25), eat=(31.7, 33.4),
+    shots=[B(n, a, b, fx) for n, a, b, fx in (("j_thali", 0, 1.5, ()), ("h_empty", 1.5, 3.1, ()), ("k_wide", 3.1, 4.6, ()), ("i_maa", 4.6, 6.3, ()),
+        ("v_abhi", 6.3, 8.1, ("mem",)), ("c_abhi2", 8.1, 9.9, ("mem",)), ("v_wide_x", 9.9, 11.6, ()), ("c_maa", 11.6, 13.0, ()), ("i_papa", 13.0, 14.2, ()), ("i_beh", 14.2, 15.5, ()),
+        ("k_beh", 15.5, 17.2, ()), ("l_mithai", 17.2, 18.8, ()), ("e_maa", 18.8, 19.9, ()), ("g_clock", 19.9, 21.7, ()), ("g_wide", 21.7, 22.9, ()), ("g_clock2", 22.9, 24.2, ()),
+        ("g_beh", 24.2, 25.4, ()), ("g_papa", 25.4, 26.6, ()), ("g_maa", 26.6, 27.9, ()), ("h_clock", 27.9, 29.1, ("fw",)), ("k_wide2", 29.1, 30.7, ("black",)), ("k_wide", 30.7, 32.0, ("black",)),
+        ("d_maa2", 32.0, 33.6, ("dim",)), ("k_wide2", 33.6, 35.2, ("on",)), ("k_mithai", 35.2, 36.9, ()), ("j_mithai2", 36.9, 38.3, ()), ("k_maa", 38.3, 40.1, ()), ("k_papa", 40.1, 41.7, ()),
+        ("l_end", 41.7, 43.3, ()), ("j_mithai", 43.3, 45.0, ()))])
 SP = REEL[R]; SHOTS = SP["shots"]; END = SHOTS[-1][2]; OUTRO = 4.2; T = END + OUTRO; N = int(round(T * FPS))
 IMG, DEP = {}, {}
 def img(k):
@@ -80,6 +88,16 @@ def frame(i):
     if "frames" in SP:
         k, t0, t1, *_r, fx = s_; hk = hitk(t); r_ = np.random.default_rng(i)
         f = bframe(k, (tt - t0) * 15)
+        if "gain" in SP: f = cv2.convertScaleAbs(f, alpha=SP["gain"][0], beta=SP["gain"][1])
+        if "mem" in fx:                                                                    # memory: warm, soft, flash in
+            g = cv2.cvtColor(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); f = cv2.addWeighted(cv2.addWeighted(f, .35, g, .65, 0), .85, cv2.GaussianBlur(f, (0, 0), 6), .35, 12)
+            f = cv2.add(f, (0, 18, 40, 0)); f = cv2.addWeighted(f, 1, np.full_like(f, 255), max(0, .8 - (tt - t0) * 3), 0)
+        if "fw" in fx:                                                                     # fireworks through the window light up the room
+            ph = (tt - t0) * 4; col = [(40, 60, 255), (255, 120, 40), (60, 255, 120), (255, 60, 220)][int(ph) % 4]; a_ = max(0, 1 - (ph % 1) * 2.5) * .55
+            f = cv2.addWeighted(f, 1, np.full_like(f, col), a_, 0)
+        if "black" in fx: f = cv2.convertScaleAbs(f, alpha=.035 + .02 * (r_.random() < .08))
+        if "dim" in fx: f = cv2.convertScaleAbs(f, alpha=.32 + .1 * math.sin(tt * 40))
+        if "on" in fx: f = cv2.addWeighted(f, 1, np.full_like(f, 255), max(0, .9 - (tt - t0) * 4), 0)
         if hk > .05: f = cv2.warpAffine(f, np.float32([[1.03, 0, hk * 22 * r_.normal() - 16], [0, 1.03, hk * 22 * r_.normal() - 29]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
         return finish(f, i, t, fx, hk)
     k, t0, t1, z0, z1, c0, c1, dolly, fx = s_; u = (tt - t0) / max(t1 - t0, .1); u = u * u * (3 - 2 * u) * .55 + u * .45
@@ -145,6 +163,20 @@ if SP.get("rain"):
 for h in SP["hits"] + SP.get("lightning", []):
     i0 = int(h * SR); L = int(1.6 * SR); e = np.exp(-np.arange(L) / SR * 3.2); boom = (np.sin(2 * np.pi * (48 - 18 * np.arange(L) / L) * np.arange(L) / SR) * .55 + rn.normal(0, 1, L) * .18 * np.exp(-np.arange(L) / SR * 14)) * e
     a[i0:i0 + L] += boom[:max(0, min(L, n - i0))]
+def bp(x, lo, hi):
+    X = np.fft.rfft(x); fq = np.fft.rfftfreq(len(x), 1 / SR); X[(fq < lo) | (fq > hi)] = 0; return np.fft.irfft(X, len(x))
+def put(x, at):
+    i0 = int(at * SR); e = min(n, i0 + len(x)); a[i0:e] += x[:e - i0]
+for tk in SP.get("ticks", []):                                                               # clock ticks on the countdown
+    u = np.arange(int(.08 * SR)) / SR; put(.5 * bp(rn.normal(0, 1, len(u)), 2000, 6000) * np.exp(-u / .01), tk)
+if "fw" in SP:                                                                               # fireworks: crackle + thumps
+    t0, t1 = SP["fw"]
+    for k in range(int((t1 - t0) * 4)):
+        u = np.arange(int(.6 * SR)) / SR; put(.45 * np.sin(2 * np.pi * 60 * u) * np.exp(-u / .12) + .25 * bp(rn.normal(0, 1, len(u)), 1500, 8000) * np.exp(-u / .25) * (rn.random(len(u)) < .3), t0 + k * .25)
+if "eat" in SP:                                                                              # someone eating in the dark
+    t0, t1 = SP["eat"]; tq = t0
+    while tq < t1:
+        u = np.arange(int(.09 * SR)) / SR; put(.22 * bp(rn.normal(0, 1, len(u)), 800, 5000) * np.exp(-u / .03), tq); tq += .16 + .12 * rn.random()
 o, osr = sf.read(os.path.join(HERE, "assets/outro/like_share_niraj.mp3")); o = o.mean(1) if o.ndim > 1 else o; o = np.interp(np.arange(int(len(o) * SR / osr)) / SR, np.arange(len(o)) / osr, o)
 i0 = int(END * SR); a[i0:i0 + len(o)] += o[:max(0, n - i0)] * 1.0
 a = a / max(1e-6, np.abs(a).max()) * .93; sf.write(f"{tmp}/a.wav", a.astype(np.float32), SR)
