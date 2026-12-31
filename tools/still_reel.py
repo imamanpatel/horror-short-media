@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import live2d
 from depth import depth01
 W, H, FPS = 1080, 1920, 30
-R = sys.argv[1]; OUT = sys.argv[2]; WD = "/home/claude/w6"; RB = R[:2]; TL = json.load(open(f"{WD}/timing.json"))[RB]   # r1b = r1 story told with the Blender frames
+R = sys.argv[1]; OUT = sys.argv[2]; WD = "/home/claude/w6"; _TJ = json.load(open(f"{WD}/timing.json")); RB = R if R in _TJ else R[:2]; TL = _TJ[RB]   # r1b = r1 story told with the Blender frames
 def ln(i, k=0): return TL["lines"][i][k]
 # shot: (img, t0, t1, z0, z1, (cx0, cy0), (cx1, cy1), dolly, fx)   z = zoom (1 = fill), c = image point at frame centre (0..1)
 S = lambda img, t0, t1, z0=1.0, z1=1.12, c0=(.5, .5), c1=None, dolly=.6, fx=(): (img, t0, t1, z0, z1, c0, c1 or c0, dolly, fx)
@@ -50,6 +50,21 @@ REEL["ny"] = dict(gain=(1.28, 6), hook="माँ ने 4 थालियाँ
         ("g_beh", 24.2, 25.4, ()), ("g_papa", 25.4, 26.6, ()), ("g_maa", 26.6, 27.9, ()), ("h_clock", 27.9, 29.1, ("fw",)), ("k_wide2", 29.1, 30.7, ("black",)), ("k_wide", 30.7, 32.0, ("black",)),
         ("d_maa2", 32.0, 33.6, ("dim",)), ("k_wide2", 33.6, 35.2, ("on",)), ("k_mithai", 35.2, 36.9, ()), ("j_mithai2", 36.9, 38.3, ()), ("k_maa", 38.3, 40.1, ()), ("k_papa", 40.1, 41.7, ()),
         ("l_end", 41.7, 43.3, ()), ("j_mithai", 43.3, 45.0, ()))])
+REEL["r5b"] = dict(hook="कल कुर्सी पे जो बैठेगा…\nवो दादाजी नहीं होंगे", cta="तुम्हारे घर में किसी की कुर्सी खाली है? कमेंट करो\nइसे उसे भेजो जो रात को अकेला रहता है", rain=0, frames="/home/claude/b3d/w6r5b",
+    hits=[0.05, 13.8, 19.7, 21.4], shots=[B(n, a, b, ("in",)) for n, a, b in (("e1", 0, 1.4), ("e2", 1.4, 2.9), ("e3", 2.9, 4.4), ("e4", 4.4, 5.9), ("e5", 5.9, 7.4), ("e6", 7.4, 9.0), ("e6b", 9.0, 10.6),
+    ("e7", 10.6, 12.1), ("e8", 12.1, 13.8), ("e9", 13.8, 15.2), ("e10", 15.2, 17.2), ("e11", 17.2, 18.6), ("e11b", 18.6, 19.7), ("e12", 19.7, 21.4), ("e13", 21.4, 23.2), ("e14", 23.2, 25.2))])
+REEL["r6b"] = dict(hook="रात 3 बजे माँ ने बाहर से पुकारा…\nपर माँ तो बगल में सोई थी", cta="कभी किसी ने रात को नाम लेकर पुकारा? कमेंट करो\nइसे उसे भेजो जो रात को जवाब दे देता है", rain=0, frames="/home/claude/b3d/w6r6b",
+    hits=[0.05, 4.8, 11.2, 19.7], shots=[B(n, a, b, ("in",)) for n, a, b in (("f1", 0, 1.5), ("f2", 1.5, 3.3), ("f3", 3.3, 4.8), ("f5", 4.8, 6.4), ("f4", 6.4, 8.2), ("f6", 8.2, 9.6), ("f7", 9.6, 11.2),
+    ("f7b", 11.2, 12.6), ("f8", 12.6, 14.4), ("f9", 14.4, 16.3), ("f10", 16.3, 17.9), ("f11", 17.9, 19.7), ("f12", 19.7, 21.6), ("f12b", 21.6, 23.6))])
+REEL["ny2"] = dict(gain=(1.18, 4), hook="12 बजे दादी ने दरवाज़ा\nक्यों नहीं खोलने दिया?", cta="न्यू ईयर की रात\nदरवाज़ा मत खोलना", cta_at=32.4, rain=0, frames="/home/claude/b3d/ny2",
+    hits=[0.05, 32.95], mute=(30.0, 32.4), crack=(34.15, 540, 900),
+    knocks=[3.5, 3.85, 4.2, 24.0, 24.3, 24.6, 24.9, 25.25, 25.6, 26.2, 26.5, 27.6, 27.9, 28.2, 28.5, 40.3, 40.8, 41.3], taps=[32.95, 33.55, 34.15],
+    fwb=[.4, 1.1, 1.9, 2.3, 2.9, 3.6, 4.4, 5.6, 7.1, 9.0, 11.4, 13.6, 16.0, 19.1, 22.5, 26.0],
+    vo2=("/home/claude/w6/el/ny2_end.mp3", 34.6, 1.0), ev2=[(34.84, 36.44, "दरवाज़ा खोलो बेटा…"), (37.04, 37.76, "मैं बाहर…"), (38.15, 39.32, "इंतज़ार कर रही हूँ…"), (39.77, 40.9, "हा हा हा…")],
+    shots=[B(n, a, b, fx) for n, a, b, fx in (("n1", 0, 1.6, ()), ("n2", 1.6, 3.2, ()), ("n3", 3.2, 4.9, ()), ("n4", 4.9, 6.6, ()), ("n5", 6.6, 8.2, ()), ("n6", 8.2, 9.6, ()), ("n7", 9.6, 11.2, ()),
+        ("n8", 11.2, 12.9, ()), ("n9", 12.9, 14.8, ()), ("n10", 14.8, 16.4, ()), ("n11", 16.4, 18.2, ()), ("n12", 18.2, 20.0, ()), ("n13", 20.0, 21.9, ("mem",)), ("n14", 21.9, 23.6, ()),
+        ("n15", 23.6, 25.2, ()), ("n16", 25.2, 27.0, ()), ("n17", 27.0, 28.9, ()), ("n18", 28.9, 30.4, ()), ("n19", 30.4, 32.4, ()), ("n20", 32.4, 34.6, ()), ("n21", 34.6, 36.4, ()),
+        ("n22", 36.4, 38.2, ()), ("n23", 38.2, 40.0, ()), ("n24", 40.0, 41.6, ()))])
 SP = REEL[R]; SHOTS = SP["shots"]; END = SHOTS[-1][2]; OUTRO = 4.2; T = END + OUTRO; N = int(round(T * FPS))
 IMG, DEP = {}, {}
 def img(k):
@@ -75,6 +90,18 @@ def rain(t, amt):
         cv2.line(q, (int(xx_), int(yy_)), (int(xx_ - L * .12), int(yy_ - L)), int(90 + 120 * s), 1, cv2.LINE_AA)
     q = cv2.resize(cv2.GaussianBlur(q, (0, 0), .7), (W, H)); q = cv2.convertScaleAbs(q, alpha=amt); return cv2.merge([q, q, cv2.convertScaleAbs(q, alpha=.85)])
 def hitk(t): return max([0.] + [math.exp(-(t - h) * 7) for h in SP["hits"] if h <= t < h + .8])
+CRK = None
+if SP.get("crack"):                                                                           # cracked phone glass where she knocked
+    _, cx_, cy_ = SP["crack"]; m_ = np.zeros((H, W), np.uint8); hl = np.zeros((H, W), np.uint8); rc = np.random.default_rng(5)
+    for k in range(14):
+        a_ = k / 14 * 2 * math.pi + rc.normal(0, .15); x_, y_ = cx_, cy_; Lk = rc.uniform(160, 520)
+        while math.hypot(x_ - cx_, y_ - cy_) < Lk:
+            a_ += rc.normal(0, .25); nx, ny = x_ + 28 * math.cos(a_), y_ + 28 * math.sin(a_); cv2.line(m_, (int(x_), int(y_)), (int(nx), int(ny)), 230, 1, cv2.LINE_AA); cv2.line(hl, (int(x_) + 2, int(y_) + 1), (int(nx) + 2, int(ny) + 1), 200, 1, cv2.LINE_AA)
+            if rc.random() < .08: b_ = a_ + rc.choice([-1, 1]) * rc.uniform(.6, 1.2); cv2.line(m_, (int(nx), int(ny)), (int(nx + 90 * math.cos(b_)), int(ny + 90 * math.sin(b_))), 255, 1, cv2.LINE_AA)
+            x_, y_ = nx, ny
+    for r in (40, 75, 120): cv2.ellipse(m_, (cx_, cy_), (r, int(r * .9)), 0, 0, 360, 200, 1, cv2.LINE_AA)
+    cv2.circle(m_, (cx_, cy_), 22, 255, -1, cv2.LINE_AA)
+    CRK = (cv2.merge([cv2.GaussianBlur(m_, (0, 0), .7)] * 3), cv2.merge([cv2.GaussianBlur(hl, (0, 0), .8)] * 3))
 BF = {}
 def bframe(name, x):
     """Blender frame at fractional index x (15 fps source), blended between neighbours, filled to 1080x1920."""
@@ -114,7 +141,8 @@ def finish(f, i, t, fx, hk):
     sm = cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = cv2.subtract(sm, (150, 150, 150, 0)); f = cv2.add(f, cv2.resize(cv2.convertScaleAbs(cv2.GaussianBlur(hi, (0, 0), 12), alpha=.9), (W, H)))
     for lt in SP.get("lightning", []):
         if lt <= t < lt + .35: f = cv2.convertScaleAbs(f, alpha=1 + 1.6 * math.exp(-(t - lt) * 14), beta=40 * math.exp(-(t - lt) * 14))
-    if hk > .4 and t - max(h for h in SP["hits"] if h <= t) < .08: f = cv2.addWeighted(f, .45, np.full_like(f, 255), .55, 0)
+    if hk > .4 and .2 < max(h for h in SP["hits"] if h <= t) and t - max(h for h in SP["hits"] if h <= t) < .08: f = cv2.addWeighted(f, .45, np.full_like(f, 255), .55, 0)
+    if SP.get("crack") and t >= SP["crack"][0]: f = cv2.subtract(f, CRK[0]); f = cv2.add(f, CRK[1])
     f = cv2.multiply(f, VIG, scale=1 / 255); g = GR[i % 3]; f = np.clip(f.astype(np.float32) + g[..., None], 0, 255).astype(np.uint8)
     return f
 # ------------------------------------------------------------------ captions (ASS)
@@ -133,6 +161,7 @@ for a, b, text in UNITS:
     cs = chunks(text); L = sum(len(c) for c in cs); t = a
     for c in cs:
         d = (b - a) * len(c) / L; ev.append(f"Dialogue: 1,{ts(t)},{ts(t + d)},C,,0,0,0,,{{\\fad(40,40)\\t(0,120,\\fscx112\\fscy112)\\t(120,240,\\fscx100\\fscy100)}}{c}"); t += d
+for a_, b_, c_ in SP.get("ev2", []): ev.append(f"Dialogue: 1,{ts(a_)},{ts(b_)},C,,0,0,0,,{{\\fad(40,40)\\c&H002020FF&\\t(0,120,\\fscx112\\fscy112)\\t(120,240,\\fscx100\\fscy100)}}{c_}")
 hk_ = SP["hook"].replace("\n", "\\N"); cta = SP["cta"].replace("\n", "\\N")
 ass = f"""[Script Info]
 PlayResX: 1080
@@ -146,7 +175,7 @@ Style: E,Hind,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 2,{ts(0)},{ts(2.6)},Q,,0,0,0,,{{\\fad(0,250)\\t(0,160,\\fscx116\\fscy116)\\t(160,320,\\fscx100\\fscy100)}}{hk_}
-Dialogue: 2,{ts(TL['end'])},{ts(END)},Q,,0,0,0,,{{\\fad(150,100)\\fs84\\c&H0030D8FF&}}{cta}
+Dialogue: 2,{ts(SP.get('cta_at', TL['end']))},{ts(END)},Q,,0,0,0,,{{\\fad(150,100)\\fs84\\c&H0030D8FF&}}{cta}
 Dialogue: 0,{ts(END)},{ts(T)},E,,0,0,0,,{{\\pos(540,820)\\fad(200,0)\\c&H0030C8FF&\\fs92}}अगली कहानी के लिए फ़ॉलो करो
 Dialogue: 0,{ts(END + .3)},{ts(T)},E,,0,0,0,,{{\\pos(540,980)\\fad(200,0)\\c&H002828E6&}}पसंद आया तो लाइक करें
 Dialogue: 0,{ts(END + .6)},{ts(T)},E,,0,0,0,,{{\\pos(540,1100)\\fad(200,0)}}और दोस्तों के साथ शेयर करें
@@ -157,7 +186,9 @@ SR = 48000; v, vsr = sf.read(f"{WD}/{RB}/voice.wav")
 if v.ndim > 1: v = v.mean(1)
 v = np.interp(np.arange(int(len(v) * SR / vsr)) / SR, np.arange(len(v)) / vsr, v); n = int(T * SR); a = np.zeros(n); a[:min(n, len(v))] += v[:n] * .95
 tt = np.arange(n) / SR; rn = np.random.default_rng(3)
-drone = .05 * np.sin(2 * np.pi * 55 * tt) + .035 * np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * .7)) + .02 * np.sin(2 * np.pi * 110 * tt) * (1 + np.sin(tt * .3)); a[:int(END * SR)] += drone[:int(END * SR)]
+drone = .05 * np.sin(2 * np.pi * 55 * tt) + .035 * np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * .7)) + .02 * np.sin(2 * np.pi * 110 * tt) * (1 + np.sin(tt * .3)); dm = np.ones(n)
+if "mute" in SP: m0, m1 = SP["mute"]; dm[int(m0 * SR):int(m1 * SR)] = np.clip(np.abs(tt[int(m0 * SR):int(m1 * SR)] - (m0 + m1) / 2) * 0, 0, 0) + .0
+a[:int(END * SR)] += (drone * dm)[:int(END * SR)]
 if SP.get("rain"):
     nz_ = rn.normal(0, 1, n); k_ = np.ones(9) / 9; nz_ = np.convolve(nz_, k_, "same") - np.convolve(nz_, np.ones(80) / 80, "same"); a[:int(END * SR)] += .05 * SP["rain"] * nz_[:int(END * SR)]
 for h in SP["hits"] + SP.get("lightning", []):
@@ -177,6 +208,17 @@ if "eat" in SP:                                                                 
     t0, t1 = SP["eat"]; tq = t0
     while tq < t1:
         u = np.arange(int(.09 * SR)) / SR; put(.22 * bp(rn.normal(0, 1, len(u)), 800, 5000) * np.exp(-u / .03), tq); tq += .16 + .12 * rn.random()
+for kt in SP.get("knocks", []):                                                             # knuckles on a wooden door
+    u = np.arange(int(.25 * SR)) / SR; put(.75 * (np.sin(2 * np.pi * 120 * u) * np.exp(-u / .035) + .6 * bp(rn.normal(0, 1, len(u)), 200, 1800) * np.exp(-u / .02)), kt)
+for kt in SP.get("taps", []):                                                               # knuckles on the phone glass, right in your ear
+    u = np.arange(int(.35 * SR)) / SR; put(.9 * (bp(rn.normal(0, 1, len(u)), 1800, 9000) * np.exp(-u / .012) + .8 * np.sin(2 * np.pi * 90 * u) * np.exp(-u / .06)), kt)
+for k, bt in enumerate(SP.get("fwb", [])):                                                  # fireworks outside, distant after the first burst
+    u = np.arange(int(1.2 * SR)) / SR; g_ = .5 if bt < 6 else .22; put(g_ * (np.sin(2 * np.pi * 55 * u) * np.exp(-u / .15) + .5 * bp(rn.normal(0, 1, len(u)), 1500, 7000) * np.exp(-u / .4) * (rn.random(len(u)) < .25)), bt)
+if "vo2" in SP:                                                                              # the woman's voice at the end, with a little room echo
+    pth, at, g_ = SP["vo2"]; w2, sr2 = sf.read(pth); w2 = w2.mean(1) if w2.ndim > 1 else w2; w2 = np.interp(np.arange(int(len(w2) * SR / sr2)) / SR, np.arange(len(w2)) / sr2, w2)
+    ec = w2.copy()
+    for dl, gg in ((.09, .35), (.21, .2), (.37, .1)): d_ = int(dl * SR); ec[d_:] += gg * w2[:-d_]
+    put(g_ * 1.3 * ec, at)
 o, osr = sf.read(os.path.join(HERE, "assets/outro/like_share_niraj.mp3")); o = o.mean(1) if o.ndim > 1 else o; o = np.interp(np.arange(int(len(o) * SR / osr)) / SR, np.arange(len(o)) / osr, o)
 i0 = int(END * SR); a[i0:i0 + len(o)] += o[:max(0, n - i0)] * 1.0
 a = a / max(1e-6, np.abs(a).max()) * .93; sf.write(f"{tmp}/a.wav", a.astype(np.float32), SR)
