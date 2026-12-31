@@ -46,12 +46,16 @@ def hoodmesh(scale=1., peak=.07, flare=.75):
     return v, np.array(fs, np.int32)
 def rider(d):
     ym = mat("rainc2", srgb("#5e4a1c"), rough=.55, sheen=.25, noise=.6, bump=(7, .6, "noise")); dk = mat("hoodin", srgb("#07080a"), rough=.95)
-    sk = SW.skinm(PALE); d.limbs(ym, sk, mat("rpant", srgb("#2a2a30"), rough=.8), M["shoe"], scale=1.25); d.torso(ym, w=2.9)
+    sk = SW.skinm(PALE); d.limbs(ym, ym, mat("rpant", srgb("#1c1c20"), rough=.8), M["shoe"], scale=1.0); d.torso(ym, w=2.35)
     bn = d.a.data.bones
-    for sd_ in ("Left", "Right"):                                                                 # long raincoat over the thighs
-        b = sd_ + "UpLeg"
-        if b in bn: v, f = capsule(bn[b].length * .95, 1.75, 1.55); d.attach(b, v, f, ym)
-    H = d.head(PALE, None, dict(jaw=.72, W=.86, gaunt=1.0, smile=1.), seed=77, black=True)
+    Lsk = sum(bn[b].length for b in ("LeftUpLeg", "LeftLeg") if b in bn) * .8                      # the coat hangs from the waist to below the knees, in folds
+    a_ = np.linspace(0, 2 * math.pi, 64, endpoint=False); ys = np.linspace(0, -Lsk, 14); vs = []
+    for yy in ys:
+        k = -yy / Lsk; r0 = 2.0 + 1.0 * k
+        for aa in a_: rr = r0 * (1 + (.06 + .08 * k) * math.sin(9 * aa + 1.3 * k)); vs.append((rr * math.cos(aa), yy, rr * math.sin(aa) * .8))
+    fs_ = [(i * 64 + j, i * 64 + (j + 1) % 64, (i + 1) * 64 + (j + 1) % 64, (i + 1) * 64 + j) for i in range(13) for j in range(64)]
+    d.attach("LowerBack", np.array(vs, float), np.array(fs_, np.int32), ym)
+    H = d.head(PALE, None, dict(jaw=.6, W=.82, gaunt=1.2, smile=1.), seed=77, black=True)
     H.off.scale = (H.off.scale[0] * .94, H.off.scale[1], H.off.scale[2] * 1.2)
     bs = H.hairm.node_tree.nodes["Principled BSDF"].inputs; bs["Base Color"].default_value = (.006, .006, .008, 1); bs["Roughness"].default_value = .7
     for kk in ("Specular IOR Level", "Coat Weight", "Sheen Weight"):
@@ -66,8 +70,8 @@ def rider(d):
     if bs_.inputs["Base Color"].links:
         src = bs_.inputs["Base Color"].links[0].from_socket
         wm_ = N_.new("ShaderNodeMixRGB"); wm_.inputs["Fac"].default_value = .55; wm_.inputs["Color2"].default_value = (.34, .35, .32, 1); nt_.links.new(src, wm_.inputs["Color1"])
-        vo = N_.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 5.5
-        cr_ = N_.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = .0; cr_.color_ramp.elements[0].color = (.05, .05, .05, 1); cr_.color_ramp.elements[1].position = .025
+        vo = N_.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 8.5
+        cr_ = N_.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = .0; cr_.color_ramp.elements[0].color = (.35, .35, .33, 1); cr_.color_ramp.elements[1].position = .02
         nt_.links.new(vo.outputs["Distance"], cr_.inputs["Fac"])
         mu = N_.new("ShaderNodeMixRGB"); mu.blend_type = "MULTIPLY"; mu.inputs["Fac"].default_value = .85; nt_.links.new(wm_.outputs["Color"], mu.inputs["Color1"]); nt_.links.new(cr_.outputs["Color"], mu.inputs["Color2"])
         nt_.links.new(mu.outputs["Color"], bs_.inputs["Base Color"])
@@ -77,17 +81,18 @@ def rider(d):
     bs2.inputs["Base Color"].default_value = (.003, .003, .004, 1); bs2.inputs["Roughness"].default_value = 1.
     lw = Ns.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .5; rp = Ns.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = .12; rp.color_ramp.elements[0].color = (1, 1, 1, 1)
     rp.color_ramp.elements[1].position = .58; rp.color_ramp.elements[1].color = (0, 0, 0, 1); Ks.new(lw.outputs["Facing"], rp.inputs["Fac"]); Ks.new(rp.outputs["Color"], bs2.inputs["Alpha"])
+    for sx in (-1, 1): ball(1., sock, (sx * .52, -.78, -.28), (.2, .18, .3), H.off)                 # sunken cheeks
     pw = mat("pupil", (0, 0, 0), emit=(1., 1., .95), estr=12.)
     for e in H.eyes:
         L_ = e.location; ball(1., sock, (L_.x * .95, L_.y - .06, L_.z + .0), (.33, .27, .38), H.off)          # hollow socket
         ball(.042, pw, (L_.x * 1.0, L_.y - .36, L_.z - .03), parent=H.off)                                            # tiny glowing pupil
-    xs = np.linspace(-.86, .86, 37)                                                                 # the stretched skeletal grin, almost ear to ear
+    xs = np.linspace(-.86, .86, 37); rt = np.random.default_rng(4)                                   # the stretched grin
     for x in xs:
-        k = 1 - (x / .88) ** 2; z = -.42 - .16 * k + .22 * (x / .86) ** 4; th = .05 + .1 * k
+        k = 1 - (x / .88) ** 2; z = -.42 - .16 * k + .22 * (x / .86) ** 4; th = .03 + .065 * k
         ball(1., M["black"], (x, -.84 + .5 * (x / .86) ** 2, z), (.05, .16, th), H.off)
-    for x in np.linspace(-.66, .66, 14):
-        k = 1 - (x / .88) ** 2; z = -.42 - .16 * k + .22 * (x / .86) ** 4 + .015
-        ball(1., mat("tooth", srgb("#d8d0b0"), rough=.45), (x, -.9 + .5 * (x / .86) ** 2, z), (.045, .12, .06 + .03 * k), H.off)
+    for x in np.linspace(-.68, .68, 19):
+        k = 1 - (x / .88) ** 2; z = -.42 - .16 * k + .22 * (x / .86) ** 4 + .01 + rt.normal(0, .006)
+        ball(1., mat("tooth", srgb("#cfc6a0"), rough=.5), (x, -.9 + .5 * (x / .86) ** 2, z), (.028 * rt.uniform(.8, 1.2), .1, (.035 + .02 * k) * rt.uniform(.8, 1.25)), H.off)
     fm = SW.skinm(PALE)
     for sd_ in ("Left", "Right"):                                                                    # long thin fingers
         hb_ = sd_ + "Hand"
@@ -96,13 +101,15 @@ def rider(d):
             for k_, ox in enumerate((-.24, -.08, .08, .24)):
                 v, f = capsule(1.15 - .12 * abs(k_ - 1.5), .085, .055, 10, 6); v[:, 1] += Lh * .7; v[:, 0] += ox; d.attach(hb_, v, f, fm)
     v, f = SW.sph(); bb = mat("bagp", srgb("#5a3e22"), rough=.9, noise=.3)
-    vb = np.sign(v) * np.abs(v) ** .25; vv = vb * (1.3, 1.0, 1.1); vv[:, 1] += 1.4; d.attach("RightHand", vv, f, bb)                  # the food bag
+    pass
     return H
 def P(kind):
     if kind == "rider": return rider
     return _P0(kind)
 SW.P = P
 SW.KS["rider"] = .27
+def boxobj(R):
+    v, f = SW.sph(); vb = np.sign(v) * np.abs(v) ** .2; o = meshobj(vb * (.95, .62, .6), f, mat("bagp2", srgb("#4e3620"), rough=.9, noise=.35), None); o.location = (0, -50, -50); R["box"] = o
 # ------------------------------------------------------------------ set: your doorway at night, corridor with a big window on the city
 def flat(R):
     SW.sky(R, (.01, .02, .05)); wm = mat("corrw", srgb("#2c3f4a"), rough=.85, noise=.2); fl = mat("corrf", srgb("#3c6470"), rough=.5); inw = mat("inwall", srgb("#5a3d2a"), rough=.8, noise=.2)
@@ -139,7 +146,8 @@ def flat(R):
     box((-30.5, -.2, 0), (-25.5, .2, 9), dw);
     for z in (4.0, 5.2): ball(.45, mat("lockb", srgb("#d8c8a8"), rough=.3, metal=.3), (-26.5, -.35, z), (1, .3, 1)); box((-26.95, -.5, z - .06), (-26.05, -.4, z + .06), M["black"])
     R["lockl"] = light("AREA", (-27, -5, 6), 500, (1., .8, .6), 4., (-27, 0, 4.5))
-SW.SETS["dlv"] = flat
+def flat2(R): flat(R); boxobj(R)
+SW.SETS["dlv"] = flat2
 def arm(R, at, to, sleeve="#6a7a48"):
     """your own arm in front of the camera"""
     a, b = np.array(at, float), np.array(to, float); L_ = np.linalg.norm(b - a); v, f = capsule(L_, .55, .5, 18, 8)
@@ -161,7 +169,11 @@ def headw(d): return headpt(d)
 # ------------------------------------------------------------------ shots
 RD = dict(kind="rider", clip="stand", at=(0, 2.6), face=0., mood="grin", glow=False)
 def holdbag(R, C, t, u):
-    if "rider" in C: d = C["rider"]; m = headpt(d); reach(d, "Right", (m[0] + .3, m[1] - 3.6, m[2] - 1.4), .1)
+    if "rider" in C:
+        d = C["rider"]; m = headpt(d)
+        reach(d, "Right", (m[0] - 1.15, m[1] - 2.2, m[2] - 2.4)); reach(d, "Left", (m[0] + 1.15, m[1] - 2.2, m[2] - 2.4))
+        pb = d.a.pose.bones; hs = [d.a.matrix_world @ pb[b].tail for b in ("RightHand", "LeftHand") if b in pb]
+        if hs: c = sum(hs, Vector((0, 0, 0))) / len(hs); R["box"].location = (c.x, c.y - .1, c.z - .25)
 def still(at, look, lens, amp=.012): return FX(at, at, look, look, lens, amp=amp)
 SH = []
 def add(n, t0, t1, cam, cast, **k): SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
