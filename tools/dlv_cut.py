@@ -27,6 +27,10 @@ def rain(f, t):
     for img, al, sp in RAIN:
         o = int(t * sp) % H; acc += img[H - o:2 * H - o].astype(np.float32) * al
     r = np.clip(acc, 0, 255).astype(np.uint8); return cv2.add(f, cv2.merge([r, (r * .95).astype(np.uint8), (r * .8).astype(np.uint8)]))
+def bloom(f):
+    hi = cv2.threshold(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 170, 255, cv2.THRESH_TOZERO)[1]; m = cv2.merge([hi] * 3)
+    g = cv2.GaussianBlur(cv2.bitwise_and(f, m), (0, 0), 14); g2 = cv2.GaussianBlur(cv2.bitwise_and(f, m), (0, 0), 40)
+    return cv2.addWeighted(cv2.add(f, cv2.convertScaleAbs(g, alpha=.6)), 1, cv2.convertScaleAbs(g2, alpha=.35), 1, 0)
 def grade(f):
     x = f.astype(np.float32) / 255; x = np.clip((x - .03) / .97, 0, 1) ** 1.12                 # crush the blacks a little
     sh = (1 - x.mean(2, keepdims=True)) ** 2; x = x * (1 - .35 * sh) + sh * .35 * x * np.array([1.25, 1.12, .7])   # teal-green in the shadows (BGR)
@@ -35,7 +39,7 @@ tmp = OUT + ".v.mp4"
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
 for i in range(N):
     t = i / FPS; k, t0, t1 = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1])
-    f = frm(k, (t - t0) * 15); f = grade(f)
+    f = frm(k, (t - t0) * 15); f = grade(bloom(f))
     if k not in ("d5", "d10"): f = rain(f, t)                                                    # rain outside, not inside the flat
     f = cv2.multiply(f, VIG, scale=1 / 255)
     if CH0 <= t < CH1: f = cv2.addWeighted(f, .78, np.zeros_like(f), .22, 0)

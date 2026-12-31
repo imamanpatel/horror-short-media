@@ -118,18 +118,44 @@ def flat(R):
     for x in (-2.6, 2.4): box((x, -.5, 0), (x + .2, .1, 10.8), M["wood"])
     hg = empty((-2.4, -.2, 0)); R["door"] = hg; dw = mat("doorw", srgb("#3a2414"), rough=.6, noise=.2)
     box((0, -.15, .05), (4.75, .15, 10.5), dw, .04, hg); ball(.2, M["gold"], (4.3, .3, 4.2), parent=hg); hg.rotation_euler = (0, 0, -1.2)
-    # corridor outside
-    box((-12, 0, -.3), (12, 9, 0), fl); box((-12, 0, 11), (12, 9, 11.4), wm); box((-12.4, 0, 0), (-12, 9, 11), wm); box((12, 0, 0), (12.4, 9, 11), wm)
-    box((-12, 8.6, 0), (-4.5, 9, 11), wm); box((4.5, 8.6, 0), (12, 9, 11), wm); box((-4.5, 8.6, 0), (4.5, 9, 2.8), wm); box((-4.5, 8.6, 9.6), (4.5, 9, 11), wm)
-    for x in (-4.5, 0, 4.5): box((x - .12, 8.5, 2.8), (x + .12, 8.7, 9.6), M["black"])
-    box((-4.5, 8.5, 6.1), (4.5, 8.7, 6.3), M["black"]); box((-4.6, 8.3, 2.6), (4.6, 8.9, 2.85), M["black"])
-    # the city: dark towers full of lit windows
-    rng = np.random.default_rng(3); tw = mat("tower", srgb("#0b1018"), rough=.9); lw = mat("litw", (0, 0, 0), emit=(1., .75, .35), estr=4.)
-    for i in range(9):
-        x0 = -16 + i * 4.2 + rng.uniform(-.5, .5); h = rng.uniform(10, 26); y = 30 + rng.uniform(0, 10); box((x0, y, -10), (x0 + 3.6, y + 3, h), tw)
-        for gx in range(4):
-            for gz in range(int(h + 10) // 2):
-                if rng.random() < .45: box((x0 + .3 + gx * .85, y - .05, -9 + gz * 2), (x0 + .7 + gx * .85, y, -8.3 + gz * 2), lw)
+    # open-air gallery outside your door: wet concrete floor, stained walls, a railing, the city beyond
+    wet = mat("wetfl", srgb("#1e2628"), rough=.12, noise=.35, bump=(6, .25, "noise")); wst = mat("stainw", srgb("#3a4440"), rough=.9, noise=.65, bump=(5, .4, "noise"))
+    box((-14, 0, -.3), (14, 8.4, 0), wet); box((-14, 0, 11), (14, 8.4, 11.4), wst); box((-14.4, 0, 0), (-14, 8.4, 11.4), wst); box((14, 0, 0), (14.4, 8.4, 11.4), wst)
+    box((-14, 7.9, -.3), (14, 8.4, 2.4), wst)                                                         # parapet wall
+    rl = mat("rail", srgb("#2a2c2e"), rough=.35, metal=.8)
+    box((-14, 7.95, 3.9), (14, 8.25, 4.15), rl)
+    for x in np.arange(-13.5, 14, .9): box((x - .05, 8.05, 2.4), (x + .05, 8.15, 3.95), rl)
+    for x in (-9, 9): box((x - .5, 7.6, 0), (x + .5, 8.4, 11), wst)                                     # gallery pillars
+    box((-14, 7.6, 10.2), (14, 8.4, 11), wst)                                                         # beam
+    # the city: three depth layers of concrete blocks, windows lit warm, cool and TV-blue, water tanks on the roofs, haze between layers
+    rng = np.random.default_rng(3)
+    wcols = [((1., .62, .28), 5.), ((1., .78, .45), 4.), ((.75, .88, 1.), 3.5), ((.35, .55, 1.), 2.5), ((1., .9, .7), 4.5)]
+    lms = [mat(f"win{i}", (0, 0, 0), emit=c, estr=e) for i, (c, e) in enumerate(wcols)]; dkw = mat("darkwin", srgb("#05080a"), rough=.15)
+    tank = mat("tank", srgb("#101214"), rough=.6)
+    def block(x0, x1, y, z1, tint, dens, sc, far):
+        fm = mat(f"fac{int(x0)}_{int(y)}", srgb(tint), rough=.9, noise=.5, bump=(4, .3, "noise")); box((x0, y, -25), (x1, y + 6 * sc, z1), fm)
+        fw, fh = .55 * sc, .8 * sc; nx = int((x1 - x0 - .6 * sc) // (1.1 * sc)); nz = int((z1 + 24) // (1.6 * sc))
+        for gx in range(nx):
+            for gz in range(nz):
+                xx = x0 + .5 * sc + gx * 1.1 * sc; zz = -24 + gz * 1.6 * sc
+                if rng.random() < dens: m_ = lms[rng.choice(len(lms), p=[.32, .22, .22, .1, .14])]
+                elif far: continue
+                else: m_ = dkw
+                box((xx, y - .03, zz), (xx + fw, y, zz + fh), m_)
+                if not far and rng.random() < .12: box((xx + fw * .1, y - .45, zz - .25), (xx + fw * .9, y - .03, zz + .05), fm)   # AC units / ledges
+        if rng.random() < .7:
+            for k in range(rng.integers(1, 3)): cx = rng.uniform(x0 + 1, x1 - 1); box((cx - .45 * sc, y + 1, z1), (cx + .45 * sc, y + 2, z1 + 1.1 * sc), tank)
+    x = -40.
+    while x < 40: w = rng.uniform(5, 9); block(x, x + w, rng.uniform(26, 32), rng.uniform(6, 18), rng.choice(["#2c3230", "#343028", "#28302e", "#302a26"]), .5, 1., False); x += w + rng.uniform(.6, 2.5)
+    x = -80.
+    while x < 80: w = rng.uniform(8, 14); block(x, x + w, rng.uniform(55, 70), rng.uniform(16, 34), "#1e2628", .42, 1.6, True); x += w + rng.uniform(1, 4)
+    x = -160.
+    while x < 160: w = rng.uniform(12, 22); block(x, x + w, rng.uniform(120, 150), rng.uniform(25, 60), "#141c20", .32, 2.4, True); x += w + rng.uniform(2, 6)
+    for yy, al in ((45, .07), (95, .1), (170, .16)):                                                   # rain haze between the layers
+        hz = mat(f"haze{yy}", srgb("#1a2a2e"), emit=(.1, .2, .22), estr=.25); nt__ = hz.node_tree; bsdf = nt__.nodes["Principled BSDF"]; bsdf.inputs["Alpha"].default_value = al
+        box((-200, yy, -30), (200, yy + .1, 120), hz)
+    box((-400, 260, -40), (400, 262, 300), mat("skyglow", (0, 0, 0), emit=(.05, .11, .13), estr=1.))
+    mo = bpy.data.lights.new("moon", "SUN"); mo.energy = .35; mo.color = (.55, .75, .9); mob = bpy.data.objects.new("moon", mo); bpy.context.scene.collection.objects.link(mob); mob.rotation_euler = (math.radians(55), 0, math.radians(200))
     # ceiling tube light over the door
     box((-3, 1.2, 10.7), (3, 1.8, 10.95), mat("tube", (0, 0, 0), emit=(.9, 1., 1.), estr=3.)); R["tube"] = light("AREA", (0, 1.5, 10.5), 260, (.55, 1., .85), 3., (0, 1.5, 0))
     R["face"] = light("SPOT", (2.8, -3.5, 10.5), 850, (.8, .95, 1.), .25, (0, 2.6, 6.0), spot=math.radians(22))
@@ -177,19 +203,19 @@ def holdbag(R, C, t, u):
 def still(at, look, lens, amp=.012): return FX(at, at, look, look, lens, amp=amp)
 SH = []
 def add(n, t0, t1, cam, cast, **k): SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
-add("d1", 0, 2.0, onhead("rider", (6.2, 5.6), 0, -.9, 40, 2.4), {"rider": dict(RD)}, anim=holdbag)                                          # "मैडम… आपका ऑर्डर"
-add("d2", 2.0, 3.6, onhead("rider", (5.6, 5.0), .2, .1, 50, 1.6), {"rider": dict(RD, hy=lambda u: .25 * math.sin(u * 3), hp=.1)})
-add("d3", 3.6, 5.2, onhead("rider", (4.6, 4.2), -.2, .1, 52, 1.6), {"rider": dict(RD, hr=.25)})
-add("d4", 5.2, 7.0, onhead("rider", (4.4, 3.8), .3, .1, 50, 1.6), {"rider": dict(RD, hy=lambda u: -.5 * SS(0, .6, u), lean=(.35, 0))})        # "घर में… और कोई है?"
+add("d1", 0, 2.0, onhead("rider", (6.2, 5.6), 0, -.9, 40, 0.35), {"rider": dict(RD)}, anim=holdbag)                                          # "मैडम… आपका ऑर्डर"
+add("d2", 2.0, 3.6, onhead("rider", (5.6, 5.0), .2, .1, 50, 0.35), {"rider": dict(RD, hy=lambda u: .25 * math.sin(u * 3), hp=.1)})
+add("d3", 3.6, 5.2, onhead("rider", (4.6, 4.2), -.2, .1, 52, 0.35), {"rider": dict(RD, hr=.25)})
+add("d4", 5.2, 7.0, onhead("rider", (4.4, 3.8), .3, .1, 50, 0.35), {"rider": dict(RD, hy=lambda u: -.5 * SS(0, .6, u), lean=(.35, 0))})        # "घर में… और कोई है?"
 add("d5", 7.0, 8.6, FX((0, -2.5, 5.8), (0, -2.5, 5.8), (-4, -16, 3.8), (1, -16, 4.2), 32), {}, props=lambda R: (R["lamp"].data.__setattr__("energy", 3500), light("AREA", (0, -9, 11.5), 1400, (1., .8, .6), 6., (0, -9, 0))))                                                   # you look back: empty room
-add("d6", 8.6, 10.2, onhead("rider", (5.8, 5.2), .3, -.9, 40, 2.4), {"rider": dict(RD, hr=-.15)}, anim=holdbag)                               # "आपकी रात अच्छी गुज़रे"
+add("d6", 8.6, 10.2, onhead("rider", (5.8, 5.2), .3, -.9, 40, 0.35), {"rider": dict(RD, hr=-.15)}, anim=holdbag)                               # "आपकी रात अच्छी गुज़रे"
 def gap(R, C, t, u):
     R["door"].rotation_euler = (0, 0, -.72 + .06 * SS(0, 1, u)); d = C["rider"]; reach(d, "Left", (1.35, -2.4, 6.7 - .15 * u))
 add("d7", 10.2, 12.0, FX((3.6, -6.0, 7.3), (3.3, -5.2, 7.2), (1.6, .6, 6.9), (1.6, .6, 6.9), 40), {"rider": dict(RD, at=(1.8, .4), face=.25, lean=(.22, 0), hy=.2)}, anim=gap)   # he grips the door through the gap
-add("d8", 12.0, 13.6, onhead("rider", (2.6, 2.1), 0, .05, 55, 1.4), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})                           # "ठीक है?"
-add("d9", 13.6, 17.0, onhead("rider", (3.4, 2.6), 0, .05, 50, 1.4), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})               # the choice + countdown
+add("d8", 12.0, 13.6, onhead("rider", (2.6, 2.1), 0, .05, 55, 0.35), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})                           # "ठीक है?"
+add("d9", 13.6, 17.0, onhead("rider", (3.4, 2.6), 0, .05, 50, 0.35), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})               # the choice + countdown
 add("d10", 17.0, 18.6, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {},
     props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0)))                                                                             # your hand on the lock
-add("d11", 18.6, 20.6, onhead("rider", (6.6, 6.2), 0, -.9, 40, 2.4), {"rider": dict(RD)}, anim=holdbag)                                       # "दो सौ रुपये हुए" -> loops to d1
+add("d11", 18.6, 20.6, onhead("rider", (6.6, 6.2), 0, -.9, 40, 0.35), {"rider": dict(RD)}, anim=holdbag)                                       # "दो सौ रुपये हुए" -> loops to d1
 import shots as _sh
 _sh.SHOTS[:] = SH
