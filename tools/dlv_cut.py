@@ -5,6 +5,8 @@ OUT = sys.argv[1]; FR = "/home/claude/b3d/dlv2"; W, H, FPS, SR = 1080, 1920, 30,
 SHOTS = [("p1", 0, 1.4), ("p2", 1.4, 2.95), ("p4", 2.95, 4.4), ("p3", 4.4, 5.95), ("p8", 5.95, 7.0), ("p5", 7.0, 9.3), ("p6", 9.3, 11.4), ("p7", 11.4, 13.9), ("p9", 13.9, 16.0),
          ("p10", 16.0, 18.7), ("p11", 18.7, 20.5), ("p12", 20.5, 22.5), ("p13", 22.5, 24.6), ("p14", 24.6, 25.9), ("p15", 25.9, 27.9), ("p16", 27.9, 29.5), ("p17", 29.5, 31.7),
          ("p18", 31.7, 33.8), ("p19", 33.8, 35.2), ("p21", 35.2, 36.6), ("p22", 36.6, 40.0), ("p23", 40.0, 41.6)]
+OFF = 2.9                                                                                          # cold open: his scariest line first, then "कुछ देर पहले…"
+SHOTS = [("c1", 0, OFF)] + [(k, a + OFF, b + OFF) for k, a, b in SHOTS]
 END = SHOTS[-1][2]; N = int(round(END * FPS)); INSIDE = ("p11", "p12", "p14", "p23")
 HE, SHE, LIE = "&H0030D8FF&", "&H00FFFFFF&", "&H00FFD040&"                                              # his lines yellow, hers white, her lie in blue
 CAP = [(0.0, 2.0, HE, "मैम… आपका पिज़्ज़ा।"), (2.2, 4.1, HE, "इसके… दो सौ रुपये।"), (4.4, 5.3, SHE, "थैंक यू…"), (5.45, 6.7, SHE, "ये रहे आपके पैसे।"),
@@ -12,8 +14,9 @@ CAP = [(0.0, 2.0, HE, "मैम… आपका पिज़्ज़ा।"), 
        (14.0, 15.75, HE, "ओह… कोई बात नहीं…"), (16.0, 18.75, HE, "क्या घर में… कोई और भी है?"), (18.95, 19.75, SHE, "हाँ हाँ…"), (19.9, 22.1, LIE, "आरव! हमारा ऑर्डर आ गया है…!"),
        (22.4, 24.55, SHE, "ओके… बाय बाय…"), (25.9, 27.65, HE, "किसी ने जवाब नहीं दिया…"), (28.0, 30.45, HE, "आप घर में… अकेली हो ना…?"),
        (30.7, 32.3, HE, "मैं बस दो मिनट…"), (32.5, 34.4, HE, "आपका बाथरूम यूज़ करूँगा…"), (35.4, 36.4, HE, "ठीक है?")]
-CH0, CH1 = 36.6, 40.0; COUNT = [(37.25, "3"), (38.15, "2"), (39.05, "1")]
-STRIKES = [(0.05, 1.0), (6.75, .6), (13.7, .7), (24.7, 1.0), (30.5, .8), (34.5, 1.0)]        # lightning: (time, strength), in gaps between lines
+CAP = [(.35, 2.75, HE, "आप घर में… अकेली हो ना…?")] + [(a + OFF, b + OFF, c, x) for a, b, c, x in CAP]
+CH0, CH1 = 36.6 + OFF, 40.0 + OFF; COUNT = [(a + OFF, n) for a, n in [(37.25, "3"), (38.15, "2"), (39.05, "1")]]
+STRIKES = [(0.0, 1.0), (OFF - .02, .9)] + [(t + OFF, s_) for t, s_ in [(6.75, .6), (13.7, .7), (24.7, 1.0), (30.5, .8), (34.5, 1.0)]]   # lightning: (time, strength)
 def flash_env(t):
     e = 0.
     for t0, s_ in STRIKES:
@@ -104,6 +107,7 @@ def boxd(x0, y0, x1, y1, col, a, b, lay=0):
 boxd(140, 1030, 940, 1130, "&H00101010&", CH0, CH1); ass.append(f"Dialogue: 3,{ts(CH0)},{ts(CH1)},B,,0,0,0,,{{\\an5\\pos(540,1080)\\fs64\\fad(120,0)}}तुम क्या करोगे?")
 boxd(120, 1170, 960, 1290, "&H0040A030&", CH0 + .15, CH1, 2); ass.append(f"Dialogue: 3,{ts(CH0 + .15)},{ts(CH1)},B,,0,0,0,,{{\\an5\\pos(540,1230)\\fs62\\fad(120,0)}}A  ·  दरवाज़ा बंद करो")
 boxd(120, 1320, 960, 1440, "&H003020B0&", CH0 + .3, CH1, 2); ass.append(f"Dialogue: 3,{ts(CH0 + .3)},{ts(CH1)},B,,0,0,0,,{{\\an5\\pos(540,1380)\\fs62\\fad(120,0)}}B  ·  अंदर आने दो")
+ass.append(f"Dialogue: 4,{ts(OFF + .05)},{ts(OFF + 1.5)},B,,0,0,0,,{{\\an8\\pos(540,240)\\fs58\\fad(150,250)}}कुछ देर पहले…")
 for k, (a, n) in enumerate(COUNT): ass.append(f"Dialogue: 4,{ts(a)},{ts(a + .85)},N,,0,0,0,,{{\\an5\\pos(540,1560)\\t(0,150,\\fscx130\\fscy130)\\t(150,300,\\fscx100\\fscy100)}}{n}")
 open(OUT + ".ass", "w").write("\n".join(ass))
 # sound: hallway hum, distant city, a sting when his face fills the frame, countdown ticks, the lock
@@ -122,19 +126,20 @@ for k_ in range(int(END * 30)):                                                 
 def put(x, at):
     i = int(at * SR); j = min(n, i + len(x)); a[i:j] += x[:j - i]
 u = np.arange(int(2.5 * SR)) / SR
-put(.45 * (np.sin(2 * np.pi * 55 * u * (1 - .3 * u / 2.5)) * np.exp(-u / .8) + .4 * bp(rng.normal(0, 1, len(u)), 1500, 6000) * np.exp(-u / .25)), 35.2)
+put(.45 * (np.sin(2 * np.pi * 55 * u * (1 - .3 * u / 2.5)) * np.exp(-u / .8) + .4 * bp(rng.normal(0, 1, len(u)), 1500, 6000) * np.exp(-u / .25)), 35.2 + OFF)
 put(.4 * np.sin(2 * np.pi * 70 * u) * np.exp(-u / .5), 0.0)
 for at, _ in COUNT: v = np.arange(int(.12 * SR)) / SR; put(.5 * np.sin(2 * np.pi * 1200 * v) * np.exp(-v / .03), at)
-v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), 40.85)
+v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), 40.85 + OFF)
 a = a / max(1e-6, np.abs(a).max()) * .35                                                           # ambience sits under the voices
 for t0, s_ in STRIKES:                                                                              # thunder: a sharp crack, then a long rolling rumble
-    d_ = .12 + .25 * (1 - s_); L = int(4.0 * SR); w_ = np.arange(L) / SR; rt = np.random.default_rng(int(t0 * 100))
+    d_ = 0. if t0 == 0 else .12 + .25 * (1 - s_); L = int(4.0 * SR); w_ = np.arange(L) / SR; rt = np.random.default_rng(int(t0 * 100))
     crack = bp(rt.normal(0, 1, L), 250, 6000) * np.exp(-w_ / .09) * (1 + 1.5 * (rt.uniform(0, 1, L) > .995))
     mod = np.interp(w_, np.linspace(0, 4, 40), rt.uniform(.3, 1, 40))
     rumble = bp(rt.normal(0, 1, L), 22, 170) * mod * np.minimum(1, w_ / .15) * np.exp(-w_ / 1.3)
     th = .5 * crack / np.abs(crack).max() + 1.0 * rumble / np.abs(rumble).max()
     put(.55 * s_ * th / np.abs(th).max(), t0 + d_)
-dv, dsr = sf.read("/home/claude/dlvvo/dialogue.wav"); dv = dv[:n] if len(dv) >= n else np.pad(dv, (0, n - len(dv)))
+d0, dsr = sf.read("/home/claude/dlvvo/dialogue.wav"); dv = np.zeros(n); ln_ = d0[int(28.0 * SR):int(30.45 * SR)]
+dv[int(.35 * SR):int(.35 * SR) + len(ln_)] += ln_; b_ = d0[:n - int(OFF * SR)]; dv[int(OFF * SR):int(OFF * SR) + len(b_)] += b_
 a = a + .95 * dv / max(1e-6, np.abs(dv).max())
 a = np.clip(a / max(1e-6, np.abs(a).max()) * .8, -1, 1); sf.write(OUT + ".wav", a, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", OUT + ".wav", "-vf", f"ass={OUT}.ass:fontsdir=/home/claude/horror-short-media/fonts", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",

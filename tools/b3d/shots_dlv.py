@@ -93,6 +93,12 @@ def rider(d):
     for x in np.linspace(-.68, .68, 19):
         k = 1 - (x / .88) ** 2; z = -.42 - .16 * k + .22 * (x / .86) ** 4 + .01 + rt.normal(0, .006)
         ball(1., mat("tooth", srgb("#cfc6a0"), rough=.5), (x, -.9 + .5 * (x / .86) ** 2, z), (.028 * rt.uniform(.8, 1.2), .1, (.035 + .02 * k) * rt.uniform(.8, 1.25)), H.off)
+    jw = empty((0, 0, 0), H.off); d.jaw = jw                                                        # the jaw: a black opening that grows and a lower row of teeth that drops
+    mo = ball(1., mat("mouthin", (.004, .002, .002), rough=1.), (0, -.84, -.6), (.5, .07, 1.), H.off); mo.scale = (1, 1, .01); mo.hide_render = True; d.mouth = mo
+    rl = np.random.default_rng(9)
+    for x in np.linspace(-.5, .5, 15):
+        k = 1 - (x / .88) ** 2; z = -.42 - .16 * k + .22 * (x / .86) ** 4 - .035 + rl.normal(0, .006)
+        ball(1., mat("tooth", srgb("#cfc6a0"), rough=.5), (x, -.9 + .5 * (x / .86) ** 2, z), (.026 * rl.uniform(.8, 1.2), .1, (.03 + .015 * k) * rl.uniform(.8, 1.25)), jw)
     fm = SW.skinm(PALE)
     for sd_ in ("Left", "Right"):                                                                    # long thin fingers
         hb_ = sd_ + "Hand"
@@ -202,7 +208,22 @@ def holdbag(R, C, t, u):
         if hs: c = sum(hs, Vector((0, 0, 0))) / len(hs); R["box"].location = (c.x, c.y - .1, c.z - .25)
 def still(at, look, lens, amp=.012): return FX(at, at, look, look, lens, amp=amp)
 SH = []
-def add(n, t0, t1, cam, cast, **k): SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
+import json as _js
+_J = _js.load(open("/home/claude/dlvvo/jaw.json")) if os.path.exists("/home/claude/dlvvo/jaw.json") else {"env": [], "off": {}}
+def jaw_at(x):
+    e = _J["env"]; i = x * 100
+    if not e or i < 0 or i >= len(e) - 1: return 0.
+    j = int(i); return e[j] + (e[j + 1] - e[j]) * (i - j)
+def setjaw(d, o):
+    if hasattr(d, "jaw"): d.jaw.location = (0, 0, -.14 * o); d.mouth.hide_render = o < .06; d.mouth.scale = (1, 1, .01 + .12 * o); d.mouth.location = (0, -.84, -.6 - .07 * o)
+def add(n, t0, t1, cam, cast, **k):
+    if n in _J["off"]:
+        an0, off = k.get("anim"), _J["off"][n]
+        def an1(R, C, t, u, an0=an0, off=off):
+            if an0: an0(R, C, t, u)
+            if "rider" in C: setjaw(C["rider"], jaw_at(t + off))
+        k["anim"] = an1
+    SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
 def money(R, C, t, u):
     holdbag(R, C, t, u); m = headpt(C["rider"]); e = (m[0] - .1 + .25 * u, m[1] - 2.9, m[2] - 2.0)        # her hand with two ₹100 notes, reaching out
     arm(R, (1.9, -5.6, 3.4), e, "#b0506a") if "armdone" not in R else None; R["armdone"] = 1
@@ -239,8 +260,9 @@ add("p17", 30.0, 32.2, GAP, {"rider": dict(GR)}, anim=gap2)                     
 add("p18", 32.2, 34.3, onhead("rider", (3.4, 2.9), -.15, .05, 54, .35), {"rider": dict(RD, hr=.2)})                                # "मैं बस दो मिनट…"
 add("p19", 34.3, 36.4, GAP, {"rider": dict(GR, lean=(.3, 0))}, anim=gap2)                                                          # "…आपका बाथरूम यूज़ करूँगा…"
 add("p20", 36.4, 38.3, onhead("rider", (2.9, 2.4), .1, .05, 55, .35), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})
-add("p21", 38.3, 40.95, onhead("rider", (2.4, 1.9), 0, .05, 55, .35), {"rider": dict(RD, hr=.35)})                                  # "ठीक है?"
+add("p21", 38.3, 39.8, onhead("rider", (2.4, 1.9), 0, .05, 55, .35), {"rider": dict(RD, hr=.35)})                                  # "ठीक है?"
 add("p22", 40.95, 44.35, onhead("rider", (3.4, 2.6), 0, .05, 50, .35), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})   # the choice + 3-2-1
 add("p23", 44.35, 45.95, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {}, props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0), "#b0506a"))   # her hand on the lock
+add("c1", 50.0, 52.9, onhead("rider", (2.6, 2.0), 0, .05, 55, .35), {"rider": dict(RD, hr=.3)})                                   # cold open: "आप घर में… अकेली हो ना…?"
 import shots as _sh
 _sh.SHOTS[:] = SH
