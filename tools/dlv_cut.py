@@ -15,18 +15,46 @@ def frm(name, x):
     rd = lambda j: cv2.resize(cv2.imread(f"{d}/{fs[j]}"), (W, H), interpolation=cv2.INTER_CUBIC)
     a = rd(i); return a if k < .05 or i + 1 >= len(fs) else cv2.addWeighted(a, 1 - k, rd(i + 1), k, 0)
 Y, X = np.mgrid[0:H, 0:W]; VIG = (np.clip(1.15 - .55 * (((X - W / 2) / (W / 2)) ** 2 + ((Y - H / 2) / (H / 2)) ** 2), .5, 1) * 255).astype(np.uint8); VIG = cv2.merge([VIG] * 3)
-RAIN = []                                                                                     # three layers of rain streaks, scrolled down at different speeds
-rr = np.random.default_rng(11)
-for lay, (nn, ln_, th_, al) in enumerate(((260, 46, 1, .22), (140, 80, 2, .28), (40, 150, 3, .35))):
-    img = np.zeros((H * 2, W), np.uint8)
-    for _ in range(nn * 2):
-        x, y = rr.integers(0, W), rr.integers(0, H * 2); cv2.line(img, (int(x), int(y)), (int(x - ln_ * .12), int(y + ln_)), 255, th_, cv2.LINE_AA)
-    RAIN.append((cv2.GaussianBlur(img, (0, 0), .8 + lay * .4), al, (900, 1500, 2300)[lay]))
-def rain(f, t):
-    acc = np.zeros((H, W), np.float32)
-    for img, al, sp in RAIN:
-        o = int(t * sp) % H; acc += img[H - o:2 * H - o].astype(np.float32) * al
-    r = np.clip(acc, 0, 255).astype(np.uint8); return cv2.add(f, cv2.merge([r, (r * .95).astype(np.uint8), (r * .8).astype(np.uint8)]))
+# rain: individual drops at different depths (near = big, fast, soft; far = small, faint), wind gusts that tilt it, splashes on the box top
+rr = np.random.default_rng(11); ND = 650; LOOP = END                                             # periodic in LOOP so the reel loops cleanly
+dep = rr.uniform(.15, 1., ND) ** 1.6; dx0 = rr.uniform(-.15, 1.15, ND) * W; ph0 = rr.uniform(0, 1, ND)
+spd = (1700 + 2600 * (1 - dep)) * rr.uniform(.85, 1.15, ND)                                    # px / s
+cyc = np.maximum(1, np.round(spd * LOOP / (H * 1.25)))                                          # whole number of falls per loop
+spd = cyc * H * 1.25 / LOOP
+def wind(t):                                                                                     # slow gusts, periodic in LOOP
+    return .16 + .09 * math.sin(2 * math.pi * t / LOOP * 2 + .7) + .05 * math.sin(2 * math.pi * t / LOOP * 5 + 2.1)
+BOXTOP = {"d1": 1640, "d6": 1655, "d11": 1640}
+def rain(f, t, shot):
+    acc = np.zeros((H // 2, W // 2), np.float32); w_ = wind(t)
+    y = ((ph0 + t * spd / (H * 1.25)) % 1.) * H * 1.25 - H * .12
+    x = dx0 + w_ * (y + H * .12) - w_ * H * .5
+    ln = (.011 + .028 * (1 - dep)) * spd; th = np.where(dep < .3, 3, np.where(dep < .6, 2, 1))
+    for i in range(ND):
+        x0, y0 = x[i], y[i]; x1, y1 = x0 - w_ * ln[i], y0 - ln[i]
+        if y0 < -20 or y1 > H + 20: continue
+        a_ = 14 + 62 * (1 - dep[i]) if dep[i] > .3 else 45
+        cv2.line(acc, (int(x1 / 2), int(y1 / 2)), (int(x0 / 2), int(y0 / 2)), a_, 1 if th[i] < 3 else 2, cv2.LINE_AA)
+    acc = cv2.GaussianBlur(acc, (0, 0), .7); near = np.zeros_like(acc)
+    for i in np.where(dep < .28)[0]:                                                              # the closest drops are out of focus
+        x0, y0 = x[i], y[i]; x1, y1 = x0 - w_ * ln[i] * 1.4, y0 - ln[i] * 1.4
+        if -40 < y0 < H + 40: cv2.line(near, (int(x1 / 2), int(y1 / 2)), (int(x0 / 2), int(y0 / 2)), 50, 4, cv2.LINE_AA)
+    acc += cv2.GaussianBlur(near, (0, 0), 4)
+    if shot in BOXTOP:                                                                           # splashes on the box top: a tiny crown of droplets and a ring
+        yb = BOXTOP[shot] // 2; rs = np.random.default_rng(int(t * 30) // 2)
+        for sp_ in range(14):
+            k_ = int(t * 30) - sp_; rk = np.random.default_rng(abs(k_) * 7 + 3 + (100000 if k_ < 0 else 0)); n_ = rk.integers(1, 4)
+            for _ in range(n_):
+                xs = rk.uniform(.08, .92) * W / 2; age = sp_ / 30.
+                if age < .18:
+                    for q in range(5):
+                        an = math.pi * (.15 + .7 * q / 4); r_ = 4 + 60 * age
+                        cv2.circle(acc, (int(xs + r_ * math.cos(an) * 1.2), int(yb - r_ * math.sin(an) + 180 * age * age)), 1, 160 * (1 - age / .18), -1, cv2.LINE_AA)
+                if age < .3: cv2.ellipse(acc, (int(xs), int(yb + 2)), (int(3 + 40 * age), int(1 + 6 * age)), 0, 0, 360, 110 * (1 - age / .3), 1, cv2.LINE_AA)
+    r = cv2.resize(np.clip(acc, 0, 255), (W, H), interpolation=cv2.INTER_LINEAR)
+    lum = cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 25) / 255   # drops pick up the light behind them
+    r = r * (.35 + .9 * lum)
+    out = f.astype(np.float32); out[..., 0] += r * .95; out[..., 1] += r * .98; out[..., 2] += r * .85
+    return np.clip(out, 0, 255).astype(np.uint8)
 def bloom(f):
     hi = cv2.threshold(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 232, 255, cv2.THRESH_TOZERO)[1]; m = cv2.merge([hi] * 3)
     g = cv2.GaussianBlur(cv2.bitwise_and(f, m), (0, 0), 14); g2 = cv2.GaussianBlur(cv2.bitwise_and(f, m), (0, 0), 40)
@@ -40,7 +68,7 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
 for i in range(N):
     t = i / FPS; k, t0, t1 = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1])
     f = frm(k, (t - t0) * 15); f = grade(bloom(f))
-    if k not in ("d5", "d10"): f = rain(f, t)                                                    # rain outside, not inside the flat
+    if k not in ("d5", "d10"): f = rain(f, t, k)                                                    # rain outside, not inside the flat
     f = cv2.multiply(f, VIG, scale=1 / 255)
     if CH0 <= t < CH1: f = cv2.addWeighted(f, .78, np.zeros_like(f), .22, 0)
     p.stdin.write(f.tobytes())
@@ -66,7 +94,13 @@ def bp(x, lo, hi):
     X_ = np.fft.rfft(x); fq = np.fft.rfftfreq(len(x), 1 / SR); X_[(fq < lo) | (fq > hi)] = 0; return np.fft.irfft(X_, len(x))
 a += .05 * np.sin(2 * np.pi * 50 * tt) + .03 * np.sin(2 * np.pi * 100 * tt) + .05 * bp(rng.normal(0, 1, n), 80, 600)
 a += .06 * bp(rng.normal(0, 1, n), 300, 2500) * (.6 + .4 * np.sin(2 * np.pi * .07 * tt))
-a += .12 * bp(rng.normal(0, 1, n), 1200, 9000) * (.8 + .2 * np.sin(2 * np.pi * .13 * tt))      # heavy rain
+gust = np.array([wind(x_) for x_ in tt[::480]]); gust = np.interp(tt, tt[::480], gust)
+a += (.12 + .25 * (gust - .16)) * bp(rng.normal(0, 1, n), 1200, 9000)                           # heavy rain, louder in the gusts
+for k_ in range(int(END * 30)):                                                                   # drops ticking on the box and railing
+    rk = np.random.default_rng(k_ * 7 + 3)
+    for _ in range(rk.integers(1, 4)):
+        v_ = np.arange(int(.03 * SR)) / SR; i_ = int((k_ / 30 + rk.uniform(0, .033)) * SR); j_ = min(n, i_ + len(v_))
+        a[i_:j_] += (.05 * bp(rng.normal(0, 1, len(v_)), 2500, 9000) * np.exp(-v_ / .006))[:j_ - i_]
 def put(x, at):
     i = int(at * SR); j = min(n, i + len(x)); a[i:j] += x[:j - i]
 u = np.arange(int(2.5 * SR)) / SR
