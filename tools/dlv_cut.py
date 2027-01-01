@@ -5,8 +5,12 @@ OUT = sys.argv[1]; FR = "/home/claude/b3d/dlv2"; W, H, FPS, SR = 1080, 1920, 30,
 SHOTS = [("p1", 0, 1.4), ("p2", 1.4, 2.95), ("p4", 2.95, 4.4), ("p3", 4.4, 5.95), ("p8", 5.95, 7.0), ("p5", 7.0, 9.3), ("p6", 9.3, 11.4), ("p7", 11.4, 13.9), ("p9", 13.9, 16.0),
          ("p10", 16.0, 18.7), ("p11", 18.7, 20.5), ("p12", 20.5, 22.5), ("p13", 22.5, 24.6), ("p14", 24.6, 25.9), ("p15", 25.9, 27.9), ("p16", 27.9, 29.5), ("p17", 29.5, 31.7),
          ("p18", 31.7, 33.8), ("p19", 33.8, 35.2), ("p21", 35.2, 36.6), ("p22", 36.6, 40.0), ("p23", 40.0, 41.6)]
+PAUSES = [(2.15, .9), (6.85, .7)]                                                                  # 1 s breaks after "मैम… आपका पिज़्ज़ा" and after "ये रहे आपके पैसे"
+def SP(t): return t + sum(d for at, d in PAUSES if t >= at - 1e-6)
+SHOTS = [("p1", 0, 1.4), ("p2", 1.4, 2.15), ("p20", 2.15, 3.05), ("p2", 3.05, 3.85, .75), ("p4", 3.85, 5.3), ("p3", 5.3, 6.85), ("p8", 6.85, 8.6)] + \
+        [(k, a + 1.6, b + 1.6) for k, a, b in SHOTS[5:]]                                          # the pause after "pizza" cuts away to his silent stare, then back
 OFF = 2.9                                                                                          # cold open: his scariest line first, then "कुछ देर पहले…"
-SHOTS = [("c1", 0, OFF)] + [(k, a + OFF, b + OFF) for k, a, b in SHOTS]
+SHOTS = [("c1", 0, OFF)] + [(s_[0], s_[1] + OFF, s_[2] + OFF) + tuple(s_[3:]) for s_ in SHOTS]
 END = SHOTS[-1][2]; N = int(round(END * FPS)); INSIDE = ("p11", "p12", "p14", "p23")
 HE, SHE, LIE = "&H0030D8FF&", "&H00FFFFFF&", "&H00FFD040&"                                              # his lines yellow, hers white, her lie in blue
 CAP = [(0.0, 2.0, HE, "मैम… आपका पिज़्ज़ा।"), (2.2, 4.1, HE, "इसके… दो सौ रुपये।"), (4.4, 5.3, SHE, "थैंक यू…"), (5.45, 6.7, SHE, "ये रहे आपके पैसे।"),
@@ -14,9 +18,9 @@ CAP = [(0.0, 2.0, HE, "मैम… आपका पिज़्ज़ा।"), 
        (14.0, 15.75, HE, "ओह… कोई बात नहीं…"), (16.0, 18.75, HE, "क्या घर में… कोई और भी है?"), (18.95, 19.75, SHE, "हाँ हाँ…"), (19.9, 22.1, LIE, "आरव! हमारा ऑर्डर आ गया है…!"),
        (22.4, 24.55, SHE, "ओके… बाय बाय…"), (25.9, 27.65, HE, "किसी ने जवाब नहीं दिया…"), (28.0, 30.45, HE, "आप घर में… अकेली हो ना…?"),
        (30.7, 32.3, HE, "मैं बस दो मिनट…"), (32.5, 34.4, HE, "आपका बाथरूम यूज़ करूँगा…"), (35.4, 36.4, HE, "ठीक है?")]
-CAP = [(.35, 2.75, HE, "आप घर में… अकेली हो ना…?")] + [(a + OFF, b + OFF, c, x) for a, b, c, x in CAP]
-CH0, CH1 = 36.6 + OFF, 40.0 + OFF; COUNT = [(a + OFF, n) for a, n in [(37.25, "3"), (38.15, "2"), (39.05, "1")]]
-STRIKES = [(0.0, 1.0), (OFF - .02, .9)] + [(t + OFF, s_) for t, s_ in [(6.75, .6), (13.7, .7), (24.7, 1.0), (30.5, .8), (34.5, 1.0)]]   # lightning: (time, strength)
+CAP = [(.35, 2.75, HE, "आप घर में… अकेली हो ना…?")] + [(SP(a) + OFF, SP(b) + OFF, c, x) for a, b, c, x in CAP]
+CH0, CH1 = SP(36.6) + OFF, SP(40.0) + OFF; COUNT = [(SP(a) + OFF, n) for a, n in [(37.25, "3"), (38.15, "2"), (39.05, "1")]]
+STRIKES = [(0.0, 1.0), (OFF - .02, .9)] + [(SP(t) + OFF, s_) for t, s_ in [(6.75, .6), (13.7, .7), (24.7, 1.0), (30.5, .8), (34.5, 1.0)]]   # lightning: (time, strength)
 def flash_env(t):
     e = 0.
     for t0, s_ in STRIKES:
@@ -87,8 +91,8 @@ def grade(f):
 tmp = OUT + ".v.mp4"
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
 for i in range(N):
-    t = i / FPS; k, t0, t1 = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1])
-    f = frm(k, (t - t0) * 15); f = grade(bloom(f)); f = lightning(f, flash_env(t), k in INSIDE)
+    t = i / FPS; sh_ = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1]); k, t0 = sh_[0], sh_[1]; o_ = sh_[3] if len(sh_) > 3 else 0
+    f = frm(k, (t - t0 + o_) * 15); f = grade(bloom(f)); f = lightning(f, flash_env(t), k in INSIDE)
     if k not in INSIDE: f = rain(f, t, k)                                                    # rain outside, not inside the flat
     f = cv2.multiply(f, VIG, scale=1 / 255)
     if CH0 <= t < CH1: f = cv2.addWeighted(f, .78, np.zeros_like(f), .22, 0)
@@ -126,10 +130,10 @@ for k_ in range(int(END * 30)):                                                 
 def put(x, at):
     i = int(at * SR); j = min(n, i + len(x)); a[i:j] += x[:j - i]
 u = np.arange(int(2.5 * SR)) / SR
-put(.45 * (np.sin(2 * np.pi * 55 * u * (1 - .3 * u / 2.5)) * np.exp(-u / .8) + .4 * bp(rng.normal(0, 1, len(u)), 1500, 6000) * np.exp(-u / .25)), 35.2 + OFF)
+put(.45 * (np.sin(2 * np.pi * 55 * u * (1 - .3 * u / 2.5)) * np.exp(-u / .8) + .4 * bp(rng.normal(0, 1, len(u)), 1500, 6000) * np.exp(-u / .25)), SP(35.2) + OFF)
 put(.4 * np.sin(2 * np.pi * 70 * u) * np.exp(-u / .5), 0.0)
 for at, _ in COUNT: v = np.arange(int(.12 * SR)) / SR; put(.5 * np.sin(2 * np.pi * 1200 * v) * np.exp(-v / .03), at)
-v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), 40.85 + OFF)
+v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), SP(40.85) + OFF)
 a = a / max(1e-6, np.abs(a).max()) * .35                                                           # ambience sits under the voices
 for t0, s_ in STRIKES:                                                                              # thunder: a sharp crack, then a long rolling rumble
     d_ = 0. if t0 == 0 else .12 + .25 * (1 - s_); L = int(4.0 * SR); w_ = np.arange(L) / SR; rt = np.random.default_rng(int(t0 * 100))
@@ -139,7 +143,11 @@ for t0, s_ in STRIKES:                                                          
     th = .5 * crack / np.abs(crack).max() + 1.0 * rumble / np.abs(rumble).max()
     put(.55 * s_ * th / np.abs(th).max(), t0 + d_)
 d0, dsr = sf.read("/home/claude/dlvvo/dialogue.wav"); dv = np.zeros(n); ln_ = d0[int(28.0 * SR):int(30.45 * SR)]
-dv[int(.35 * SR):int(.35 * SR) + len(ln_)] += ln_; b_ = d0[:n - int(OFF * SR)]; dv[int(OFF * SR):int(OFF * SR) + len(b_)] += b_
+dv[int(.35 * SR):int(.35 * SR) + len(ln_)] += ln_; cuts = [0] + [int(at * SR) for at, _ in PAUSES] + [len(d0)]; pieces = []
+for j in range(len(cuts) - 1):
+    pieces.append(d0[cuts[j]:cuts[j + 1]])
+    if j < len(PAUSES): pieces.append(np.zeros(int(PAUSES[j][1] * SR)))
+b_ = np.concatenate(pieces)[:n - int(OFF * SR)]; dv[int(OFF * SR):int(OFF * SR) + len(b_)] += b_
 a = a + .95 * dv / max(1e-6, np.abs(dv).max())
 a = np.clip(a / max(1e-6, np.abs(a).max()) * .8, -1, 1); sf.write(OUT + ".wav", a, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", OUT + ".wav", "-vf", f"ass={OUT}.ass:fontsdir=/home/claude/horror-short-media/fonts", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
