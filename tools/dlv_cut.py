@@ -13,6 +13,18 @@ CAP = [(0.0, 2.0, HE, "मैम… आपका पिज़्ज़ा।"), 
        (22.4, 24.55, SHE, "ओके… बाय बाय…"), (25.9, 27.65, HE, "किसी ने जवाब नहीं दिया…"), (28.0, 30.45, HE, "आप घर में… अकेली हो ना…?"),
        (30.7, 32.3, HE, "मैं बस दो मिनट…"), (32.5, 34.4, HE, "आपका बाथरूम यूज़ करूँगा…"), (35.4, 36.4, HE, "ठीक है?")]
 CH0, CH1 = 36.6, 40.0; COUNT = [(37.25, "3"), (38.15, "2"), (39.05, "1")]
+STRIKES = [(0.05, 1.0), (6.75, .6), (13.7, .7), (24.7, 1.0), (30.5, .8), (34.5, 1.0)]        # lightning: (time, strength), in gaps between lines
+def flash_env(t):
+    e = 0.
+    for t0, s_ in STRIKES:
+        u = t - t0
+        if 0 <= u < 1.2: e += s_ * (math.exp(-u / .05) + .7 * math.exp(-max(0, u - .13) / .06) * (u >= .13) + .45 * math.exp(-max(0, u - .34) / .12) * (u >= .34))
+    return min(e, 1.6)
+def lightning(f, e, inside):
+    if e < .01: return f
+    e = e * (.35 if inside else 1.)
+    x = f.astype(np.float32); x = x * (1 + 1.3 * e) + e * np.array([95, 85, 70])              # cold blue-white light, lifts the shadows
+    return np.clip(x, 0, 255).astype(np.uint8)
 cache = {}
 def frm(name, x):
     d = f"{FR}/{name}"
@@ -73,7 +85,7 @@ tmp = OUT + ".v.mp4"
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
 for i in range(N):
     t = i / FPS; k, t0, t1 = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1])
-    f = frm(k, (t - t0) * 15); f = grade(bloom(f))
+    f = frm(k, (t - t0) * 15); f = grade(bloom(f)); f = lightning(f, flash_env(t), k in INSIDE)
     if k not in INSIDE: f = rain(f, t, k)                                                    # rain outside, not inside the flat
     f = cv2.multiply(f, VIG, scale=1 / 255)
     if CH0 <= t < CH1: f = cv2.addWeighted(f, .78, np.zeros_like(f), .22, 0)
@@ -115,6 +127,13 @@ put(.4 * np.sin(2 * np.pi * 70 * u) * np.exp(-u / .5), 0.0)
 for at, _ in COUNT: v = np.arange(int(.12 * SR)) / SR; put(.5 * np.sin(2 * np.pi * 1200 * v) * np.exp(-v / .03), at)
 v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), 40.85)
 a = a / max(1e-6, np.abs(a).max()) * .35                                                           # ambience sits under the voices
+for t0, s_ in STRIKES:                                                                              # thunder: a sharp crack, then a long rolling rumble
+    d_ = .12 + .25 * (1 - s_); L = int(4.0 * SR); w_ = np.arange(L) / SR; rt = np.random.default_rng(int(t0 * 100))
+    crack = bp(rt.normal(0, 1, L), 250, 6000) * np.exp(-w_ / .09) * (1 + 1.5 * (rt.uniform(0, 1, L) > .995))
+    mod = np.interp(w_, np.linspace(0, 4, 40), rt.uniform(.3, 1, 40))
+    rumble = bp(rt.normal(0, 1, L), 22, 170) * mod * np.minimum(1, w_ / .15) * np.exp(-w_ / 1.3)
+    th = .5 * crack / np.abs(crack).max() + 1.0 * rumble / np.abs(rumble).max()
+    put(.55 * s_ * th / np.abs(th).max(), t0 + d_)
 dv, dsr = sf.read("/home/claude/dlvvo/dialogue.wav"); dv = dv[:n] if len(dv) >= n else np.pad(dv, (0, n - len(dv)))
 a = a + .95 * dv / max(1e-6, np.abs(dv).max())
 a = np.clip(a / max(1e-6, np.abs(a).max()) * .8, -1, 1); sf.write(OUT + ".wav", a, SR)
