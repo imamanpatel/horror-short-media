@@ -1,12 +1,18 @@
 """Hindi delivery POV reel: Blender frames -> 1080x1920 30 fps, Hindi captions, A/B choice with countdown, ambience (no voice yet).
 python3 tools/dlv_cut.py out.mp4"""
 import os, sys, math, subprocess, numpy as np, cv2, soundfile as sf
-OUT = sys.argv[1]; FR = "/home/claude/b3d/dlv"; W, H, FPS, SR = 1080, 1920, 30, 48000
-SHOTS = [("d1", 0, 2.0), ("d2", 2.0, 3.6), ("d3", 3.6, 5.2), ("d4", 5.2, 7.0), ("d5", 7.0, 8.6), ("d6", 8.6, 10.2), ("d7", 10.2, 12.0), ("d8", 12.0, 13.6), ("d9", 13.6, 17.0), ("d10", 17.0, 18.6), ("d11", 18.6, 20.6)]
-END = SHOTS[-1][2]; N = int(round(END * FPS))
-CAP = [(0.15, 1.9, "मैडम… आपका ऑर्डर।"), (2.1, 3.5, "ओह… सॉरी।"), (3.7, 5.1, "कोई बात नहीं…"), (5.3, 6.9, "घर पर… और कोई है?"), (8.7, 10.1, "आपकी रात अच्छी गुज़रे।"),
-       (10.3, 11.9, "बस दो मिनट लगेंगे…"), (12.1, 13.5, "ठीक है?"), (18.7, 20.5, "दो सौ रुपये हुए।")]
-CH0, CH1 = 13.6, 17.0; COUNT = [(14.2, "3"), (15.1, "2"), (16.0, "1")]
+OUT = sys.argv[1]; FR = "/home/claude/b3d/dlv2"; W, H, FPS, SR = 1080, 1920, 30, 48000
+SHOTS = [("p1", 0, 1.4), ("p2", 1.4, 2.95), ("p3", 2.95, 4.5), ("p4", 4.5, 6.2), ("p5", 6.2, 8.5), ("p6", 8.5, 10.6), ("p7", 10.6, 13.1), ("p8", 13.1, 15.0), ("p9", 15.0, 17.1),
+         ("p10", 17.1, 19.2), ("p11", 19.2, 21.0), ("p12", 21.0, 23.0), ("p13", 23.0, 25.1), ("p14", 25.1, 26.4), ("p15", 26.4, 28.4), ("p16", 28.4, 30.0), ("p17", 30.0, 32.2),
+         ("p18", 32.2, 34.3), ("p19", 34.3, 36.4), ("p20", 36.4, 38.3), ("p21", 38.3, 40.95), ("p22", 40.95, 44.35), ("p23", 44.35, 45.95)]
+END = SHOTS[-1][2]; N = int(round(END * FPS)); INSIDE = ("p11", "p12", "p14", "p23")
+HE, SHE, LIE = "&H0030D8FF&", "&H00FFFFFF&", "&H00FFD040&"                                              # his lines yellow, hers white, her lie in blue
+CAP = [(0.0, 1.2, HE, "मैम… आपका पिज़्ज़ा।"), (1.35, 2.5, HE, "इसके… दो सौ रुपये।"), (2.95, 3.9, SHE, "थैंक यू…"), (4.6, 5.85, SHE, "ये रहे आपके पैसे।"),
+       (6.45, 8.4, HE, "क्या मैं… आपका बाथरूम यूज़ कर सकता हूँ?"), (8.95, 10.4, SHE, "ओह… सॉरी…"), (10.85, 13.0, SHE, "माय टॉयलेट इज़ एक्चुअली ब्रोकन।"),
+       (13.65, 16.4, HE, "ओह… कोई बात नहीं…"), (17.2, 18.95, HE, "क्या घर में… कोई और भी है?"), (19.35, 20.5, SHE, "हाँ हाँ…"), (20.5, 22.45, LIE, "आरव! हमारा ऑर्डर आ गया है…!"),
+       (22.9, 25.05, SHE, "ओके… बाय बाय…"), (26.4, 29.1, HE, "किसी ने जवाब नहीं दिया…"), (29.9, 31.65, HE, "आप घर में… अकेली हो ना…?"),
+       (32.35, 35.6, HE, "मैं बस दो मिनट…"), (35.6, 39.05, HE, "आपका बाथरूम यूज़ करूँगा…"), (40.05, 40.95, HE, "ठीक है?")]
+CH0, CH1 = 40.95, 44.35; COUNT = [(41.6, "3"), (42.5, "2"), (43.4, "1")]
 cache = {}
 def frm(name, x):
     d = f"{FR}/{name}"
@@ -23,7 +29,7 @@ cyc = np.maximum(1, np.round(spd * LOOP / (H * 1.25)))                          
 spd = cyc * H * 1.25 / LOOP
 def wind(t):                                                                                     # slow gusts, periodic in LOOP
     return .16 + .09 * math.sin(2 * math.pi * t / LOOP * 2 + .7) + .05 * math.sin(2 * math.pi * t / LOOP * 5 + 2.1)
-BOXTOP = {"d1": 1640, "d6": 1655, "d11": 1640}
+BOXTOP = {"p1": 1640, "p8": 1655}
 def rain(f, t, shot):
     acc = np.zeros((H // 2, W // 2), np.float32); w_ = wind(t)
     y = ((ph0 + t * spd / (H * 1.25)) % 1.) * H * 1.25 - H * .12
@@ -68,7 +74,7 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
 for i in range(N):
     t = i / FPS; k, t0, t1 = next(s for s in SHOTS if s[1] <= t < s[2] or s is SHOTS[-1])
     f = frm(k, (t - t0) * 15); f = grade(bloom(f))
-    if k not in ("d5", "d10"): f = rain(f, t, k)                                                    # rain outside, not inside the flat
+    if k not in INSIDE: f = rain(f, t, k)                                                    # rain outside, not inside the flat
     f = cv2.multiply(f, VIG, scale=1 / 255)
     if CH0 <= t < CH1: f = cv2.addWeighted(f, .78, np.zeros_like(f), .22, 0)
     p.stdin.write(f.tobytes())
@@ -80,7 +86,7 @@ ass = ["[Script Info]", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 2", "", 
        "Style: B,Hind,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3,0,5,0,0,0,1",
        "Style: N,Hind,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,5,0,5,0,0,0,1", "", "[Events]",
        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-for a, b, c in CAP: ass.append(f"Dialogue: 1,{ts(a)},{ts(b)},C,,0,0,0,,{{\\fad(60,60)\\t(0,120,\\fscx108\\fscy108)\\t(120,240,\\fscx100\\fscy100)}}{c}")
+for a, b, col, c in CAP: ass.append(f"Dialogue: 1,{ts(a)},{ts(b)},C,,0,0,0,,{{\\fad(60,60)\\1c{col}\\t(0,120,\\fscx108\\fscy108)\\t(120,240,\\fscx100\\fscy100)}}{c}")
 def boxd(x0, y0, x1, y1, col, a, b, lay=0):
     ass.append(f"Dialogue: {lay},{ts(a)},{ts(b)},B,,0,0,0,,{{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c{col}\\fad(120,0)}}m {x0} {y0} l {x1} {y0} {x1} {y1} {x0} {y1}{{\\p0}}")
 boxd(140, 1030, 940, 1130, "&H00101010&", CH0, CH1); ass.append(f"Dialogue: 3,{ts(CH0)},{ts(CH1)},B,,0,0,0,,{{\\an5\\pos(540,1080)\\fs64\\fad(120,0)}}तुम क्या करोगे?")
@@ -104,10 +110,13 @@ for k_ in range(int(END * 30)):                                                 
 def put(x, at):
     i = int(at * SR); j = min(n, i + len(x)); a[i:j] += x[:j - i]
 u = np.arange(int(2.5 * SR)) / SR
-put(.55 * (np.sin(2 * np.pi * 55 * u * (1 - .3 * u / 2.5)) * np.exp(-u / .8) + .4 * bp(rng.normal(0, 1, len(u)), 1500, 6000) * np.exp(-u / .25)), 12.0)
+put(.45 * (np.sin(2 * np.pi * 55 * u * (1 - .3 * u / 2.5)) * np.exp(-u / .8) + .4 * bp(rng.normal(0, 1, len(u)), 1500, 6000) * np.exp(-u / .25)), 38.3)
 put(.4 * np.sin(2 * np.pi * 70 * u) * np.exp(-u / .5), 0.0)
 for at, _ in COUNT: v = np.arange(int(.12 * SR)) / SR; put(.5 * np.sin(2 * np.pi * 1200 * v) * np.exp(-v / .03), at)
-v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), 17.6)
+v = np.arange(int(.4 * SR)) / SR; put(.6 * (bp(rng.normal(0, 1, len(v)), 800, 5000) * np.exp(-v / .03) + np.sin(2 * np.pi * 180 * v) * np.exp(-v / .05)), 45.2)
+a = a / max(1e-6, np.abs(a).max()) * .35                                                           # ambience sits under the voices
+dv, dsr = sf.read("/home/claude/dlvvo/dialogue.wav"); dv = dv[:n] if len(dv) >= n else np.pad(dv, (0, n - len(dv)))
+a = a + .95 * dv / max(1e-6, np.abs(dv).max())
 a = np.clip(a / max(1e-6, np.abs(a).max()) * .8, -1, 1); sf.write(OUT + ".wav", a, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", OUT + ".wav", "-vf", f"ass={OUT}.ass:fontsdir=/home/claude/horror-short-media/fonts", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], check=True)

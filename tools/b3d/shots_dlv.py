@@ -203,19 +203,44 @@ def holdbag(R, C, t, u):
 def still(at, look, lens, amp=.012): return FX(at, at, look, look, lens, amp=amp)
 SH = []
 def add(n, t0, t1, cam, cast, **k): SH.append((n, t0, t1, SW.shot(t0, t1, cam, cast, **k)))
-add("d1", 0, 2.0, onhead("rider", (6.2, 5.6), 0, -.9, 40, 0.35), {"rider": dict(RD)}, anim=holdbag)                                          # "मैडम… आपका ऑर्डर"
-add("d2", 2.0, 3.6, onhead("rider", (5.6, 5.0), .2, .1, 50, 0.35), {"rider": dict(RD, hy=lambda u: .25 * math.sin(u * 3), hp=.1)})
-add("d3", 3.6, 5.2, onhead("rider", (4.6, 4.2), -.2, .1, 52, 0.35), {"rider": dict(RD, hr=.25)})
-add("d4", 5.2, 7.0, onhead("rider", (4.4, 3.8), .3, .1, 50, 0.35), {"rider": dict(RD, hy=lambda u: -.5 * SS(0, .6, u), lean=(.35, 0))})        # "घर में… और कोई है?"
-add("d5", 7.0, 8.6, FX((0, -2.5, 5.8), (0, -2.5, 5.8), (-4, -16, 3.8), (1, -16, 4.2), 32), {}, props=lambda R: (R["lamp"].data.__setattr__("energy", 3500), light("AREA", (0, -9, 11.5), 1400, (1., .8, .6), 6., (0, -9, 0))))                                                   # you look back: empty room
-add("d6", 8.6, 10.2, onhead("rider", (5.8, 5.2), .3, -.9, 40, 0.35), {"rider": dict(RD, hr=-.15)}, anim=holdbag)                               # "आपकी रात अच्छी गुज़रे"
-def gap(R, C, t, u):
-    R["door"].rotation_euler = (0, 0, -.72 + .06 * SS(0, 1, u)); d = C["rider"]; reach(d, "Left", (1.35, -2.4, 6.7 - .15 * u))
-add("d7", 10.2, 12.0, FX((3.6, -6.0, 7.3), (3.3, -5.2, 7.2), (1.6, .6, 6.9), (1.6, .6, 6.9), 40), {"rider": dict(RD, at=(1.8, .4), face=.25, lean=(.22, 0), hy=.2)}, anim=gap)   # he grips the door through the gap
-add("d8", 12.0, 13.6, onhead("rider", (2.6, 2.1), 0, .05, 55, 0.35), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})                           # "ठीक है?"
-add("d9", 13.6, 17.0, onhead("rider", (3.4, 2.6), 0, .05, 50, 0.35), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})               # the choice + countdown
-add("d10", 17.0, 18.6, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {},
-    props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0)))                                                                             # your hand on the lock
-add("d11", 18.6, 20.6, onhead("rider", (6.6, 6.2), 0, -.9, 40, 0.35), {"rider": dict(RD)}, anim=holdbag)                                       # "दो सौ रुपये हुए" -> loops to d1
+def money(R, C, t, u):
+    holdbag(R, C, t, u); m = headpt(C["rider"]); e = (m[0] - .1 + .25 * u, m[1] - 2.9, m[2] - 2.0)        # her hand with two ₹100 notes, reaching out
+    arm(R, (1.9, -5.6, 3.4), e, "#b0506a") if "armdone" not in R else None; R["armdone"] = 1
+    if "note" not in R: R["note"] = box((-.36, -.02, -.17), (.36, .02, .17), mat("note100", srgb("#8a7ab0"), rough=.6, noise=.2))
+    R["note"].location = (e[0] + .05, e[1] + .1, e[2] + .3); R["note"].rotation_euler = (.3, 0, .2)
+def door(rot):
+    def f(R, C, t, u): R["door"].rotation_euler = (0, 0, rot(u)) if callable(rot) else (0, 0, rot)
+    return f
+def gap2(R, C, t, u):
+    R["door"].rotation_euler = (0, 0, -.72 + .06 * SS(0, 1, u)); reach(C["rider"], "Left", (1.35, -2.4, 6.7 - .15 * u))
+GAP = FX((3.6, -6.0, 7.3), (3.3, -5.2, 7.2), (1.6, .6, 6.9), (1.6, .6, 6.9), 40)
+GR = dict(RD, at=(1.8, .4), face=.25, lean=(.22, 0), hy=.2)
+LR = lambda a, b, c, d_: FX(a, b, c, d_, 30)
+def lroom(R, C, t, u):
+    R["lamp"].data.energy = 3500
+    if "ldone" not in R: light("AREA", (0, -9, 11.5), 1400, (1., .8, .6), 6., (0, -9, 0)); box((-10.05, -12.5, 0), (-9.95, -9.2, 8.5), mat("darkdoor", srgb("#010101"), rough=1.)); R["ldone"] = 1
+add("p1", 0, 1.4, onhead("rider", (6.2, 5.6), 0, -.9, 40, .35), {"rider": dict(RD)}, anim=holdbag)                                  # "मैम… आपका पिज़्ज़ा"
+add("p2", 1.4, 2.95, onhead("rider", (5.0, 4.5), .25, -.3, 46, .35), {"rider": dict(RD, hr=.12)}, anim=holdbag)                    # "इसके… दो सौ रुपये"
+add("p3", 2.95, 4.5, onhead("rider", (7.2, 6.6), -.15, -1.0, 38, .5), {"rider": dict(RD)}, anim=money)                               # she hands over the money
+add("p4", 4.5, 6.2, onhead("rider", (4.6, 4.2), -.2, .1, 52, .35), {"rider": dict(RD, hr=.25)})
+add("p5", 6.2, 8.5, onhead("rider", (4.4, 3.8), .3, .1, 50, .35), {"rider": dict(RD, hy=lambda u: -.3 * SS(0, .6, u), lean=lambda u: (.35 * SS(0, .8, u), 0))})   # "क्या मैं… बाथरूम…"
+add("p6", 8.5, 10.6, GAP, {"rider": dict(GR, lean=(.05, 0))}, anim=door(lambda u: -.9 + .2 * SS(0, 1, u)))                          # "ओह… सॉरी…" she starts closing the door
+add("p7", 10.6, 13.1, onhead("rider", (3.2, 2.7), 0, .05, 55, .35), {"rider": dict(RD, hr=lambda u: .3 * SS(0, 1, u))})           # "माय टॉयलेट… ब्रोकन"
+add("p8", 13.1, 15.0, onhead("rider", (5.8, 5.2), .3, -.9, 40, .35), {"rider": dict(RD, hr=-.15)}, anim=holdbag)                    # "ओह… कोई बात नहीं"
+add("p9", 15.0, 17.1, onhead("rider", (4.6, 4.1), -.35, .05, 50, .35), {"rider": dict(RD, hr=.1)})
+add("p10", 17.1, 19.2, onhead("rider", (4.2, 3.6), .35, .1, 50, .35), {"rider": dict(RD, hy=lambda u: -.55 * SS(0, .6, u), lean=(.35, 0))})   # "क्या घर में… कोई और भी है?"
+add("p11", 19.2, 21.0, LR((0, -2.5, 5.8), (0, -2.5, 5.8), (-4, -16, 3.8), (1, -16, 4.2)), {}, anim=lroom)                           # "हाँ हाँ…" she turns
+add("p12", 21.0, 23.0, LR((1.2, -6.6, 5.8), (.6, -7.6, 5.8), (-10, -11, 4.5), (-10, -10.8, 4.4)), {}, anim=lroom)                   # "आरव!" toward the dark bedroom door
+add("p13", 23.0, 25.1, onhead("rider", (4.0, 3.7), 0, .05, 52, .35), {"rider": dict(RD)})                                          # "ओके… बाय बाय…" his frozen smile
+add("p14", 25.1, 26.4, LR((.6, -7.6, 5.6), (-1.6, -8.8, 5.4), (-10, -10.8, 4.4), (-10, -10.8, 4.4)), {}, anim=lroom)                # nobody answers
+add("p15", 26.4, 28.4, onhead("rider", (3.6, 3.1), .1, .05, 54, .35), {"rider": dict(RD, hr=lambda u: -.35 * SS(0, 1, u))})       # "किसी ने जवाब नहीं दिया…"
+add("p16", 28.4, 30.0, onhead("rider", (4.8, 4.3), -.3, .0, 48, .35), {"rider": dict(RD, hr=-.3, hy=-.1)})
+add("p17", 30.0, 32.2, GAP, {"rider": dict(GR)}, anim=gap2)                                                                        # "आप घर में… अकेली हो ना…?"
+add("p18", 32.2, 34.3, onhead("rider", (3.4, 2.9), -.15, .05, 54, .35), {"rider": dict(RD, hr=.2)})                                # "मैं बस दो मिनट…"
+add("p19", 34.3, 36.4, GAP, {"rider": dict(GR, lean=(.3, 0))}, anim=gap2)                                                          # "…आपका बाथरूम यूज़ करूँगा…"
+add("p20", 36.4, 38.3, onhead("rider", (2.9, 2.4), .1, .05, 55, .35), {"rider": dict(RD, hr=lambda u: .35 * SS(0, 1, u))})
+add("p21", 38.3, 40.95, onhead("rider", (2.4, 1.9), 0, .05, 55, .35), {"rider": dict(RD, hr=.35)})                                  # "ठीक है?"
+add("p22", 40.95, 44.35, onhead("rider", (3.4, 2.6), 0, .05, 50, .35), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})   # the choice + 3-2-1
+add("p23", 44.35, 45.95, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {}, props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0), "#b0506a"))   # her hand on the lock
 import shots as _sh
 _sh.SHOTS[:] = SH
