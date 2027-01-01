@@ -263,6 +263,10 @@ add("p20", 36.4, 38.3, onhead("rider", (2.9, 2.4), .1, .05, 55, .35), {"rider": 
 add("p21", 38.3, 39.8, onhead("rider", (2.4, 1.9), 0, .05, 55, .35), {"rider": dict(RD, hr=.35)})                                  # "ठीक है?"
 add("p22", 40.95, 44.35, onhead("rider", (3.4, 2.6), 0, .05, 50, .35), {"rider": dict(RD, hr=.35, hy=lambda u: .1 * math.sin(u * 5))})   # the choice + 3-2-1
 add("p23", 44.35, 45.95, FX((-26.5, -5.5, 4.8), (-26.5, -4.2, 4.6), (-26.5, 0, 4.5), (-26.5, 0, 4.5), 40), {}, props=lambda R: arm(R, (-24.5, -4.5, 2.0), (-26.2, -1.2, 4.0), "#b0506a"))   # her hand on the lock
+from shots_ar import hand_cam as _hc
+def covercam(C, t, j):                                                                              # cover still: low, straight-on, head in the upper third, box at the chest
+    m = headpt(C["rider"]); _hc((m[0] + .1, m[1] - 5.4, m[2] - 1.5), (m[0], m[1], m[2] - 1.15), t, 34, .6, m, 0)
+add("cv", 60.0, 61.0, covercam, {"rider": dict(RD)}, anim=holdbag)
 add("c1", 50.0, 52.9, onhead("rider", (2.6, 2.0), 0, .05, 55, .35), {"rider": dict(RD, hr=.3)})                                   # cold open: "आप घर में… अकेली हो ना…?"
 import shots as _sh
 _sh.SHOTS[:] = SH
