@@ -201,7 +201,8 @@ def bedroom(R, door=0., outside=0.):
     # front wall with the door (y = -8), opening x 1..5, hinge at x = 5
     box((-8.6, -8.6, 0), (1, -8, 12), wall); box((5, -8.6, 0), (8.6, -8, 12), wall); box((1, -8.6, 10), (5, -8, 12), wall)
     wood = HV.nodes_mat("bddoor", srgb("#2e1e12"), srgb("#50341e"), 10., rough=(.5, .8), bump=.4)
-    hinge = empty((5, -8.3, 0)); box((-4, -.12, 0), (0, .12, 10), wood, 0, hinge); R["door"] = hinge; hinge.rotation_euler = (0, 0, -door)
+    hinge = empty((5, -8.3, 0)); box((-4, -.12, .18), (0, .12, 10), wood, 0, hinge)
+    box((-4, -16, -.3), (10, -8.6, 0), nodes_mat("crfl2", srgb("#5a4a3a"), srgb("#7a6a56"), 2.5, rough=(.5, .8), bump=.3)); R["door"] = hinge; hinge.rotation_euler = (0, 0, -door)   # corridor floor outside the door
     box((-3.7, .12, 5.0), (-3.2, .22, 5.15), M["iron"], 0, hinge)                                 # the latch
     R["outside"] = light("POINT", (3, -12, 8), 1400 * outside, (1., .68, .36), .4)
     # bed against the left wall, head at the back
@@ -308,9 +309,10 @@ def feather(R):
     meshobj(*capsule(L * 1.05, .012, .006, 6, 3), M["beak"], None, o).location = (0, -.05, .07)
 
 # ------------------------------------------------------------------ timeline (seconds) — rebuilt on Meta AI's corrected prompts
-TL = [("k1", 0.0, 2.0), ("k2", 2.0, 3.8), ("k3", 3.8, 5.4), ("k4", 5.4, 7.0), ("k5", 7.0, 8.6), ("k6", 8.6, 10.2), ("k7", 10.2, 11.2),
-      ("k8", 11.2, 13.2), ("k9", 13.2, 13.8), ("k10", 13.8, 15.6), ("k11", 15.6, 17.6), ("k12", 17.6, 19.2), ("k13", 19.2, 20.2), ("k14", 20.2, 21.8),
-      ("k15", 21.8, 23.6), ("k16", 23.6, 25.4), ("k17", 25.4, 27.0), ("k17b", 27.0, 28.2), ("k18", 28.2, 29.8), ("k19", 29.8, 31.6), ("k20", 31.6, 33.0)]
+TL = [("k1", 0.0, 2.2), ("k2", 2.2, 4.0), ("k2b", 4.0, 5.8), ("k2c", 5.8, 7.9), ("k3", 7.9, 9.6), ("k4", 9.6, 10.4), ("k5", 10.4, 11.9), ("k6", 11.9, 13.0), ("k7", 13.0, 14.0),
+      ("k8", 14.0, 16.0), ("k8b", 16.0, 17.9), ("k9", 17.9, 18.6), ("k10", 18.6, 20.0), ("k10b", 20.0, 21.3), ("k11", 21.3, 23.0), ("k12", 23.0, 24.5), ("k12b", 24.5, 25.6),
+      ("k13", 25.6, 27.0), ("k14b", 27.0, 28.9), ("k14", 28.9, 30.9), ("k14c", 30.9, 32.6), ("k14d", 32.6, 34.1), ("k15", 34.1, 36.0), ("k16", 36.0, 37.7),
+      ("k17", 37.7, 39.8), ("k17b", 39.8, 41.3), ("k18", 41.3, 43.2), ("k19", 43.2, 45.0), ("k20", 45.0, 46.6)]
 T_ = {n: (a, b) for n, a, b in TL}
 SH = []
 def add(n, setfn, cam, cast, anim=None): a, b = T_[n]; SH.append((n, a, b, kshot(a, b, setfn, cam, cast, anim)))
@@ -430,5 +432,39 @@ def atcam(R, C, t, u):
     c = R["crow"]; tn = SS(0, .5, u); c["root"].rotation_euler = (0, 0, mix(-1.13, -.4, tn)); look(c, pitch=-.15 * tn)
     fl = SS(.75, 1.4, u); fold(c, min(1, fl * 1.5) * (.6 + .4 * abs(math.sin(u * 20)))); c["root"].location = (1.85 - .8 * fl, mix(2.0, -.2, fl ** 1.4), 1.0 * fl)
 add("k20", k20s, FX((1.05, -.45, 1.4), (1.05, -.5, 1.4), (1.75, 1.95, 1.4), (1.7, 1.8, 1.42), 70, .35, .003, focus=lambda C: crowhead()), {}, atcam)
+
+# --- extra shots so the picture follows the narration (none longer than ~2 s)
+def k2bs(R): rooftop(R)
+add("k2b", k2bs, FX((-1.6, .9, .55), (-1.3, 2.9, .6), (1.0, 2.0, .2), (.4, 4.4, .25), 32, .5, .003), {"boy": BOYBG})             # low track along the four thalis
+def k2cs(R): rooftop(R)
+add("k2c", k2cs, FX((2.2, -.6, .95), (2.05, -.35, .9), (1.0, 1.6, .12), (1.0, 1.6, .12), 50, .6, .002, focus=lambda C: (1.0, 1.6, .15)), {})   # his full thali in the diya light
+def k3s2(R): rooftop(R); crow(R, (1.3, 3.0, 0), face=-math.pi / 2)
+def landpeck(R, C, t, u):
+    c = R["crow"]; d = SS(0, .55, u); c["root"].location = (1.3, 3.0, 1.6 * (1 - d) ** 2); fold(c, (1 - d) * (.6 + .4 * abs(math.sin(u * 22))) if u < .55 else 0); peck(R, C, t, max(0, u - .6), 1.0)
+SH[:] = [x for x in SH if x[0] != "k3"]
+add("k3", k3s2, FX((3.5, -3.8, 2.6), (3.45, -3.6, 2.55), (1.0, 3.0, .75), (1.0, 3.0, .78), 50, .5, .003, focus=lambda C: crowhead()),
+    {"boy": dict(kind="boy17", clip="sit", still=665, at=(2.3, -.15), face=math.pi - .35, mood=None)}, lambda R, C, t, u: (crouch(C["boy"]), landpeck(R, C, t, u), C["boy"].H.turn(pitch=.3)))
+def k8bs(R): corridor(R); R["bulb"].data.energy = 1400; R["bulbE"] = 1400
+add("k8b", k8bs, lambda C, t, j: (lambda hp: hand_cam((1.7, mix(-1.3, -1.1, j), 7.3), (hp[0], hp[1], hp[2] - .1), t, 60, .35, hp, .003))(headpt(C["dadi"])),
+    {"boy": dict(kind="boy17", clip="stand", at=(-.9, .9), face=1.0, mood=None), "dadi": dict(kind="dadi2", clip="stand", at=(.85, 1.35), face=-2.0)}, grip)
+def k10bs(R): bedroom(R); feather(R)
+add("k10b", k10bs, FX((-2.2, 5.6, 4.6), (-2.3, 5.4, 4.6), (-5.4, 5.6, 3.4), (-5.3, 5.2, 3.6), 45, .6, .003, focus=lambda C: (-5.25, 5.85, 3.1)), {"boy": BOYBED}, lambda R, C, t, u: calm(C["boy"]))
+def k12bs(R): bedroom(R); crow(R, (8.55, 2.0, 4.5), face=-math.pi / 2)
+add("k12b", k12bs, FX((9.6, 2.5, 6.6), (9.5, 2.5, 6.55), (-3.8, 2.6, 5.3), (-3.8, 2.6, 5.3), 75, .6, .002, focus=lambda C: headpt(C["boy"])), {"boy": BOYBED},
+    lambda R, C, t, u: (crow_idle()(R, C, t, u), calm(C["boy"], .5, .35, brow=.7, knit=-.5)))                                           # over the crow's back, into the room
+def k14bs(R): bedroom(R, outside=1.)
+def feetlight(R, C, t, u): R["outside"].data.energy = 2200 * (1 - .7 * (math.sin(u * 3.1) > .4))                                               # her shadow moves across the gap
+add("k14b", k14bs, FX((3.0, -5.2, .45), (3.0, -5.6, .45), (3.0, -8.1, .2), (3.0, -8.1, .2), 35, .35, .002), {}, feetlight)
+def k14s2(R): bedroom(R, outside=.35)
+def hesitate(R, C, t, u):
+    b = C["boy"]; reach(b, "Right", (1.55, -7.7, 5.1 + .03 * math.sin(u * 30)), .05); R["outside"].data.energy = 500
+SH[:] = [x for x in SH if x[0] != "k14"]
+add("k14", k14s2, FX((-.4, -4.0, 7.4), (-.3, -4.2, 7.35), (2.2, -8.0, 5.2), (2.2, -8.0, 5.2), 35, .8, .004), {"boy": dict(kind="boy17", clip="stand", at=(2.2, -6.1), face=.15, mood=None)}, hesitate)
+def k14cs(R): bedroom(R, outside=1.)
+add("k14c", k14cs, FX((-1.7, -6.9, 5.7), (-1.5, -7.0, 5.6), (1.6, -7.85, 5.1), (1.8, -7.9, 5.1), 40, .5, .004), {"boy": dict(kind="boy17", clip="stand", at=(2.2, -6.1), face=.15, mood=None)}, latch)
+def k14ds(R): bedroom(R, outside=1.)
+def wide_open(R, C, t, u): op = .45 + .6 * SS(0, 1.2, u); R["door"].rotation_euler = (0, 0, -op); R["outside"].data.energy = 1400
+add("k14d", k14ds, FX((1.2, -1.0, 7.6), (1.5, -1.6, 7.5), (2.6, -8.2, 5.6), (2.6, -8.2, 5.6), 32, 1.0, .004), {"boy": dict(kind="boy17", clip="stand", at=(2.2, -5.6), face=.1, mood=None)}, wide_open)
+SH.sort(key=lambda x: x[1])
 
 _sh.SHOTS[:] = SH

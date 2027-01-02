@@ -4,9 +4,10 @@ import sys, os, glob, math, subprocess, json, numpy as np, cv2, soundfile as sf
 sys.path.insert(0, os.path.dirname(__file__) + "/b3d")
 FR = "/home/claude/b3d/kw"; OUT = sys.argv[1]; VOICE = sys.argv[2] if len(sys.argv) > 2 else None
 FPS, W, H, SR = 30, 1080, 1920, 48000
-TL = [("k1", 0.0, 2.0), ("k2", 2.0, 3.8), ("k3", 3.8, 5.4), ("k4", 5.4, 7.0), ("k5", 7.0, 8.6), ("k6", 8.6, 10.2), ("k7", 10.2, 11.2),
-      ("k8", 11.2, 13.2), ("k9", 13.2, 13.8), ("k10", 13.8, 15.6), ("k11", 15.6, 17.6), ("k12", 17.6, 19.2), ("k13", 19.2, 20.2), ("k14", 20.2, 21.8),
-      ("k15", 21.8, 23.6), ("k16", 23.6, 25.4), ("k17", 25.4, 27.0), ("k17b", 27.0, 28.2), ("k18", 28.2, 29.8), ("k19", 29.8, 31.6), ("k20", 31.6, 33.0)]
+TL = [("k1", 0.0, 2.2), ("k2", 2.2, 4.0), ("k2b", 4.0, 5.8), ("k2c", 5.8, 7.9), ("k3", 7.9, 9.6), ("k4", 9.6, 10.4), ("k5", 10.4, 11.9), ("k6", 11.9, 13.0), ("k7", 13.0, 14.0),
+      ("k8", 14.0, 16.0), ("k8b", 16.0, 17.9), ("k9", 17.9, 18.6), ("k10", 18.6, 20.0), ("k10b", 20.0, 21.3), ("k11", 21.3, 23.0), ("k12", 23.0, 24.5), ("k12b", 24.5, 25.6),
+      ("k13", 25.6, 27.0), ("k14b", 27.0, 28.9), ("k14", 28.9, 30.9), ("k14c", 30.9, 32.6), ("k14d", 32.6, 34.1), ("k15", 34.1, 36.0), ("k16", 36.0, 37.7),
+      ("k17", 37.7, 39.8), ("k17b", 39.8, 41.3), ("k18", 41.3, 43.2), ("k19", 43.2, 45.0), ("k20", 45.0, 46.6)]
 END = TL[-1][2]; N = int(round(END * FPS))
 MORNING = ("k19", "k20")
 # ------------------------------------------------------------------ picture
@@ -27,7 +28,7 @@ for i in range(N):
     else: im = (im - 4) * 1.22; im = im + (1 - lum) * np.array([12, 5, -4])                # BGR: cold shadows, the diya stays warm
     hsv = cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] = np.clip(hsv[..., 1] * 1.22, 0, 255)
     im = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32) * VIG
-    if k == "k20" and t > 32.55: im *= max(0., 1 - (t - 32.55) / .45) ** 2                     # the crow fills the lens, snap to black, loop
+    if k == "k20" and t > 46.15: im *= max(0., 1 - (t - 46.15) / .45) ** 2                     # the crow fills the lens, snap to black, loop
     im += rng.normal(0, 3., (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
     p.stdin.write(np.clip(im, 0, 255).astype(np.uint8).tobytes())
 p.stdin.close(); p.wait()
@@ -82,42 +83,44 @@ def bell():
     L = int(3.5 * SR); w = np.arange(L) / SR; return sum(np.sin(2 * math.pi * f * w + R.uniform(0, 6)) * np.exp(-w / d) * g for f, d, g in ((523, 2.2, 1), (1047, 1.4, .5), (1394, 1.1, .35), (1870, .7, .25), (2790, .4, .15)))
 def boom(): L = int(1.6 * SR); w = np.arange(L) / SR; return np.sin(2 * math.pi * (32 + 40 * np.exp(-w / .1)) * w) * np.exp(-w / .45)
 # beds
-wind = bp(R.normal(0, 1, n), 80, 700) * np.interp(t, np.linspace(0, END, 14), R.uniform(.4, 1., 14))
-cr = np.zeros(n)                                                                                   # crickets on the roof at night
-for k in range(int(11.2 * 3.1)):
+wind = bp(R.normal(0, 1, n), 80, 700) * np.interp(t, np.linspace(0, END, 18), R.uniform(.4, 1., 18))
+cr = np.zeros(n)
+for k in range(int(14.0 * 3.1)):
     a = k / 3.1 + R.uniform(0, .05); L = int(.09 * SR); w = np.arange(L) / SR; ch = np.sin(2 * math.pi * 4300 * w) * (np.sin(2 * math.pi * 45 * w) > 0) * np.sin(math.pi * w / .09)
-    put_i = int(a * SR); cr[put_i:put_i + L] += ch[:max(0, min(L, n - put_i))] * R.uniform(.4, 1)
-hum = (np.sin(2 * math.pi * 50 * t) + .5 * np.sin(2 * math.pi * 100 * t) + .2 * bp(R.normal(0, 1, n), 2000, 6000)) * seg(11.2, 13.2)
-drone = sum(np.sin(2 * math.pi * f * t + R.uniform(0, 6)) for f in (55., 58.3, 82.4, 87.3)) * (.35 + .65 * np.clip((t - 2) / 30, 0, 1))
+    i0 = int(a * SR); cr[i0:i0 + L] += ch[:max(0, min(L, n - i0))] * R.uniform(.4, 1)
+hum = (np.sin(2 * math.pi * 50 * t) + .5 * np.sin(2 * math.pi * 100 * t) + .2 * bp(R.normal(0, 1, n), 2000, 6000)) * seg(14.0, 17.9)
+drone = sum(np.sin(2 * math.pi * f * t + R.uniform(0, 6)) for f in (55., 58.3, 82.4, 87.3)) * (.35 + .65 * np.clip((t - 2) / 40, 0, 1))
 birds = np.zeros(n)
-for k in range(14):                                                                                # morning sparrows
-    a = 29.8 + R.uniform(0, 3.1); L = int(.11 * SR); w = np.arange(L) / SR; f = R.uniform(3000, 5200) + 2500 * w / .11
-    i = int(a * SR); birds[i:i + L] += (np.sin(2 * math.pi * np.cumsum(f) / SR) * np.sin(math.pi * w / .11))[:max(0, min(L, n - i))] * R.uniform(.3, 1)
-breath = bp(R.normal(0, 1, n), 300, 2400) * np.maximum(0, np.sin(2 * math.pi * .75 * t)) ** 2 * seg(15.6, 19.2)
-night = seg(0, 11.2)
-out += norm(wind) * .16 * (night + .5 * seg(13.8, 29.8)) + norm(cr) * .05 * night + norm(hum) * .05 + norm(drone) * .11 * (t < 29.8) + norm(birds) * .12 + norm(breath) * .06
+for k in range(16):
+    a = 43.2 + R.uniform(0, 3.3); L = int(.11 * SR); w = np.arange(L) / SR; f = R.uniform(3000, 5200) + 2500 * w / .11
+    i0 = int(a * SR); birds[i0:i0 + L] += (np.sin(2 * math.pi * np.cumsum(f) / SR) * np.sin(math.pi * w / .11))[:max(0, min(L, n - i0))] * R.uniform(.3, 1)
+breath = bp(R.normal(0, 1, n), 300, 2400) * np.maximum(0, np.sin(2 * math.pi * .75 * t)) ** 2 * seg(21.3, 25.6)
+night = seg(0, 14.0)
+out += norm(wind) * .16 * (night + .5 * seg(17.9, 43.2)) + norm(cr) * .05 * night + norm(hum) * .05 + norm(drone) * .11 * (t < 43.2) + norm(birds) * .12 + norm(breath) * .06
 # events
 put(caw(.46, 600) * .85, 0.0); put(boom() * .6, 0.0)                                                # hook: a harsh caw at 0 s
-for a in (4.01, 4.85): put(clink(2350) * .22, a); put(tap() * .5, a)                                # pecking the steel thalis
-for a in np.arange(7.05, 8.0, .35): put(tap() * .35, a)                                              # claws on concrete
-put(croak(.55) * .35, 9.5)
-put(whoosh(.7, 120, 2600) * .7, 10.2); put(caw(.38, 650) * .8, 10.25); put(flaps(.9, 8) * .6, 10.3)   # wings burst
-put(np.sin(2 * math.pi * 800 * np.arange(int(.05 * SR)) / SR) * .0, 12.3)
-for a in (12.32, 12.41, 12.5): put(tap() * .25, a)                                                   # bulb flicker crackle
-for a in (13.25, 14.25, 15.25): put(tick() * (.6 if a < 13.8 else .28), a)                       # the clock at 3:00
-put(whoosh(.5, 800, 5000) * .12, 14.0)                                                                # feather / sheet rustle
-for a in (19.3, 19.6, 19.9): put(knockk() * .9, a)
-put(bp(R.normal(0, 1, int(.25 * SR)), 1200, 6000) * np.exp(-np.arange(int(.25 * SR)) / SR / .06) * .4, 20.6); put(creak(.8) * .5, 20.72)   # latch, then the door creaks open
-for a in np.arange(21.9, 25.0, .62): put(tap() * .2, a)                                               # her footsteps
-put(boom() * .55, 22.8)                                                                              # she passes through him
-put(boom() * .7, 25.4)                                                                                # reveal
-put(bell() * .25, 29.85); put(clink(2350) * .2, 30.2); put(clink(2300) * .16, 30.95)
-put(caw(.44, 580) * .9, 31.95); put(flaps(1.0, 9) * .7, 32.0); put(whoosh(.5, 100, 3000) * .8, 32.5)
-# the one second of silence before the last line: only her crying (from the voice track) remains
-quiet = np.ones(n); quiet[seg(28.6, 29.7)] = 0.; quiet = np.convolve(quiet, np.ones(2400) / 2400, "same"); out *= quiet
-out[t > 32.98] = 0.                                                                                   # hard cut for the loop
+put(flaps(.6, 9) * .45, 7.9)                                                                          # it lands
+for a in (8.81, 9.65, 9.81): put(clink(2350) * .22, a); put(tap() * .5, a)                           # pecking the steel thalis
+for a in np.arange(10.45, 11.5, .35): put(tap() * .35, a)                                            # claws on concrete
+put(croak(.55) * .35, 12.3)
+put(whoosh(.7, 120, 2600) * .7, 13.0); put(caw(.38, 650) * .8, 13.05); put(flaps(.9, 8) * .6, 13.1)   # wings burst
+for a in (15.12, 15.21, 15.3, 17.12, 17.21, 17.3): put(tap() * .22, a)                              # bulb flicker crackle
+put(tick() * .6, 17.95)
+for a in (18.95, 19.95, 20.95): put(tick() * .28, a)                                                 # the clock keeps ticking
+put(whoosh(.5, 800, 5000) * .12, 18.7)
+for a in (25.75, 26.05, 26.35): put(knockk() * .9, a)
+put(bp(R.normal(0, 1, int(.25 * SR)), 1200, 6000) * np.exp(-np.arange(int(.25 * SR)) / SR / .06) * .4, 31.35); put(creak(.9) * .5, 31.45); put(creak(1.2) * .4, 32.65)
+for a in np.arange(34.2, 37.6, .62): put(tap() * .2, a)                                               # her footsteps
+put(boom() * .55, 35.0)                                                                               # she passes through him
+put(boom() * .7, 37.7)                                                                                # reveal
+put(bell() * .25, 43.25); put(clink(2350) * .2, 43.46); put(clink(2300) * .16, 44.51)
+put(caw(.44, 580) * .9, 45.35); put(flaps(1.0, 9) * .7, 45.75); put(whoosh(.5, 100, 3000) * .8, 46.1)
+quiet = np.ones(n); quiet[seg(42.0, 43.2)] = 0.; quiet = np.convolve(quiet, np.ones(2400) / 2400, "same"); out *= quiet
+out[t > 46.58] = 0.
 if VOICE:
-    v, vsr = sf.read(VOICE); v = v.mean(1) if v.ndim > 1 else v; v = v[:n]; out = out * (1 - .45 * (np.convolve(np.abs(v), np.ones(4800) / 4800, "same") > .02)); out[:len(v)] += v * .95
+    v, vsr = sf.read(VOICE); v = v.mean(1) if v.ndim > 1 else v; v = np.pad(v[:n], (0, max(0, n - len(v))))
+    cs = np.cumsum(np.abs(v)); env = (np.concatenate([cs[4800:], np.full(4800, cs[-1])]) - np.concatenate([np.zeros(4800), cs[:-4800]])) / 9600   # ~0.2 s envelope
+    duck = np.clip(env / .02, 0, 1); duck = np.convolve(duck, np.ones(480) / 480, "same"); out = out * (1 - .5 * duck) + v * 1.0
 out = norm(out) * .89
 sf.write(OUT + ".wav", np.stack([out, out], 1), SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-i", OUT + ".wav", "-vf", f"ass={OUT}.ass:fontsdir=/home/claude/horror-short-media/fonts", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
