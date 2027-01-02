@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.dirname(__file__) + "/b3d")
 FR = "/home/claude/b3d/kw"; OUT = sys.argv[1]; VOICE = sys.argv[2] if len(sys.argv) > 2 else None
 FPS, W, H, SR = 30, 1080, 1920, 48000
 TL = [("k1", 0.0, 2.0), ("k2", 2.0, 3.8), ("k3", 3.8, 5.4), ("k4", 5.4, 7.0), ("k5", 7.0, 8.6), ("k6", 8.6, 10.2), ("k7", 10.2, 11.2),
-      ("k8", 11.2, 13.2), ("k9", 13.2, 14.6), ("k10", 14.6, 16.4), ("k11", 16.4, 18.2), ("k12", 18.2, 19.6), ("k13", 19.6, 21.2), ("k14", 21.2, 22.8),
-      ("k15", 22.8, 24.6), ("k16", 24.6, 26.0), ("k17", 26.0, 28.2), ("k18", 28.2, 29.8), ("k19", 29.8, 31.6), ("k20", 31.6, 33.0)]
+      ("k8", 11.2, 13.2), ("k9", 13.2, 13.8), ("k10", 13.8, 15.6), ("k11", 15.6, 17.6), ("k12", 17.6, 19.2), ("k13", 19.2, 20.2), ("k14", 20.2, 21.8),
+      ("k15", 21.8, 23.6), ("k16", 23.6, 25.4), ("k17", 25.4, 27.0), ("k17b", 27.0, 28.2), ("k18", 28.2, 29.8), ("k19", 29.8, 31.6), ("k20", 31.6, 33.0)]
 END = TL[-1][2]; N = int(round(END * FPS))
 MORNING = ("k19", "k20")
 # ------------------------------------------------------------------ picture
@@ -36,13 +36,13 @@ ts = lambda s: f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
 CAP = json.load(open(OUT + ".caps.json")) if os.path.exists(OUT + ".caps.json") else [
     (2.05, 3.7, "हमारे घर का अजीब नियम है…"), (3.7, 5.4, "हर अमावस… हर ज़िंदा इंसान के नाम की थाली।"), (5.4, 7.0, "कौआ आया… सबकी थाली खाई…"),
     (7.0, 8.6, "मेरी थाली के पास आया…"), (8.6, 10.2, "मेरी आँखों में देखा…"), (10.2, 11.2, "और उड़ गया।"), (11.3, 13.2, "बेटा… आज रात दरवाज़ा मत खोलना।"),
-    (13.2, 14.6, "रात तीन बजे…"), (14.6, 16.4, "मेरे तकिए पर एक काला पंख पड़ा था।"), (16.4, 18.2, "खिड़की पर वही कौआ बैठा था…"), (18.2, 19.6, "बिना आवाज़ के… मुझे घूरता हुआ।"),
-    (19.6, 21.2, "तभी दरवाज़ा खटका… मम्मी मेरा नाम पुकार रही थीं…"), (21.2, 22.8, "दादी ने मना किया था… फिर भी मैंने दरवाज़ा खोल दिया।"),
-    (22.8, 26.0, "मम्मी मेरे पास से गुज़र गईं… जैसे मैं वहाँ था ही नहीं।"), (26.0, 28.3, "वो मेरे बिस्तर के पास बैठकर रोने लगीं… बिस्तर पर मैं लेटा था।"), (28.5, 29.7, "ठंडा।"),
+    (13.2, 15.6, "रात तीन बजे… मेरे तकिए पर एक काला पंख पड़ा था।"), (15.6, 17.6, "खिड़की पर वही कौआ बैठा था…"), (17.6, 19.2, "बिना आवाज़ के… मुझे घूरता हुआ।"),
+    (19.2, 20.2, "तभी दरवाज़ा खटका…"), (20.2, 21.8, "दादी ने मना किया था… फिर भी मैंने दरवाज़ा खोल दिया।"),
+    (21.8, 25.4, "मम्मी मेरे पास से गुज़र गईं… जैसे मैं वहाँ था ही नहीं।"), (25.4, 28.2, "वो मेरे बिस्तर के पास बैठकर रोने लगीं… बिस्तर पर मैं लेटा था।"), (28.5, 29.7, "ठंडा।"),
     (29.9, 32.2, "उस सुबह… कौए ने मेरी थाली भी खा ली।")]
 ass = ["[Script Info]", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0", "", "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: C,Hind,94,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,2,2,70,70,520,1",
+       "Style: C,Hind,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,2,2,70,70,150,1",
        "Style: H,Hind,122,&H0000E1FF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,8,3,8,50,50,250,1", "", "[Events]",
        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 ass.append(f"Dialogue: 2,{ts(0)},{ts(2.25)},H,,0,0,0,,{{\\fad(0,150)\\t(0,180,\\fscx106\\fscy106)\\t(180,320,\\fscx100\\fscy100)}}कौए ने सबकी थाली खाई…\\Nसिर्फ़ मेरी छोड़ दी")
@@ -93,9 +93,9 @@ birds = np.zeros(n)
 for k in range(14):                                                                                # morning sparrows
     a = 29.8 + R.uniform(0, 3.1); L = int(.11 * SR); w = np.arange(L) / SR; f = R.uniform(3000, 5200) + 2500 * w / .11
     i = int(a * SR); birds[i:i + L] += (np.sin(2 * math.pi * np.cumsum(f) / SR) * np.sin(math.pi * w / .11))[:max(0, min(L, n - i))] * R.uniform(.3, 1)
-breath = bp(R.normal(0, 1, n), 300, 2400) * np.maximum(0, np.sin(2 * math.pi * .75 * t)) ** 2 * seg(16.4, 19.6)
+breath = bp(R.normal(0, 1, n), 300, 2400) * np.maximum(0, np.sin(2 * math.pi * .75 * t)) ** 2 * seg(15.6, 19.2)
 night = seg(0, 11.2)
-out += norm(wind) * .16 * (night + .5 * seg(14.6, 29.8)) + norm(cr) * .05 * night + norm(hum) * .05 + norm(drone) * .11 * (t < 29.8) + norm(birds) * .12 + norm(breath) * .06
+out += norm(wind) * .16 * (night + .5 * seg(13.8, 29.8)) + norm(cr) * .05 * night + norm(hum) * .05 + norm(drone) * .11 * (t < 29.8) + norm(birds) * .12 + norm(breath) * .06
 # events
 put(caw(.46, 600) * .85, 0.0); put(boom() * .6, 0.0)                                                # hook: a harsh caw at 0 s
 for a in (4.01, 4.85): put(clink(2350) * .22, a); put(tap() * .5, a)                                # pecking the steel thalis
@@ -104,13 +104,13 @@ put(croak(.55) * .35, 9.5)
 put(whoosh(.7, 120, 2600) * .7, 10.2); put(caw(.38, 650) * .8, 10.25); put(flaps(.9, 8) * .6, 10.3)   # wings burst
 put(np.sin(2 * math.pi * 800 * np.arange(int(.05 * SR)) / SR) * .0, 12.3)
 for a in (12.32, 12.41, 12.5): put(tap() * .25, a)                                                   # bulb flicker crackle
-for a in np.arange(13.2, 16.4, 1.0): put(tick() * (.6 if a < 14.6 else .3), a)                       # the clock at 3:00
-put(whoosh(.5, 800, 5000) * .12, 14.9)                                                                # feather / sheet rustle
-for a in (19.8, 20.15, 20.5): put(knockk() * .9, a)
-put(bp(R.normal(0, 1, int(.25 * SR)), 1200, 6000) * np.exp(-np.arange(int(.25 * SR)) / SR / .06) * .4, 21.95); put(creak(.8) * .5, 22.05)   # latch, then the door creaks open
-for a in np.arange(22.9, 24.6, .62): put(tap() * .2, a)                                               # her footsteps
-put(boom() * .55, 23.75)                                                                              # she passes through him
-put(boom() * .7, 26.0)                                                                                # reveal
+for a in (13.25, 14.25, 15.25): put(tick() * (.6 if a < 13.8 else .28), a)                       # the clock at 3:00
+put(whoosh(.5, 800, 5000) * .12, 14.0)                                                                # feather / sheet rustle
+for a in (19.3, 19.6, 19.9): put(knockk() * .9, a)
+put(bp(R.normal(0, 1, int(.25 * SR)), 1200, 6000) * np.exp(-np.arange(int(.25 * SR)) / SR / .06) * .4, 20.6); put(creak(.8) * .5, 20.72)   # latch, then the door creaks open
+for a in np.arange(21.9, 25.0, .62): put(tap() * .2, a)                                               # her footsteps
+put(boom() * .55, 22.8)                                                                              # she passes through him
+put(boom() * .7, 25.4)                                                                                # reveal
 put(bell() * .25, 29.85); put(clink(2350) * .2, 30.2); put(clink(2300) * .16, 30.95)
 put(caw(.44, 580) * .9, 31.95); put(flaps(1.0, 9) * .7, 32.0); put(whoosh(.5, 100, 3000) * .8, 32.5)
 # the one second of silence before the last line: only her crying (from the voice track) remains
